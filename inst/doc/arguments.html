@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Full lists of arguments</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Full lists of arguments</h1>
+
+
+
+<!-- badges: start -->
+<!-- badges: end -->
+<div id="cifcurve" class="section level2">
+<h2>cifcurve()</h2>
+<ul>
+<li><code>formula</code> A model formula specifying the time-to-event
+outcome on the left-hand side (typically
+<code>Event(time, status)</code> or
+<code>survival::Surv(time, status)</code>) and, optionally, a
+stratification variable on the right-hand side. Unlike
+<code>cifplot()</code>, this function does not accept a fitted
+<code>survfit</code> object.</li>
+<li><code>data</code> A data frame containing variables in
+<code>formula</code>.</li>
+<li><code>weights</code> Optional name of the weight variable in
+<code>data</code>. Weights must be nonnegative.</li>
+<li><code>subset.condition</code> Optional character expression to
+subset <code>data</code> before analysis.</li>
+<li><code>na.action</code> A function specifying the action to take on
+missing values (default <code>na.omit</code>).</li>
+<li><code>outcome.type</code> Character string specifying the type of
+time-to-event outcome. One of <code>&quot;survival&quot;</code> (Kaplan-Meier) or
+<code>&quot;competing-risk&quot;</code> (Aalen-Johansen). If <code>NULL</code>
+(default), the function automatically infers the outcome type from the
+data: if the event variable has more than two unique levels,
+<code>&quot;competing-risk&quot;</code> is assumed; otherwise,
+<code>&quot;survival&quot;</code> is used. You can also use abbreviations such as
+<code>&quot;S&quot;</code> or <code>&quot;C&quot;</code>. Mixed or ambiguous inputs (e.g.,
+<code>c(&quot;S&quot;, &quot;C&quot;)</code>) trigger automatic detection based on the event
+coding.</li>
+<li><code>code.event1</code> Integer code of the event of interest
+(default <code>1</code>).</li>
+<li><code>code.event2</code> Integer code of the competing event
+(default <code>2</code>).</li>
+<li><code>code.censoring</code> Integer code of censoring (default
+<code>0</code>).</li>
+<li><code>error</code> Character string specifying the method for SEs
+and CIs used internally. For <code>&quot;survival&quot;</code> without weights,
+choose one of <code>&quot;greenwood&quot;</code> (default),
+<code>&quot;tsiatis&quot;</code>, or <code>&quot;if&quot;</code>. For
+<code>&quot;competing-risk&quot;</code> without weights, choose one of
+<code>&quot;delta&quot;</code> (default), <code>&quot;aalen&quot;</code>, or
+<code>&quot;if&quot;</code>. SEs and CIs based on influence functions
+(<code>&quot;if&quot;</code>) is recommended for weighted analysis.</li>
+<li><code>conf.type</code> Character specifying the method of
+transformation for CIs used internally (default
+<code>&quot;arcsine-square root&quot;</code>).</li>
+<li><code>conf.int</code> Numeric two-sided level of CIs (default
+<code>0.95</code>).</li>
+<li><code>return_if</code> Logical. When <code>TRUE</code> and
+<code>engine = &quot;calculateAJ_Rcpp&quot;</code>, the influence function is also
+computed and returned (default <code>FALSE</code>).</li>
+<li><code>report.survfit.std.err</code> Logical. If <code>TRUE</code>,
+report SE on the log-survival scale (survfit’s convention). Otherwise SE
+is on the probability scale.</li>
+<li><code>engine</code> Character. One of <code>&quot;auto&quot;</code>,
+<code>&quot;calculateKM&quot;</code>, or <code>&quot;calculateAJ_Rcpp&quot;</code> (default
+<code>&quot;calculateAJ_Rcpp&quot;</code>).</li>
+<li><code>prob.bound</code> Numeric lower bound used to internally
+truncate probabilities away from 0 and 1 (default
+<code>1e-7</code>).</li>
+</ul>
+</div>
+<div id="cifplot" class="section level2">
+<h2>cifplot()</h2>
+<ul>
+<li><code>formula_or_fit</code> A model formula or a survfit object.
+Note: When a formula is supplied, the left-hand side must be
+<code>Event(time, status)</code> or
+<code>survival::Surv(time, status)</code>.</li>
+<li><code>data</code> A data frame containing variables in
+<code>formula</code>.</li>
+<li><code>weights</code> Optional name of the weight variable in
+<code>data</code>. Weights must be nonnegative.</li>
+<li><code>subset.condition</code> Optional character expression to
+subset <code>data</code> before analysis.</li>
+<li><code>na.action</code> A function specifying the action to take on
+missing values (default <code>na.omit</code>).</li>
+<li><code>outcome.type</code> Character string specifying the type of
+time-to-event outcome. One of <code>&quot;survival&quot;</code> (Kaplan-Meier) or
+<code>&quot;competing-risk&quot;</code> (Aalen-Johansen). If <code>NULL</code>
+(default), the function automatically infers the outcome type from the
+data: if the event variable has more than two unique levels,
+<code>&quot;competing-risk&quot;</code> is assumed; otherwise,
+<code>&quot;survival&quot;</code> is used. You can also use abbreviations such as
+<code>&quot;S&quot;</code> or <code>&quot;C&quot;</code>. Mixed or ambiguous inputs (e.g.,
+<code>c(&quot;S&quot;, &quot;C&quot;)</code>) trigger automatic detection based on the event
+coding.</li>
+<li><code>code.event1</code> Integer code of the event of interest
+(default <code>1</code>).</li>
+<li><code>code.event2</code> Integer code of the competing event
+(default <code>2</code>).</li>
+<li><code>code.censoring</code> Integer code of censoring (default
+<code>0</code>).</li>
+<li><code>error</code> Character string specifying the method for SEs
+and CIs used internally. For <code>&quot;survival&quot;</code> without weights,
+choose one of <code>&quot;greenwood&quot;</code> (default),
+<code>&quot;tsiatis&quot;</code>, or <code>&quot;if&quot;</code>. For
+<code>&quot;competing-risk&quot;</code> without weights, choose one of
+<code>&quot;delta&quot;</code> (default), <code>&quot;aalen&quot;</code>, or
+<code>&quot;if&quot;</code>. SEs and CIs based on influence functions
+(<code>&quot;if&quot;</code>) is recommended for weighted analysis.</li>
+<li><code>conf.type</code> Character specifying the method of
+transformation for CIs used internally (default
+<code>&quot;arcsine-square root&quot;</code>).</li>
+<li><code>conf.int</code> Numeric two-sided level of CIs (default
+<code>0.95</code>).</li>
+<li><code>type.y</code> Character string specifying the y-scale. For
+survival/CIF curves, <code>&quot;surv&quot;</code> implies survival probabilities
+and <code>&quot;risk&quot;</code> implies CIF (1-survival in simple survival
+settings). Specify <code>&quot;cumhaz&quot;</code> to plot cumulative hazard or
+<code>&quot;cloglog&quot;</code> to generate a complementary log-log plot. If
+<code>NULL</code>, a default is chosen from <code>outcome.type</code> or
+the survfit object.</li>
+<li><code>label.x</code> Character x-axis labels (default
+<code>&quot;Time&quot;</code>).</li>
+<li><code>label.y</code> Character y-axis label (default is chosen
+automatically from <code>outcome.type</code> and <code>type.y</code>,
+e.g. “Survival”, “Cumulative incidence” or “Cumulative hazard”).</li>
+<li><code>label.strata</code> Character vector of labels for
+strata.</li>
+<li><code>order.strata</code> Optional ordering of strata levels. When
+<code>panel.per.variable = TRUE</code>, supply a named list
+<code>list(var = c(&quot;L1&quot;,&quot;L2&quot;,...))</code> for each RHS variable;
+unmatched levels are dropped. When
+<code>panel.per.variable = FALSE</code>, supply a character vector
+<code>c(&quot;L1&quot;,&quot;L2&quot;,...)</code> that specifies the display order
+(legend/risktable) of the single stratification factor. Levels not
+listed are dropped. If <code>label.strata</code> is a named vector, its
+names must match the (re-ordered) levels.</li>
+<li><code>limits.x</code> Numeric length-2 vectors for axis limits. If
+<code>NULL</code> it is internally set to
+<code>c(0,max(out_read_surv$t))</code>.</li>
+<li><code>limits.y</code> Numeric length-2 vectors for axis limits. If
+<code>NULL</code> it is internally set to <code>c(0,1)</code>.</li>
+<li><code>breaks.x</code> Numeric vectors for axis breaks (default
+<code>NULL</code>).</li>
+<li><code>breaks.y</code> Numeric vectors for axis breaks (default
+<code>NULL</code>).</li>
+<li><code>use.coord.cartesian</code> Logical; if <code>TRUE</code>, uses
+<code>ggplot2::coord_cartesian()</code> for zooming instead of changing
+the scale limits (default <code>FALSE</code>).</li>
+<li><code>add.conf</code> Logical add
+<code>add_confidence_interval()</code> to plot. It calls
+<code>geom_ribbon()</code> (default <code>TRUE</code>).</li>
+<li><code>add.risktable</code> Logical add
+<code>add_risktable(risktable_stats=&quot;n.risk&quot;)</code> to plot (default
+<code>TRUE</code>).</li>
+<li><code>add.estimate.table</code> Logical add
+<code>add_risktable(risktable_stats=&quot;estimate (conf.low, conf.high)&quot;)</code>
+to plot (default <code>FALSE</code>).</li>
+<li><code>symbol.risk.table</code> Character specifying the symbol used
+in the risk table to denote strata: <code>&quot;square&quot;</code>,
+<code>&quot;circle&quot;</code>, or <code>&quot;triangle&quot;</code> (default
+<code>&quot;square&quot;</code>).</li>
+<li><code>font.size.risk.table</code> Numeric font size for texts in
+risk / estimate tables (default <code>3</code>).</li>
+<li><code>add.censor.mark</code> Logical add
+<code>add_censor_mark()</code> to plot. It calls
+<code>geom_point()</code> (default <code>TRUE</code>).</li>
+<li><code>shape.censor.mark</code> Integer point shape for censor marks
+(default <code>3</code>).</li>
+<li><code>size.censor.mark</code> Numeric point size for censor marks
+(default <code>2</code>).</li>
+<li><code>add.competing.risk.mark</code> Logical add time marks to
+describe event2 specified by <code>Event()</code>, usually the competing
+events. It calls <code>geom_point()</code> (default
+<code>TRUE</code>).</li>
+<li><code>competing.risk.time</code> Named list of numeric vectors
+(names must be mapped to strata labels).</li>
+<li><code>shape.competing.risk.mark</code> Integer point shape for
+competing-risk marks (default <code>16</code>).</li>
+<li><code>size.competing.risk.mark</code> Numeric point size for
+competing-risk marks (default <code>2</code>).</li>
+<li><code>add.intercurrent.event.mark</code> Logical overlay
+user-specified time marks per strata calls <code>geom_point()</code>
+(default <code>TRUE</code>).</li>
+<li><code>intercurrent.event.time</code> Named list of numeric vectors
+(names must be mapped to strata labels).</li>
+<li><code>shape.intercurrent.event.mark</code> Integer point shape for
+intercurrent-event marks (default <code>1</code>).</li>
+<li><code>size.intercurrent.event.mark</code> Numeric point size for
+intercurrent-event marks (default <code>2</code>).</li>
+<li><code>add.quantile</code> Logical add <code>add_quantile()</code> to
+plot. It calls <code>geom_segment()</code> (default
+<code>TRUE</code>).</li>
+<li><code>level.quantile</code> Numeric quantile level for
+<code>add_quantile()</code> (default <code>0.5</code>).</li>
+<li><code>panel.per.event</code> Logical. Explicit panel mode. If
+<code>TRUE</code> and <code>outcome.type == &quot;competing-risk&quot;</code>,
+<code>cifplot()</code> internally calls <code>cifpanel()</code> to
+display two event-specific CIFs side-by-side (event 1 and event 2) using
+reversed <code>code.events</code>. Ignored for non-competing-risk
+outcomes.</li>
+<li><code>panel.censoring</code> Logical. Explicit panel mode. If
+<code>TRUE</code> and <code>outcome.type == &quot;survival&quot;</code>,
+<code>cifplot()</code> internally calls <code>cifpanel()</code> to
+display KM-type curves for (event, censor) and (censor, event) so that
+censoring patterns can be inspected.</li>
+<li><code>panel.per.variable</code> Logical. Explicit panel mode. If
+<code>TRUE</code> and the right-hand side of the formula has multiple
+covariates (e.g. <code>~ a + b + c</code>), the function produces a
+panel where each variable in RHS is used once as the stratification
+factor.</li>
+<li><code>panel.mode</code> Character specifying Automatic panel mode.
+If <code>&quot;auto&quot;</code> and none of <code>panel.per.variable</code>,
+<code>panel.per.event</code>, <code>panel.censoring</code> has been set
+to <code>TRUE</code>, the function chooses a suitable panel mode
+automatically: (i) if the formula RHS has 2+ variables, it behaves like
+<code>panel.per.variable = TRUE</code>; (ii) otherwise, if
+<code>outcome.type == &quot;competing-risk&quot;</code>, it behaves like
+<code>panel.per.event = TRUE</code>; (iii) otherwise, if
+<code>outcome.type == &quot;survival&quot;</code>, it behaves like
+<code>panel.censoring = TRUE</code>. If a panel mode is explicitly
+specified, <code>panel.mode</code> is ignored.</li>
+<li><code>rows.columns.panel</code> Optional integer vector
+<code>c(nrow, ncol)</code> controlling the panel layout. If
+<code>NULL</code>, an automatic layout is used.</li>
+<li><code>style</code> Character plot theme controls (default
+<code>&quot;classsic&quot;</code>).</li>
+<li><code>palette</code> Optional character vector specify color
+palette, e.g. <code>palette=c(&quot;blue&quot;, &quot;cyan&quot;, &quot;navy&quot;, &quot;green&quot;)</code>
+(default <code>NULL</code>).</li>
+<li><code>linewidth</code> Optional numeric specifying the line width of
+curve (default <code>0.8</code>).</li>
+<li><code>linetype</code> Optional logical using different line types of
+curve (default <code>\code{</code>FALSE`).</li>
+<li><code>font.family</code> Character plot theme controls
+(e.g. <code>&quot;sans&quot;</code>, <code>&quot;serif&quot;</code>, and
+<code>&quot;mono&quot;</code>. default <code>&quot;sans&quot;</code>).</li>
+<li><code>font.size</code> Integer plot theme controls (default
+<code>12</code>).</li>
+<li><code>legend.position</code> Character specify position of legend:
+<code>&quot;top&quot;</code>, <code>&quot;right&quot;</code>, <code>&quot;bottom&quot;</code>,
+<code>&quot;left&quot;</code>, or <code>&quot;none&quot;</code> (default
+<code>&quot;top&quot;</code>).</li>
+<li><code>filename.ggsave</code> Character save the
+<code>ggsurvfit</code> plot with the path and name specified.</li>
+<li><code>width.ggsave</code> Numeric specify width of the
+<code>ggsurvfit</code> plot.</li>
+<li><code>height.ggsave</code> Numeric specify height of the
+<code>ggsurvfit</code> plot.</li>
+<li><code>dpi.ggsave</code> Numeric specify dpi of the
+<code>ggsurvfit</code> plot.</li>
+</ul>
+</div>
+<div id="cifpanel" class="section level2">
+<h2>cifpanel()</h2>
+<ul>
+<li><p><code>plots</code> Optional list of existing ggplot objects to be
+arranged into a panel. When plots is supplied, no new models are fitted;
+the plots are used as-is.</p></li>
+<li><p><code>formula</code> A model formula specifying the time-to-event
+outcome on the left-hand side (typically
+<code>Event(time, status)</code> or
+<code>survival::Surv(time, status)</code>) and, optionally, a
+stratification variable on the right-hand side. Unlike
+<code>cifplot()</code>, this function does not accept a fitted
+<code>survfit</code> object.</p></li>
+<li><p><code>formulas</code> A list of formulas (one per panel). If
+provided, overrides <code>formula</code>.</p></li>
+<li><p><code>data</code> A data frame containing variables in
+<code>formula</code>.</p></li>
+<li><p><code>weights</code> Optional name of the weight variable in
+<code>data</code>. Weights must be nonnegative.</p></li>
+<li><p><code>subset.condition</code> Optional character expression to
+subset <code>data</code> before analysis.</p></li>
+<li><p><code>na.action</code> A function specifying the action to take
+on missing values (default <code>na.omit</code>).</p></li>
+<li><p><code>outcome.type</code> Character string specifying the type of
+time-to-event outcome. One of <code>&quot;survival&quot;</code> (Kaplan-Meier) or
+<code>&quot;competing-risk&quot;</code> (Aalen-Johansen). If <code>NULL</code>
+(default), the function automatically infers the outcome type from the
+data: if the event variable has more than two unique levels,
+<code>&quot;competing-risk&quot;</code> is assumed; otherwise,
+<code>&quot;survival&quot;</code> is used. You can also use abbreviations such as
+<code>&quot;S&quot;</code> or <code>&quot;C&quot;</code>. Mixed or ambiguous inputs (e.g.,
+<code>c(&quot;S&quot;, &quot;C&quot;)</code>) trigger automatic detection based on the event
+coding.</p></li>
+<li><p><code>code.event1</code> Integer code of the event of interest
+(default <code>1</code>).</p></li>
+<li><p><code>code.event2</code> Integer code of the competing event
+(default <code>2</code>).</p></li>
+<li><p><code>code.censoring</code> Integer code of censoring (default
+<code>0</code>).</p></li>
+<li><p><code>code.events</code> Optional numeric length-3 vector
+<code>c(event1, event2, censoring)</code>. When supplied, it overrides
+<code>code.event1</code>, <code>code.event2</code>, and
+<code>code.censoring</code> (primarily used when <code>cifpanel()</code>
+is called or when <code>panel.per.event = TRUE</code>).</p></li>
+<li><p><code>error</code> Character string specifying the method for SEs
+and CIs used internally. For <code>&quot;survival&quot;</code> without weights,
+choose one of <code>&quot;greenwood&quot;</code> (default),
+<code>&quot;tsiatis&quot;</code>, or <code>&quot;if&quot;</code>. For
+<code>&quot;competing-risk&quot;</code> without weights, choose one of
+<code>&quot;delta&quot;</code> (default), <code>&quot;aalen&quot;</code>, or
+<code>&quot;if&quot;</code>. SEs and CIs based on influence functions
+(<code>&quot;if&quot;</code>) is recommended for weighted analysis.</p></li>
+<li><p><code>conf.type</code> Character specifying the method of
+transformation for CIs used internally (default
+<code>&quot;arcsine-square root&quot;</code>).</p></li>
+<li><p><code>conf.int</code> Numeric two-sided level of CIs (default
+<code>0.95</code>).</p></li>
+<li><p><code>type.y</code> Character string specifying the y-scale. For
+survival/CIF curves, <code>&quot;surv&quot;</code> implies survival probabilities
+and <code>&quot;risk&quot;</code> implies CIF (1-survival in simple survival
+settings). Specify <code>&quot;cumhaz&quot;</code> to plot cumulative hazard or
+<code>&quot;cloglog&quot;</code> to generate a complementary log-log plot. If
+<code>NULL</code>, a default is chosen from <code>outcome.type</code> or
+the survfit object.</p></li>
+<li><p><code>label.x</code>, <code>label.y</code> Optional vectors/lists
+of axis labels per panel.</p></li>
+<li><p><code>label.strata</code> Optional list of character vectors for
+legend labels per panel (passed to <code>cifplot()</code>).</p></li>
+<li><p><code>order.strata</code> Optional list of character vectors for
+ordering labels per panel (passed to <code>cifplot()</code>).</p></li>
+<li><p><code>limits.x</code>, <code>limits.y</code> Optional
+vectors/lists of numeric length-2 axis limits per panel.</p></li>
+<li><p><code>breaks.x</code>, <code>breaks.y</code> Optional
+vectors/lists of axis breaks per panel (forwarded to
+<code>breaks.x</code> / <code>breaks.y</code> in
+<code>cifplot()</code>).</p></li>
+<li><p><code>add.conf</code>, <code>add.censor.mark</code>,
+<code>add.competing.risk.mark</code>,
+<code>add.intercurrent.event.mark</code>, <code>add.quantile</code>
+Optional logical vectors/lists per panel to toggle features in
+<code>cifplot()</code>. If <code>NULL</code>, sensible defaults are used
+(CI/Censor on; others off).</p></li>
+<li><p><code>rows.columns.panel</code> Integer vector
+<code>c(nrow, ncol)</code> specifying the grid size.</p></li>
+<li><p><code>title.panel</code>, <code>subtitle.panel</code>,
+<code>caption.panel</code> Optional strings for panel
+annotation.</p></li>
+<li><p><code>tag.panel</code> Passed to
+<code>patchwork::plot_annotation(tag_levels = ...)</code>.</p></li>
+<li><p><code>title.plot</code> Optional length-2 character vector,
+titles for base/inset plots when
+<code>inset.panel = TRUE</code>.</p></li>
+<li><p><code>legend.position</code> Position of legends:
+<code>&quot;top&quot;</code>, <code>&quot;right&quot;</code>, <code>&quot;bottom&quot;</code>,
+<code>&quot;left&quot;</code>, or <code>&quot;none&quot;</code>.</p></li>
+<li><p><code>legend.collect</code> If <code>TRUE</code> (grid mode),
+collect legends across subplots.</p></li>
+<li><p><code>inset.panel</code> If <code>TRUE</code>, place the second
+plot as an inset over the first.</p></li>
+<li><p><code>inset.left</code>, <code>inset.bottom</code>,
+<code>inset.right</code>, <code>inset.top</code> Numeric positions (0–1)
+of the inset box.</p></li>
+<li><p><code>inset.align.to</code> One of <code>&quot;panel&quot;</code>,
+<code>&quot;plot&quot;</code>, or <code>&quot;full&quot;</code>.</p></li>
+<li><p><code>inset.legend.position</code> Legend position for the inset
+plot (e.g., <code>&quot;none&quot;</code>).</p></li>
+<li><p><code>filename.ggsave</code> Character save the composed panel
+with the path and name specified.</p></li>
+<li><p><code>width.ggsave</code> Numeric specify width of the composed
+panel.</p></li>
+<li><p><code>height.ggsave</code> Numeric specify height of the composed
+panel.</p></li>
+<li><p><code>dpi.ggsave</code> Numeric specify dpi of the composed
+panel.</p></li>
+<li><p><code>print.panel</code> Logical. If <code>TRUE</code>, the
+composed patchwork object is printed immediately (for interactive use).
+If <code>FALSE</code>, the object is returned invisibly so that it can
+be assigned, modified, or saved. Kept for backward
+compatibility.</p></li>
+<li><p><code>engine</code> Character scalar selecting the internal
+plotting engine. Currently only <code>&quot;cifplot&quot;</code> is supported and
+used to construct each panel <code>cifplot_single()</code>. This
+argument is reserved for future extensions.</p></li>
+<li><p><code>...</code> Additional arguments forwarded to
+<code>cifplot</code> (e.g., <code>style</code>,
+<code>font.family</code>, <code>font.size</code>, etc.). Panel-wise
+overrides provided via explicit arguments take precedence over
+<code>...</code>.</p></li>
+</ul>
+</div>
+<div id="polyreg" class="section level2">
+<h2>polyreg()</h2>
+<ul>
+<li><code>nuisance.model</code> A <code>formula</code> describing the
+outcome and nuisance covariates, excluding the exposure of interest. The
+left-hand side must be <code>Event(time, status)</code> or
+<code>survival::Surv(time, status)</code>.</li>
+<li><code>exposure</code> A character string giving the name of the
+categorical exposure variable in <code>data</code>.</li>
+<li><code>strata</code> Optional character string with the name of the
+stratification variable used to adjust for dependent censoring (default
+<code>NULL</code>).</li>
+<li><code>data</code> A data frame containing the outcome, exposure and
+nuisance covariates referenced by <code>nuisance.model</code>.</li>
+<li><code>na.action</code> A function specifying the action to take on
+missing values (default <code>na.omit</code>).</li>
+<li><code>code.event1</code> Integer code of the event of interest
+(default <code>1</code>).</li>
+<li><code>code.event2</code> Integer code of the competing event
+(default <code>2</code>).</li>
+<li><code>code.censoring</code> Integer code of censoring (default
+<code>0</code>).</li>
+<li><code>code.exposure.ref</code> Integer code identifying the
+reference exposure category (default <code>0</code>).</li>
+<li><code>effect.measure1</code> Character string specifying the effect
+measure for the primary event. Supported values are <code>&quot;RR&quot;</code>,
+<code>&quot;OR&quot;</code> and <code>&quot;SHR&quot;</code>.</li>
+<li><code>effect.measure2</code> Character string specifying the effect
+measure for the competing event. Supported values are <code>&quot;RR&quot;</code>,
+<code>&quot;OR&quot;</code> and <code>&quot;SHR&quot;</code>.</li>
+<li><code>time.point</code> Numeric time point at which the exposure
+effect is evaluated. Required for survival and competing risk
+analyses.</li>
+<li><code>outcome.type</code> Character string selecting the outcome
+type. Valid values are <code>&quot;competing-risk&quot;</code>,
+<code>&quot;survival&quot;</code>, <code>&quot;binomial&quot;</code>,
+<code>&quot;proportional-survival&quot;</code> and
+<code>&quot;proportional-competing-risk&quot;</code>. Defaults to
+<code>&quot;competing-risk&quot;</code>. If <code>NULL</code> (default), the
+function automatically infers the outcome type from the data: if the
+event variable has more than two unique levels,
+<code>&quot;competing-risk&quot;</code> is assumed; otherwise,
+<code>&quot;survival&quot;</code> is used. You can also use abbreviations such as
+<code>&quot;S&quot;</code> or <code>&quot;C&quot;</code>. Mixed or ambiguous inputs (e.g.,
+<code>c(&quot;S&quot;, &quot;C&quot;)</code>) trigger automatic detection based on the event
+coding in <code>data</code>.</li>
+<li><code>conf.int</code> Numeric two-sided level of CIs (default
+<code>0.95</code>).</li>
+<li><code>report.nuisance.parameter</code> Logical if <code>TRUE</code>,
+the returned object includes estimates of the nuisance model parameters
+(default <code>FALSE</code>).</li>
+<li><code>report.optim.convergence</code> Logical if <code>TRUE</code>,
+optimization convergence summaries are returned (default
+<code>FALSE</code>).</li>
+<li><code>report.sandwich.conf</code> Logical or <code>NULL</code>. When
+<code>TRUE</code>, CIs based on sandwich variance are computed. When
+<code>FALSE</code>, they are omitted (default <code>TRUE</code>). This
+CI is default for time-point models
+(<code>&quot;outcome.type=COMPETING-RISK&quot;</code>, <code>&quot;survival&quot;</code> or
+<code>&quot;binomial&quot;</code>) and is not available otherwise.</li>
+<li><code>report.boot.conf</code> Logical or <code>NULL</code>. When
+<code>TRUE</code>, bootstrap CIs are computed. When <code>FALSE</code>,
+they are omitted. If <code>NULL</code>, the function chooses based on
+<code>outcome.type</code> (default <code>NULL</code>). This CI is
+default for proportional models
+(<code>outcome.type=&quot;proportional-competing-risk&quot;</code> or
+<code>&quot;proportional-survival&quot;</code>).</li>
+<li><code>boot.bca</code> Logical indicating the bootstrap CI method.
+Use <code>TRUE</code> for bias-corrected and accelerated intervals or
+<code>FALSE</code> for the normal approximation (default to
+<code>FALSE</code>).</li>
+<li><code>boot.replications</code> Integer giving the number of
+bootstrap replications (default to <code>200</code>).</li>
+<li><code>boot.seed</code> Numeric seed used for resampling of
+bootstrap.</li>
+<li><code>nleqslv.method</code> Character string specifying the solver
+used in <code>nleqslv()</code>. Available choices are
+<code>&quot;Broyden&quot;</code> and <code>&quot;Newton&quot;</code>.</li>
+<li><code>optim.parameter1</code> Numeric tolerance for convergence of
+the outer loop (default <code>1e-6</code>).</li>
+<li><code>optim.parameter2</code> Numeric tolerance for convergence of
+the inner loop (default <code>1e-6</code>).</li>
+<li><code>optim.parameter3</code> Numeric constraint on the absolute
+value of parameters (default <code>100</code>).</li>
+<li><code>optim.parameter4</code> Integer maximum number of outer loop
+iterations (default <code>50</code>).</li>
+<li><code>optim.parameter5</code> Integer maximum number of
+<code>nleqslv()</code> iterations per outer iteration (default
+<code>50</code>).</li>
+<li><code>optim.parameter6</code> Integer maximum number of iterations
+for the Levenberg-Marquardt routine (default <code>50</code>).</li>
+<li><code>optim.parameter7</code> Numeric convergence tolerance for the
+Levenberg-Marquardt routine (default <code>1e-10</code>).</li>
+<li><code>optim.parameter8</code> Numeric tolerance for updating the
+Hessian in the Levenberg-Marquardt routine (default
+<code>1e-6</code>).</li>
+<li><code>optim.parameter9</code> Numeric starting value for the
+Levenberg-Marquardt damping parameter lambda (default
+<code>1e-6</code>).</li>
+<li><code>optim.parameter10</code> Numeric upper bound for lambda in the
+Levenberg-Marquardt routine (default <code>40</code>).</li>
+<li><code>optim.parameter11</code> Numeric lower bound for lambda in the
+Levenberg-Marquardt routine (default <code>0.025</code>).</li>
+<li><code>optim.parameter12</code> Numeric multiplicative increment
+applied to lambda when the Levenberg-Marquardt step is successful
+(default to <code>2</code>).</li>
+<li><code>optim.parameter13</code> Numeric multiplicative decrement
+applied to lambda when the Levenberg-Marquardt step is unsuccessful
+(default <code>0.5</code>).</li>
+<li><code>data.initial.values</code> Optional data frame providing
+starting values for the optimization (default <code>NULL</code>).</li>
+<li><code>normalize.covariate</code> Logical indicating whether
+covariates should be centered and scaled prior to optimization (default
+<code>TRUE</code>).</li>
+<li><code>terminate.time.point</code> Logical indicating whether time
+points that contribute estimation are terminated by min of max follow-up
+times of each exposure level (default <code>TRUE</code>).</li>
+<li><code>prob.bound</code> Numeric lower bound used to internally
+truncate probabilities away from 0 and 1 (default
+<code>1e-7</code>).</li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

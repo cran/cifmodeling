@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Computational formulas in cifcurve()</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Computational formulas in cifcurve()</h1>
+
+
+
+<!-- badges: start -->
+<!-- badges: end -->
+<div id="formulas-for-the-kaplanmeier-estimator" class="section level2">
+<h2>Formulas for the Kaplan–Meier estimator</h2>
+<p>Let <span class="math inline">\(t_1 &lt; t_2 &lt; \cdots &lt;
+t_D\)</span> represent the distinct event times. For each event time
+<span class="math inline">\(j=1,\ldots,D\)</span>, let <span class="math inline">\(Y_j\)</span> be the size of the risk set (the
+number of surviving observations) just prior to <span class="math inline">\(t_j\)</span>.</p>
+<p>Survival data is expected when
+<code>outcome.type = &quot;survival&quot;</code>. Let <span class="math inline">\(d_j\)</span> be the number of failures at <span class="math inline">\(t_j\)</span>. The Kaplan–Meier estimator of the
+survival function <span class="math inline">\(S(t)\)</span> is as
+below.</p>
+<p><strong>Kaplan–Meier estimator</strong></p>
+<p><span class="math display">\[
+\hat{S}(t) = \prod_{t_j \le t} \left(1 - \frac{d_j}{Y_j} \right)
+\]</span> Note that the estimator is defined to be right-continuous, so
+the events at <span class="math inline">\(t_j\)</span> are included in
+the estimate of <span class="math inline">\(\hat{S}(t_j)\)</span>.</p>
+<p>The variance or standard error of the Kaplan–Meier estimator is often
+calculated with the Greenwood formula. This formula is derived from a
+binomial argument, so extension to the weighted case is ad hoc.
+Alternatively, Tsiatis (1981) proposes a slightly different formula
+based on a counting process argument which includes the weighted
+case.</p>
+<p><strong>Greenwood variance</strong> <span class="math display">\[
+\textrm{Var}\!\left\{\hat{S}(t)\right \}
+= \hat{S}(t)^2\sum_{t_j \le t} \frac{d_j}{Y_j\,(Y_j - d_j)}
+\]</span></p>
+<p><strong>Tsiatis variance</strong> <span class="math display">\[
+\textrm{Var}\!\left\{\hat{S}(t)\right \}
+= \hat{S}(t)^2\sum_{t_j \le t} \frac{d_j}{Y_j^2}
+\]</span></p>
+<p>Suppose that the survival data consists of <span class="math inline">\(\{T_i, d_i, w_i\}\)</span>, independent sample of
+right-censored survival data with weights (<span class="math inline">\(i=1,...,N\)</span>). Let <span class="math inline">\(d_j^w\)</span> and <span class="math inline">\(Y_j^w\)</span> be the weighted number of failures
+and the weighted number at risk, respectively, at time <span class="math inline">\(t_j\)</span>. The weighted Kaplan–Meier estimator
+of the survival function <span class="math inline">\(S(t)\)</span>
+is</p>
+<p><span class="math display">\[
+\hat{S}(t) = \prod_{t_j \le t} \left( 1 - \frac{d_j^w}{Y_j^w} \right).
+\]</span> Xie and Liu (2005) proposed the Greenwood-type variance for
+the weighted Kaplan–Meier estimator.</p>
+<p><strong>Greenwood variance for weighted Kaplan–Meier</strong> <span class="math display">\[
+\textrm{Var}\!\left\{\hat{S}(t)\right \}
+= \hat{S}(t)^2\sum_{t_j \le t} \frac{d_j^w Y_j}{M_j Y_j^w(Y_j^w -
+d_j^w)},
+\]</span> where <span class="math inline">\(M_j\)</span> is an
+adjustment factor defined as <span class="math display">\[
+M_j = \frac{\left(\sum_{t_i \geq t_j} w_i \right)^2}{\sum_{t_i \geq t_j}
+w_i^2}.
+\]</span> The Tsiatis-type variance is calculated as follows in the same
+spirits.</p>
+<p><strong>Tsiatis variance for weighted Kaplan–Meier</strong> <span class="math display">\[
+\textrm{Var}\!\left\{\hat{S}(t)\right \}
+= \hat{S}(t)^2\sum_{t_j \le t} \frac{d_j^w Y_j}{M_j (Y_j^w)^2}
+\]</span></p>
+</div>
+<div id="formulas-for-the-aalen-johansen-estimator" class="section level2">
+<h2>Formulas for the Aalen-Johansen estimator</h2>
+<p>Competing risks (<code>outcome.type = &quot;competing-risk&quot;</code>) arise
+in studies in which individuals are exposed to two or more mutually
+exclusive failure events. When a failure occurs, we observe the time to
+event <span class="math inline">\(T\)</span> and the cause of failure
+<span class="math inline">\(\epsilon\)</span>. Suppose that <span class="math inline">\(\epsilon=1\)</span> and <span class="math inline">\(\epsilon=2\)</span> represent the event of
+interest and the competing risk, respectively. Let <span class="math inline">\(d_{jk}\)</span> be the number of failures of cause
+<span class="math inline">\(k\)</span> at time <span class="math inline">\(t_j\)</span>, and now the total number of failures
+at <span class="math inline">\(t_j\)</span> is <span class="math inline">\(d_j = d_{j1} + d_{j2}\)</span>.</p>
+<p>The Aalen-Johansen estimator of CIF for cause <span class="math inline">\(\epsilon=k\)</span> is as below.</p>
+<p><strong>Aalen-Johansen estimator</strong></p>
+<p><span class="math display">\[
+\hat{F}_k(t) = \sum_{t_j \le t} \frac{d_{jk}}{Y_j}\,\hat{S}(t_{j-1}).
+\]</span></p>
+<p>where <span class="math inline">\(\hat{S}(t)\)</span> is the overall
+survival function.</p>
+<p>Two variance estimators of the Aalen-Johansen estimator are commonly
+used: one based on counting process theory (Aalen, 1978) and the other
+based on the delta method.</p>
+<p><strong>Aalen variance</strong> <span class="math display">\[
+\begin{aligned}
+\textrm{Var}\!\left\{\hat{F}_k(t)\right \}
+&amp;= \sum_{t_j \le t}
+\bigl[\hat{F}_k(t) - \hat{F}_k(t_j)\bigr]^2
+\frac{d_j}{(Y_j-1)(Y_j - d_j)}
+\\[2pt]
+&amp;\quad + \sum_{t_j \le t}
+\hat{S}^2(t_{j-1})
+\frac{d_{jk}\,(Y_j - d_{jk})}{Y_j^2\,(Y_j-1)}
+\\[2pt]
+&amp;\quad - 2 \sum_{t_j \le t}
+\bigl[\hat{F}_k(t) - \hat{F}_k(t_j)\bigr]\,
+\hat{S}(t_{j-1})
+\frac{d_{jk}\,(Y_j - d_{jk})}{Y_j\,(Y_j - d_j)\,(Y_j-1)}.
+\end{aligned}
+\]</span></p>
+<p><strong>Delta method variance</strong> <span class="math display">\[
+\begin{aligned}
+\textrm{Var}\!\left\{\hat{F}_k(t)\right \}
+&amp;= \sum_{t_j \le t}
+\bigl[\hat{F}_k(t) - \hat{F}_k(t_j)\bigr]^2
+\frac{d_j}{Y_j\,(Y_j - d_j)}
+\\[2pt]
+&amp;\quad + \sum_{t_j \le t}
+\hat{S}^2(t_{i-1})
+\frac{d_{jk}\,(Y_j - d_{jk})}{Y_j^3}
+\\[2pt]
+&amp;\quad - 2 \sum_{t_j \le t}
+\bigl[\hat{F}_k(t) - \hat{F}_k(t_j)\bigr]\,
+\hat{S}(t_{j-1})
+\frac{d_{jk}}{Y_j^2}.
+\end{aligned}
+\]</span></p>
+<p><strong>Variance based on influence functions</strong></p>
+<p>It is known that the Aalen-Johansen estimator can be expanded under
+regularity conditions as<br />
+<span class="math display">\[
+  n^{1/2}\{\hat F_k(t) - F_k(t)\} = n^{-1/2} \sum_{i=1}^n IF_{ik}(t) +
+o_p(1)
+\]</span> and the process <span class="math inline">\(n^{1/2}\{\hat
+F_{ik}(t) - F_{ik}(t)\}\)</span> converges weakly to a tight Gaussian
+process. Here <span class="math inline">\(IF_{ik}(t)\)</span> is the
+influence function, the contribution of <span class="math inline">\(i\)</span>-th observation to the Aalen-Johansen
+estimator, and may be written as <span class="math display">\[
+  IF_{ik}(t) =
+  \int_0^t
+    \frac{n S(u^-)}{Y(u)}\,dM_i(u)
+  -
+  \int_0^t
+    \frac{n F_k(u^-)}{Y(u)}\,dM_{ik}(u),
+\]</span></p>
+<p>where <span class="math inline">\(M_i(t)\)</span> and <span class="math inline">\(M_{ik}(t)\)</span> is the Martingale process of
+the total count and the count of cause <span class="math inline">\(k\)</span> of <span class="math inline">\(i\)</span>-th observation, respectively, and <span class="math inline">\(Y(t)\)</span> is the at-risk process. A consistent
+variance estimator for <span class="math inline">\(n^{1/2}\{\hat F_k(t)
+- F_k(t)\}\)</span> is <span class="math inline">\(n^{-1} \sum_{i=1}^n
+\{\widehat{IF}_{ik}(t)\}^2\)</span>.</p>
+</div>
+<div id="confidence-interval-options" class="section level2">
+<h2>Confidence interval options</h2>
+<p><strong>Standard errors</strong> The default in
+<code>cifcurve()</code> with <code>weights=NULL</code> is the Greenwood
+SE when <code>outcome.type=&quot;survival&quot;</code> and the delta SE when
+<code>outcome.type=&quot;competing-risk&quot;</code>. The default in
+<code>cifcurve()</code> with weights is the SE based on influence
+functions. By default <code>cifcurve()</code> rescales the
+Greenwood/Tsiatis quantities so that <code>std.err</code> is reported on
+the probability scale; set <code>report.survfit.std.err = TRUE</code> to
+return the conventional log-survival SEs from
+<code>survival::survfit()</code>.</p>
+<p><strong>Confidence intervals</strong> <code>cifcurve()</code>
+constructs intervals on the probability scale using the requested
+transformation:
+<code>&quot;arcsine-square root&quot;</code>/<code>&quot;arcsin&quot;</code>/<code>&quot;a&quot;</code>
+(default), <code>&quot;plain</code>, <code>&quot;log&quot;</code>,
+<code>&quot;log-log&quot;</code>, or <code>&quot;logit&quot;</code>. Passing
+<code>&quot;none&quot;</code>/<code>&quot;n&quot;</code> skips interval computation
+entirely. The function exponentiates back to the probability scale,
+clips bounds to [0, 1], and replaces undefined values with
+<code>NA</code> so that interval endpoints remain well behaved in plots
+and summaries.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
