@@ -345,10 +345,15 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <!-- badges: end -->
 <div id="quick-start" class="section level2">
 <h2>Quick start</h2>
-<p>This package is a compact, high-level extension of the existing
-<code>survival</code> ecosystem. It provides a unified interface for
-Kaplan-Meier and Aalen-Johansen curves, modern visualization, and direct
-polytomous regression for survival and competing risks data.</p>
+<p>Are you comfortable writing <code>Surv(time, status) ~ strata</code>
+but hesitant to dive into the Fine-Gray models or custom
+<code>ggplot2</code> code? <strong>cifmodeling</strong> helps
+clinicians, epidemiologists, and applied researchers move from basic
+Kaplan-Meier curves to clear, publication-ready survival and competing
+risk plots – with just a few lines of R.</p>
+<p>It provides a unified, high-level interface for survival and
+competing risks analysis, combining nonparametric estimation, regression
+modeling, and visualization.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(cifmodeling)</span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">data</span>(diabetes.complications)</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">cifplot</span>(<span class="fu">Event</span>(t,epsilon)<span class="sc">~</span>fruitq, <span class="at">data=</span>diabetes.complications, </span>
@@ -363,62 +368,89 @@ Aalen-Johansen cumulative incidence curves from cifplot()
 interest as 1, and competing risks as 2. In the
 <code>diabetes.complications</code> data frame, <code>epsilon</code>
 follows this convention. With <code>panel.per.event = TRUE</code>,
-<code>cifplot()</code> visualizes the cumulative incidence functions
-(CIFs), with the CIF of diabetic retinopathy (<code>epsilon = 1</code>)
-shown on the left and the CIF of macrovascular complications
-(<code>epsilon = 2</code>) on the right.</p>
+<code>cifplot()</code> visualizes both competing events, with the CIF of
+diabetic retinopathy (<code>epsilon = 1</code>) shown on the left and
+the CIF of macrovascular complications (<code>epsilon = 2</code>) on the
+right.</p>
 </div>
 <div id="why-cifmodeling" class="section level2">
 <h2>Why cifmodeling?</h2>
+<p>In clinical and epidemiologic research, analysts often need to handle
+censoring, competing risks, and intercurrent events (e.g. treatment
+switching), but existing R packages typically separate these tasks
+across different interfaces. <strong>cifmodeling</strong> provides a
+unified, publication-ready toolkit that integrates nonparametric
+estimation, regression modeling, and visualization for survival and
+competing risks data. The tools assist users in the following ways:</p>
 <ul>
-<li><strong>Unified interface</strong> for Kaplan–Meier and
+<li><strong>Unified interface</strong> for the Kaplan–Meier and
 Aalen–Johansen curves, with survival and competing risks handled by the
 same <code>Event()</code> + formula + data syntax.</li>
-<li><strong>Effects on the CIF scale</strong>: while Fine-Gray models
-subdistribution hazards, <code>polyreg()</code> directly targets ratios
-of CIFs (risk ratios, odds ratios, subdistribution hazard ratios), so
-parameters align closely with differences seen in CIF curves.</li>
+<li><strong>Effects on the CIF scale</strong>: while the Fine-Gray
+models subdistribution hazards, <code>polyreg()</code> directly targets
+ratios of CIFs (risk ratios, odds ratios, subdistribution hazard
+ratios), so parameters align closely with differences seen in CIF
+curves.</li>
 <li><strong>Coherent, joint modeling of all competing events</strong>:
 <code>polyreg()</code> models all cause-specific CIFs together,
 parameterizing the nuisance structure with polytomous log odds products
 and enforcing that their CIFs sum to at most one.</li>
 <li><strong>Tidy summaries and reporting</strong>: support for
 <code>generics::tidy()</code>, <code>glance()</code>, and
-<code>augment()</code>, which integrates <code>polyreg()</code> smoothly
+<code>augment()</code>, which integrate <code>polyreg()</code> smoothly
 with <code>modelsummary</code> and other broom-style tools.</li>
 <li><strong>Publication-ready graphics</strong> built on
 <code>ggsurvfit</code> and <code>ggplot2</code>, including
-at-risk/CIF+CI tables, censoring/competing-risk/intercurrent-event
-marks, and multi-panel layouts.</li>
+number-at-risk/CIF+CI tables,
+censoring/competing-risk/intercurrent-event marks, and multi-panel
+layouts.</li>
 </ul>
 </div>
 <div id="tools-for-survival-and-competing-risks-analysis" class="section level2">
 <h2>Tools for survival and competing risks analysis</h2>
-<p>In clinical and epidemiological research, analysts often need to
-handle censoring, competing risks, and intercurrent events
-(e.g. treatment switching), but existing R packages typically separate
-these tasks across different interfaces. <code>cifmodeling</code>
-provides a unified, publication-ready toolkit that integrates
-nonparametric estimation, regression modelling, and visualization for
-survival and competing risks data. The package is centered around three
+<p>The <strong>cifmodeling</strong> package is centered around three
 tightly connected functions:</p>
 <ul>
-<li><p><code>cifplot()</code> typically generates a survival or CIF
-curve with marks that represent censoring, competing risks and
-intercurrent events. <strong>Multiple standard error (SE) estimators and
-confidence interval (CI) methods valid for unweighted and weighted data
-are supported.</strong> The visualization is built on top of
-<code>ggsurvfit</code> and <code>ggplot2</code>.</p></li>
-<li><p><code>cifpanel()</code> creates a multi-panel figure for
+<li><code>cifplot()</code> generates a survival or cumulative incidence
+function (CIF) curve. The visualization is built on top of
+<code>ggsurvfit</code> and <code>ggplot2</code>.</li>
+<li><code>cifpanel()</code> creates multi-panel displays for
 survival/CIF curves, arranged either <strong>in a grid layout or as an
-inset overlay</strong>.</p></li>
-<li><p><code>polyreg()</code> fits <strong>coherent regression
-models</strong> of CIFs using polytomous log odds products.</p></li>
+inset overlay</strong>.</li>
+<li><code>polyreg()</code> fits <strong>coherent regression
+models</strong> on all cause-specific CIFs simultaneously to estimate
+RR/OR/SHR, offering a practical complement to Fine-Gray.</li>
 </ul>
 <p>These functions adopt a formula + data syntax, return tidy,
 publication-ready outputs, and integrate seamlessly with
 <code>ggsurvfit</code> and <code>modelsummary</code> for visualization
 and reporting.</p>
+<blockquote>
+<p><strong>Explore the main features visually:</strong><br />
+See the <a href="https://gestimation.github.io/cifmodeling/articles/gallery.html">Gallery</a>
+for a curated set of examples using <code>cifplot()</code> and
+<code>cifpanel()</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Interested in the precise variance formulas and influence
+functions for the Aalen-Johansen estimator?</strong><br />
+Visit <a href="https://gestimation.github.io/cifmodeling/articles/formulas.html">Computational
+formulas in cifcurve()</a>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Learn the modeling framework with
+<code>polyreg()</code>:</strong><br />
+See the <a href="https://gestimation.github.io/cifmodeling/articles/polyreg.html">Direct
+polytomous regression</a> for coherent, joint modeling of all
+cause-specific CIFs.</p>
+</blockquote>
+<blockquote>
+<p><strong>Prefer to build intuition before diving into
+code?</strong><br />
+Visit the <em>Coffee and Research – Story and Quiz</em> series for
+narrative-style introductions to study design, survival and competing
+risks analysis, and frequentist and causality thinking: <a href="https://gestimation.github.io/coffee-and-research/en/" class="uri">https://gestimation.github.io/coffee-and-research/en/</a></p>
+</blockquote>
 </div>
 <div id="position-in-the-survival-ecosystem" class="section level2">
 <h2>Position in the survival ecosystem</h2>
@@ -428,7 +460,7 @@ API for survival data. In combination with the
 <strong>ggsurvfit</strong> package, <code>survival::survfit()</code> can
 produce publication-ready survival plots. For CIF plots, however,
 integration in the general ecosystem is less streamlined.
-<code>cifmodeling</code> fills this gap by offering
+<strong>cifmodeling</strong> fills this gap by offering
 <code>cifplot()</code> for survival/CIF plots and multi-panel figures
 via a single, unified interface.</p>
 <p>Beyond providing a unified interface, <code>cifcurve()</code> also
@@ -454,9 +486,15 @@ high-quality figures, and</li>
 <li>fall back to the <code>ggplot</code> ecosystem when you want full
 artistic control.</li>
 </ul>
-<p>The <strong>mets</strong> package is a more specialised toolkit that
+<p>The <strong>causalRisk</strong> package offers IPW-based estimation
+of counterfactual cumulative risks and hazards. It is most relevant when
+treatment, censoring, and missingness mechanisms must be modeled
+explicitly. In contrast, <strong>cifmodeling</strong> focuses on
+nonparametric estimation and direct CIF regression rather than
+structural causal models.</p>
+<p>The <strong>mets</strong> package is a more specialized toolkit that
 provides advanced methods for competing risks analysis.
-<code>cifmodeling::polyreg()</code> focuses on coherent modelling of all
+<code>cifmodeling::polyreg()</code> focuses on coherent modeling of all
 CIFs simultaneously to estimate the exposure effects in terms of
 RR/OR/SHR. This coherence can come with longer runtimes for large
 problems. If you prefer fitting separate regression models for each
@@ -464,6 +502,95 @@ competing event or specifically need the Fine-Gray models (Fine and Gray
 1999) and the direct binomial models (Scheike, Zhang and Gerds 2008),
 <code>mets::cifreg()</code> and <code>mets::binreg()</code> are
 excellent choices.</p>
+<p>In short, <strong>cifmodeling</strong> provides a unified high-level
+grammar for estimation, visualization, and direct CIF regression —
+something no existing package currently offers in one place.</p>
+<table>
+<colgroup>
+<col width="23%" />
+<col width="16%" />
+<col width="22%" />
+<col width="10%" />
+<col width="16%" />
+<col width="11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>cifmodeling</th>
+<th>survival</th>
+<th>cmprsk</th>
+<th>mets</th>
+<th>ggsurvfit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AJ estimator</td>
+<td>Yes</td>
+<td>Yes (multistate <code>survfit</code>)</td>
+<td>Yes (<code>cuminc</code>)</td>
+<td>Yes</td>
+<td>Depends on input</td>
+</tr>
+<tr class="even">
+<td>Weighted AJ estimator and valid SE</td>
+<td>Yes (IPW + IF-based SE)</td>
+<td>Yes (case weights / robust SE)</td>
+<td>No</td>
+<td>Yes (IPW + IF-based SE)</td>
+<td>Depends on input</td>
+</tr>
+<tr class="odd">
+<td>Gray test</td>
+<td>No</td>
+<td>No (only log-rank via <code>survdiff</code>)</td>
+<td>Yes (<code>cuminc</code>)</td>
+<td>No</td>
+<td><code>tidycmprsk::glance()</code> + <code>add_pvalue()</code></td>
+</tr>
+<tr class="even">
+<td>Fine–Gray model</td>
+<td>No</td>
+<td><code>finegray</code>+<code>coxph</code></td>
+<td><code>crr</code></td>
+<td><code>cifregFG</code></td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Direct CIF regression</td>
+<td><code>polyreg</code></td>
+<td>No</td>
+<td>No</td>
+<td><code>cifreg</code>, <code>binreg</code></td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Surv()/Event() interface</td>
+<td>Yes (<code>Event</code>, <code>Surv</code>)</td>
+<td>Yes (<code>Surv</code>)</td>
+<td>No (<code>ftime</code>/<code>fstatus</code>)</td>
+<td>Yes (<code>Event</code>, <code>Surv</code>)</td>
+<td>Yes (<code>Surv</code>, <code>ggcuminc</code> + tidiers)</td>
+</tr>
+<tr class="odd">
+<td>Publication-ready survival/CIF plot</td>
+<td>Yes (<code>cifplot</code>, <code>cifpanel</code>)</td>
+<td><code>plot</code> (base)</td>
+<td><code>plot.cuminc</code> (base)</td>
+<td><code>plot</code> (base)</td>
+<td>Designed for publication</td>
+</tr>
+<tr class="even">
+<td>Support for tidy/glance/augment</td>
+<td>Yes (<code>polyreg</code> + methods)</td>
+<td>Yes (via <strong>broom</strong>)</td>
+<td>Yes (via <strong>tidycmprsk</strong>)</td>
+<td>No</td>
+<td>Yes (via <strong>broom</strong>)</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div id="installation" class="section level2">
 <h2>Installation</h2>
@@ -473,19 +600,16 @@ The examples in this document also use <code>ggplot2</code>,
 <code>ggsurvfit</code>, <code>patchwork</code> and
 <code>modelsummary</code> for tabulation and plotting. Install the core
 package and these companion packages with:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Install cifmodeling from GitHub</span></span>
-<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;gestimation/cifmodeling&quot;</span>)</span>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Install cifmodeling with core dependencies</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;cifmodeling&quot;</span>, <span class="st">&quot;Rcpp&quot;</span>, <span class="st">&quot;nleqslv&quot;</span>, <span class="st">&quot;boot&quot;</span>))</span>
 <span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co"># Core dependencies</span></span>
-<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;Rcpp&quot;</span>, <span class="st">&quot;nleqslv&quot;</span>, <span class="st">&quot;boot&quot;</span>))</span>
-<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co"># Recommended packages for plotting and tabulation in this README</span></span>
-<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;ggplot2&quot;</span>, <span class="st">&quot;ggsurvfit&quot;</span>, <span class="st">&quot;patchwork&quot;</span>, <span class="st">&quot;modelsummary&quot;</span>))</span></code></pre></div>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co"># Recommended packages for plotting and tabulation in this README</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;ggplot2&quot;</span>, <span class="st">&quot;ggsurvfit&quot;</span>, <span class="st">&quot;patchwork&quot;</span>, <span class="st">&quot;modelsummary&quot;</span>))</span></code></pre></div>
 </div>
 <div id="quality-control" class="section level2">
 <h2>Quality control</h2>
-<p><code>cifmodeling</code> includes an extensive test suite built with
-<strong>testthat</strong>, which checks the numerical accuracy and
+<p><strong>cifmodeling</strong> includes an extensive test suite built
+with <strong>testthat</strong>, which checks the numerical accuracy and
 graphical consistency of all core functions (<code>cifcurve()</code>,
 <code>cifplot()</code>, <code>cifpanel()</code>, and
 <code>polyreg()</code>). The estimators are routinely compared against

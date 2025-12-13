@@ -1,8 +1,18 @@
+# cifmodeling 0.9.6
+
+* Documentation and tests were polished for CRAN submission.
+* Fixed GCC r-devel warning (`-Wstringop-overread`) triggered in `calculateAJ_Rcpp` (no change to user-facing results).
+
+# cifmodeling 0.9.5
+
+* First CRAN release.
+* Documentation and tests were polished for CRAN submission.
+
 # cifmodeling 0.9.4
 
 * Sixth CRAN submission.
-  Invalid DESCRIPTION file, software names were single quoted. 
-  Rebuilt and resubmitted.
+
+Invalid DESCRIPTION file, software names were single quoted. Rebuilt and resubmitted.
 
 # cifmodeling 0.9.3
 

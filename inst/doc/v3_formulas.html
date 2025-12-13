@@ -247,9 +247,10 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 t_D\)</span> represent the distinct event times. For each event time
 <span class="math inline">\(j=1,\ldots,D\)</span>, let <span class="math inline">\(Y_j\)</span> be the size of the risk set (the
 number of surviving observations) just prior to <span class="math inline">\(t_j\)</span>.</p>
-<p>Survival data is expected when
-<code>outcome.type = &quot;survival&quot;</code>. Let <span class="math inline">\(d_j\)</span> be the number of failures at <span class="math inline">\(t_j\)</span>. The Kaplan–Meier estimator of the
-survival function <span class="math inline">\(S(t)\)</span> is as
+<p>Survival data is assumed when <code>outcome.type = &quot;survival&quot;</code>.
+Let <span class="math inline">\(d_j\)</span> be the number of failures
+at <span class="math inline">\(t_j\)</span>. The Kaplan–Meier estimator
+of the survival function <span class="math inline">\(S(t)\)</span> is as
 below.</p>
 <p><strong>Kaplan–Meier estimator</strong></p>
 <p><span class="math display">\[
@@ -271,15 +272,17 @@ case.</p>
 \textrm{Var}\!\left\{\hat{S}(t)\right \}
 = \hat{S}(t)^2\sum_{t_j \le t} \frac{d_j}{Y_j^2}
 \]</span></p>
-<p>Suppose that the survival data consists of <span class="math inline">\(\{T_i, d_i, w_i\}\)</span>, independent sample of
-right-censored survival data with weights (<span class="math inline">\(i=1,...,N\)</span>). Let <span class="math inline">\(d_j^w\)</span> and <span class="math inline">\(Y_j^w\)</span> be the weighted number of failures
+<p>Xie and Liu (2005) considered Greenwood-type variance for the
+weighted Kaplan–Meier estimator. Suppose that the survival data consists
+of <span class="math inline">\(\{T_i, d_i, w_i\}\)</span> (<span class="math inline">\(i=1,...,N\)</span>), an independent sample of
+right-censored survival data with weights. Let <span class="math inline">\(d_j^w\)</span> and <span class="math inline">\(Y_j^w\)</span> be the weighted number of failures
 and the weighted number at risk, respectively, at time <span class="math inline">\(t_j\)</span>. The weighted Kaplan–Meier estimator
 of the survival function <span class="math inline">\(S(t)\)</span>
 is</p>
 <p><span class="math display">\[
 \hat{S}(t) = \prod_{t_j \le t} \left( 1 - \frac{d_j^w}{Y_j^w} \right).
-\]</span> Xie and Liu (2005) proposed the Greenwood-type variance for
-the weighted Kaplan–Meier estimator.</p>
+\]</span> The variance proposed by Xie and Liu (2005) is expressed as an
+adjusted Greenwood formula,</p>
 <p><strong>Greenwood variance for weighted Kaplan–Meier</strong> <span class="math display">\[
 \textrm{Var}\!\left\{\hat{S}(t)\right \}
 = \hat{S}(t)^2\sum_{t_j \le t} \frac{d_j^w Y_j}{M_j Y_j^w(Y_j^w -
@@ -289,7 +292,7 @@ adjustment factor defined as <span class="math display">\[
 M_j = \frac{\left(\sum_{t_i \geq t_j} w_i \right)^2}{\sum_{t_i \geq t_j}
 w_i^2}.
 \]</span> The Tsiatis-type variance is calculated as follows in the same
-spirits.</p>
+spirit.</p>
 <p><strong>Tsiatis variance for weighted Kaplan–Meier</strong> <span class="math display">\[
 \textrm{Var}\!\left\{\hat{S}(t)\right \}
 = \hat{S}(t)^2\sum_{t_j \le t} \frac{d_j^w Y_j}{M_j (Y_j^w)^2}
@@ -389,7 +392,7 @@ return the conventional log-survival SEs from
 constructs intervals on the probability scale using the requested
 transformation:
 <code>&quot;arcsine-square root&quot;</code>/<code>&quot;arcsin&quot;</code>/<code>&quot;a&quot;</code>
-(default), <code>&quot;plain</code>, <code>&quot;log&quot;</code>,
+(default), <code>&quot;plain&quot;</code>, <code>&quot;log&quot;</code>,
 <code>&quot;log-log&quot;</code>, or <code>&quot;logit&quot;</code>. Passing
 <code>&quot;none&quot;</code>/<code>&quot;n&quot;</code> skips interval computation
 entirely. The function exponentiates back to the probability scale,
