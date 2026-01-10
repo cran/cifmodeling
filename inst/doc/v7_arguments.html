@@ -254,9 +254,19 @@ stratification variable on the right-hand side. Unlike
 <li><code>data</code> A data frame containing variables in
 <code>formula</code>.</li>
 <li><code>weights</code> Optional name of the weight variable in
-<code>data</code>. Weights must be nonnegative.</li>
+<code>data</code>. Weights must be nonnegative.
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD:vignettes/arguments.Rmd</li>
+<li><h1 id="subset.condition-optional-character-string-giving-a-logical-condition-to-subset-data-default-null."><code>subset.condition</code>
+Optional character string giving a logical condition to subset
+<code>data</code> (default <code>NULL</code>).</h1></li>
+<li><code>n.risk.type</code> Character string; one of
+<code>&quot;weighted&quot;</code>, <code>&quot;unweighted&quot;</code>, or
+<code>&quot;ess&quot;</code>. Controls which risk set size is returned in
+<code>$n.risk</code> without affecting estimates or standard errors
+(default <code>&quot;weighted&quot;</code>).</li>
 <li><code>subset.condition</code> Optional character expression to
-subset <code>data</code> before analysis.</li>
+subset <code>data</code> before analysis. &gt;&gt;&gt;&gt;&gt;&gt;&gt;
+c37257fab9b9eea022f85536a2cf550f9b836311:vignettes/v7_arguments.Rmd</li>
 <li><code>na.action</code> A function specifying the action to take on
 missing values (default <code>na.omit</code>).</li>
 <li><code>outcome.type</code> Character string specifying the type of
@@ -305,16 +315,26 @@ truncate probabilities away from 0 and 1 (default
 <div id="cifplot" class="section level2">
 <h2>cifplot()</h2>
 <ul>
-<li><code>formula_or_fit</code> A model formula or a survfit object.
-Note: When a formula is supplied, the left-hand side must be
-<code>Event(time, status)</code> or
-<code>survival::Surv(time, status)</code>.</li>
+<li><code>formula_or_fit</code> Either a model formula or a survfit
+object. When a formula is supplied, the LHS must be
+<code>Event(time, status)</code> or <code>Surv(time, status)</code>. The
+RHS specifies an optional stratification variable.</li>
 <li><code>data</code> A data frame containing variables in
 <code>formula</code>.</li>
 <li><code>weights</code> Optional name of the weight variable in
-<code>data</code>. Weights must be nonnegative.</li>
+<code>data</code>. Weights must be nonnegative.
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD:vignettes/arguments.Rmd</li>
+<li><h1 id="subset.condition-optional-character-string-giving-a-logical-condition-to-subset-data-default-null.-1"><code>subset.condition</code>
+Optional character string giving a logical condition to subset
+<code>data</code> (default <code>NULL</code>).</h1></li>
+<li><code>n.risk.type</code> Character string; one of
+<code>&quot;weighted&quot;</code>, <code>&quot;unweighted&quot;</code>, or
+<code>&quot;ess&quot;</code>. Controls which risk set size is returned in
+<code>$n.risk</code> without affecting estimates or standard errors
+(default <code>&quot;weighted&quot;</code>).</li>
 <li><code>subset.condition</code> Optional character expression to
-subset <code>data</code> before analysis.</li>
+subset <code>data</code> before analysis. &gt;&gt;&gt;&gt;&gt;&gt;&gt;
+c37257fab9b9eea022f85536a2cf550f9b836311:vignettes/v7_arguments.Rmd</li>
 <li><code>na.action</code> A function specifying the action to take on
 missing values (default <code>na.omit</code>).</li>
 <li><code>outcome.type</code> Character string specifying the type of
@@ -496,6 +516,8 @@ curve (default <code>\code{</code>FALSE`).</li>
 <code>ggsurvfit</code> plot.</li>
 <li><code>dpi.ggsave</code> Numeric specify dpi of the
 <code>ggsurvfit</code> plot.</li>
+<li><code>...</code> Additional arguments passed to internal helper
+functions.</li>
 </ul>
 </div>
 <div id="cifpanel" class="section level2">
@@ -516,9 +538,19 @@ provided, overrides <code>formula</code>.</p></li>
 <li><p><code>data</code> A data frame containing variables in
 <code>formula</code>.</p></li>
 <li><p><code>weights</code> Optional name of the weight variable in
-<code>data</code>. Weights must be nonnegative.</p></li>
+<code>data</code>. Weights must be nonnegative.
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD:vignettes/arguments.Rmd</p></li>
+<li><h1 id="subset.condition-optional-character-string-giving-a-logical-condition-to-subset-data-default-null.-2"><code>subset.condition</code>
+Optional character string giving a logical condition to subset
+<code>data</code> (default <code>NULL</code>).</h1></li>
+<li><p><code>n.risk.type</code> Character string; one of
+<code>&quot;weighted&quot;</code>, <code>&quot;unweighted&quot;</code>, or
+<code>&quot;ess&quot;</code>. Controls which risk set size is returned in
+<code>$n.risk</code> without affecting estimates or standard errors
+(default <code>&quot;weighted&quot;</code>).</p></li>
 <li><p><code>subset.condition</code> Optional character expression to
-subset <code>data</code> before analysis.</p></li>
+subset <code>data</code> before analysis. &gt;&gt;&gt;&gt;&gt;&gt;&gt;
+c37257fab9b9eea022f85536a2cf550f9b836311:vignettes/v7_arguments.Rmd</p></li>
 <li><p><code>na.action</code> A function specifying the action to take
 on missing values (default <code>na.omit</code>).</p></li>
 <li><p><code>outcome.type</code> Character string specifying the type of
@@ -655,6 +687,9 @@ stratification variable used to adjust for dependent censoring (default
 <code>NULL</code>).</li>
 <li><code>data</code> A data frame containing the outcome, exposure and
 nuisance covariates referenced by <code>nuisance.model</code>.</li>
+<li><code>subset.condition</code> Optional character string giving a
+logical condition to subset <code>data</code> (default
+<code>NULL</code>).</li>
 <li><code>na.action</code> A function specifying the action to take on
 missing values (default <code>na.omit</code>).</li>
 <li><code>code.event1</code> Integer code of the event of interest

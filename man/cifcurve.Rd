@@ -8,6 +8,7 @@ cifcurve(
   formula,
   data,
   weights = NULL,
+  n.risk.type = "weighted",
   subset.condition = NULL,
   na.action = na.omit,
   outcome.type = c("survival", "competing-risk"),
@@ -32,6 +33,10 @@ Unlike \code{\link[=cifplot]{cifplot()}}, this function does not accept a fitted
 \item{data}{A data frame containing variables in the formula.}
 
 \item{weights}{Optional name of the weight variable in \code{data}. Weights must be nonnegative.}
+
+\item{n.risk.type}{Character string; one of \code{"weighted"}, \code{"unweighted"}, or \code{"ess"}.
+Controls which risk set size is returned in \verb{$n.risk} without affecting estimates
+or standard errors. (default \code{"weighted"}).}
 
 \item{subset.condition}{Optional character string giving a logical condition to subset
 \code{data} (default \code{NULL}).}
@@ -83,7 +88,9 @@ This enables an independent use of standard methods for \code{survfit} such as:
 \item \code{quantile()}: quantile estimates with CIs
 }
 
-Note that some methods (e.g. \code{residuals.survfit}) may not be supported.
+Note that \verb{$n.risk}, \verb{$n.event}, and \verb{$n.censor} are rounded up to the nearest integer
+regardless of whether the data is weighted or not.
+Some methods (e.g. \code{residuals.survfit}) may not be supported.
 }
 \description{
 Core estimation routine that computes a survfit-compatible object
@@ -101,6 +108,14 @@ the KM estimator with the chosen variance / CI transformation.
 \item When \code{outcome.type = "competing-risk"}, this computes the AJ estimator of CIF for \code{code.event1}.
 The returned \verb{$surv} is \strong{1 - CIF}, i.e. in the format that ggsurvfit expects.
 \item Use \code{\link[=cifplot]{cifplot()}} if you want to go straight to a figure; use \code{\link[=cifcurve]{cifcurve()}} if you only want the numbers.
+}
+}
+
+\subsection{Risk set display}{
+\itemize{
+\item Set \code{n.risk.type} to control whether \verb{$n.risk} reflects weighted, unweighted,
+or Kish effective sample size (ESS) counts. This only affects the reported
+counts (e.g., for plotting or debugging) and leaves estimates and SEs unchanged.
 }
 }
 

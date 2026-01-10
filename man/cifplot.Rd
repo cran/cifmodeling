@@ -19,6 +19,7 @@ cifplot(
   error = NULL,
   conf.type = "arcsine-square root",
   conf.int = 0.95,
+  n.risk.type = c("weighted", "unweighted", "ess"),
   type.y = NULL,
   label.x = "Time",
   label.y = NULL,
@@ -120,6 +121,10 @@ SEs and CIs based on influence functions (\code{"if"}) is recommended for weight
 used internally (default \verb{arcsine-square root}).}
 
 \item{conf.int}{Numeric two-sided level of CIs (default \code{0.95}).}
+
+\item{n.risk.type}{Character string; one of \code{"weighted"}, \code{"unweighted"}, or \code{"ess"}.
+Controls which risk set size is returned in \verb{$n.risk} without affecting estimates
+or standard errors. (default \code{"weighted"}).}
 
 \item{type.y}{Character string specifying the y-scale. For survival/CIF curves,
 \code{"surv"} implies survival probabilities and \code{"risk"} implies CIF
@@ -266,7 +271,9 @@ invisibly for further modification (default \code{FALSE}).}
 
 \item{dpi.ggsave}{Numeric DPI passed to \code{ggplot2::ggsave()} (default \code{300}).}
 
-\item{survfit.info, axis.info, visual.info, panel.info, style.info, print.info, ggsave.info}{Internal lists used for programmatic control. Not intended for direct user input.}
+\item{survfit.info, axis.info, visual.info, panel.info, style.info, inset.info, print.info, ggsave.info}{Internal lists used for programmatic control. Not intended for direct user input.}
+
+\item{...}{Additional arguments passed to internal helper functions.}
 }
 \value{
 A \code{"cifplot"} object (a list) with at least the following elements:
@@ -281,21 +288,22 @@ internal lists storing the fitted curves and display settings
 \item \code{call}: the original function call
 }
 
-The object is returned invisibly. When a panel mode is active and
-\code{print.panel = TRUE}, the panel is also printed in interactive sessions.
+When a panel mode is active and \code{print.panel = TRUE}, the panel is also printed in interactive sessions.
 }
 \description{
 This function generates a survival or CIF curve from a unified formula–data
 interface or from an existing survfit object. When a formula is supplied,
-the LHS is typically \code{Event()} or \code{survivai::Surv()}, and the RHS specifies
+the LHS is typically \code{Event()} or \code{survival::Surv()}, and the RHS specifies
 an optional stratification variable. In addition to the curves themselves,
 \code{\link[=cifplot]{cifplot()}} can add numbers-at-risk tables, tables of point estimates and
 CIs, censoring marks, competing-risk marks, and intercurrent-event marks.
 
+For usual single-panel mode, the function returns an object whose \code{plot}
+component is a regular ggplot object that can be further modified
+(compatible with \code{+} and \verb{\%+\%}).
 For more complex multi-panel displays, \code{\link[=cifplot]{cifplot()}} can internally call
 \code{\link[=cifpanel]{cifpanel()}} via several “panel modes” (per event, per variable, or
-censoring-focused). The function returns an object whose \code{plot} component
-is a regular ggplot object that can be further modified (compatible with \code{+} and \verb{\%+\%}).
+censoring-focused).
 }
 \details{
 \subsection{Typical use cases}{
@@ -319,6 +327,10 @@ is a regular ggplot object that can be further modified (compatible with \code{+
 \item \code{conf.int} sets the two-sided level (default 0.95)
 \item \code{conf.type} chooses the transformation (\code{"arcsine-square root"}, \code{"plain"}, \code{"log"}, \code{"log-log"}, \code{"logit"}, or \code{"none"})
 \item \code{error} chooses the estimator for SE (\code{"greenwood"}, \code{"tsiatis"} or \code{"if"} for survival curves and \code{"delta"}, \code{"aalen"} or \code{"if"} for CIFs)
+}
+\item \strong{Risk sets used in tables}
+\itemize{
+\item \code{n.risk.type} controls whether \verb{$n.risk} reflects weighted, unweighted, or effective sample size counts when building risk tables (forwarded to \code{\link[=cifcurve]{cifcurve()}}); when a fitted \code{survfit} object is supplied, existing risk sets are used as-is.
 }
 }
 }
@@ -461,4 +473,3 @@ cifplot(Event(t,epsilon) ~ fruitq,
 \seealso{
 \code{\link[=polyreg]{polyreg()}} for log-odds product modeling of CIFs; \code{\link[=cifcurve]{cifcurve()}} for KM/AJ estimators; \code{\link[=cifpanel]{cifpanel()}} for display of multiple CIFs; \link[ggsurvfit:ggsurvfit]{ggsurvfit::ggsurvfit}, \link[patchwork:patchwork-package]{patchwork::patchwork} and \link[modelsummary:modelsummary]{modelsummary::modelsummary} for display helpers.
 }
-\keyword{internal}

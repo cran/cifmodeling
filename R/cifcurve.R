@@ -29,6 +29,11 @@
 #'  The returned `$surv` is **1 - CIF**, i.e. in the format that ggsurvfit expects.
 #' - Use [cifplot()] if you want to go straight to a figure; use [cifcurve()] if you only want the numbers.
 #'
+#' ### Risk set display
+#' - Set `n.risk.type` to control whether `$n.risk` reflects weighted, unweighted,
+#'   or Kish effective sample size (ESS) counts. This only affects the reported
+#'   counts (e.g., for plotting or debugging) and leaves estimates and SEs unchanged.
+#'
 #' ### Standard error and confidence intervals
 #'
 #' | Argument | Description | Default |
@@ -48,7 +53,9 @@
 #' -   `mean()`: restricted mean survival estimates with CIs
 #' -   `quantile()`: quantile estimates with CIs
 #'
-#' Note that some methods (e.g. `residuals.survfit`) may not be supported.
+#' Note that `$n.risk`, `$n.event`, and `$n.censor` are rounded up to the nearest integer
+#' regardless of whether the data is weighted or not.
+#' Some methods (e.g. `residuals.survfit`) may not be supported.
 #'
 #' @examples
 #' data(diabetes.complications)
@@ -76,6 +83,7 @@ cifcurve <- function(
     formula,
     data,
     weights = NULL,
+    n.risk.type = "weighted",
     subset.condition = NULL,
     na.action = na.omit,
     outcome.type = c("survival","competing-risk"),
@@ -90,11 +98,19 @@ cifcurve <- function(
     engine = "calculateAJ_Rcpp",
     prob.bound = 1e-7
 ) {
-  outcome.type  <- util_check_outcome_type(outcome.type, formula = formula, data = data)
-  out_read_surv <- util_read_surv(formula, data, weights,
-                                  code.event1, code.event2, code.censoring,
-                                  subset.condition, na.action)
-  error <- curve_check_error(error, outcome.type, weights)
+  outcome.type <- util_check_outcome_type(outcome.type, formula = formula, data = data)
+  n.risk.type <- util_check_n_risk_type(n.risk.type)
+  substitute_weights <- substitute(weights)
+  has_weights_user <- !(missing(weights) || identical(substitute_weights, quote(NULL)))
+  out_read_surv <- eval(substitute(
+    util_read_surv(
+      formula = formula, data = data, weights = arg_weights,
+      code.event1 = code.event1, code.event2 = code.event2, code.censoring = code.censoring,
+      subset.condition = subset.condition, na.action = na.action
+    ),
+    list(arg_weights = substitute_weights)
+  ))
+  error <- curve_check_error(error, outcome.type, weights = out_read_surv$w, has_weights = has_weights_user)
   call <- match.call()
 
   strata_fac   <- as.factor(out_read_surv$strata)
@@ -123,9 +139,9 @@ cifcurve <- function(
       time      = out_km$time,
       surv      = out_km$surv,
       n         = out_km$n,
-      n.risk    = out_km$n.risk,
-      n.event   = out_km$n.event,
-      n.censor  = out_km$n.censor,
+      n.risk    = ceiling(out_km$n.risk),
+      n.event   = ceiling(out_km$n.event),
+      n.censor  = ceiling(out_km$n.censor),
       std.err   = out_km$std.err,
       std.err.cif = out_km$`std.err.cif`,
       upper     = if (is.null(conf.type) || conf.type %in% c("none","n")) NULL else out_ci$upper,
@@ -139,6 +155,7 @@ cifcurve <- function(
       names(out_km$strata) <- strata_fullnames
       survfit_object$strata <- out_km$strata
     }
+    survfit_object$n.risk.type <- n.risk.type
     survfit_object <- harmonize_engine_output(survfit_object)
     class(survfit_object) <- "survfit"
     return(survfit_object)
@@ -173,9 +190,9 @@ cifcurve <- function(
       time        = out_aj$time1,
       surv        = out_aj$surv,
       n           = n,
-      n.risk      = n.risk,
-      n.event     = out_aj$n.event1,
-      n.censor    = out_aj$n.censor,
+      n.risk      = ceiling(n.risk),
+      n.event     = ceiling(out_aj$n.event1),
+      n.censor    = ceiling(out_aj$n.censor),
       std.err     = out_aj$std.err,
       std.err.cif = std_err_cif,
       upper       = if (is.null(conf.type) || conf.type %in% c("none","n")) NULL else out_ci$upper,
@@ -188,6 +205,7 @@ cifcurve <- function(
     if (any(as.integer(out_read_surv$strata) != 1))
       survfit_object$strata <- out_aj$strata1
 
+    survfit_object$n.risk.type <- n.risk.type
     survfit_object <- harmonize_engine_output(survfit_object)
     class(survfit_object) <- "survfit"
     return(survfit_object)
@@ -196,13 +214,14 @@ cifcurve <- function(
   out_cpp <- call_calculateAJ_Rcpp(
     t = out_read_surv$t,
     epsilon = as.integer(epsilon_norm),
-    w = out_read_surv$w,
+    w = if (has_weights_user) out_read_surv$w else NULL,
     strata = as.integer(out_read_surv$strata),
     error = error,
     conf.type = conf.type,
     conf.int = conf.int,
     report.influence.function = report.influence.function,
-    prob.bound = prob.bound
+    prob.bound = prob.bound,
+    n.risk.type = n.risk.type
   )
   if (length(strata_fullnames) && length(out_cpp$strata)) {
     names(out_cpp$strata) <- strata_fullnames
@@ -212,9 +231,13 @@ cifcurve <- function(
   }
   out_cpp$call <- call
   out_cpp <- harmonize_engine_output(out_cpp)
+  out_cpp$n.risk <- ceiling(out_cpp$n.risk)
+  out_cpp$n.censor <- ceiling(out_cpp$n.censor)
+  out_cpp$n.event <- ceiling(out_cpp$n.event)
+  out_cpp$n.risk.type <- n.risk.type
   if (isTRUE(report.survfit.std.err)) out_cpp$std.err <- out_cpp$std.err / out_cpp$surv
   class(out_cpp) <- "survfit"
-  out_cpp
+  return(out_cpp)
 }
 
 calculateAJ <- function(data) {
@@ -300,7 +323,7 @@ calculateAJ <- function(data) {
   )
 }
 
-curve_check_error <- function(x, outcome.type, weights = NULL) {
+curve_check_error <- function(x, outcome.type, weights = NULL, has_weights = NULL) {
   ot <- util_check_outcome_type(x = outcome.type, auto_message = FALSE)
 
   choices <- switch(
@@ -310,7 +333,10 @@ curve_check_error <- function(x, outcome.type, weights = NULL) {
     stop(sprintf("Invalid outcome.type: %s", outcome.type), call. = FALSE)
   )
 
-  has_weights <- !is.null(weights)
+  if (is.null(has_weights)) {
+    has_weights <- !is.null(weights) && length(weights) > 0
+  }
+
   fallback <- if (has_weights) {
     "if"
   } else if (ot == "survival") {
@@ -322,25 +348,18 @@ curve_check_error <- function(x, outcome.type, weights = NULL) {
   if (is.null(x)) return(fallback)
 
   normalize_error <- function(z) {
-    if (is.null(z)) return(NULL)
     z <- tolower(trimws(as.character(z)))
 
-    if (z %in% c("g", "greenwood")) {
-      return("greenwood")
-    }
-    if (z %in% c("t", "tsiatis")) {
-      return("tsiatis")
-    }
+    if (z %in% c("g", "greenwood")) return("greenwood")
+    if (z %in% c("t", "tsiatis"))   return("tsiatis")
     if (z %in% c("if", "influence function", "influence_function",
-                 "influence curve", "ic")) {
-      return("if")
-    }
+                 "influence curve", "ic")) return("if")
+    if (z %in% c("a", "aalen"))     return("aalen")
+    if (z %in% c("d", "delta"))     return("delta")
     z
   }
-
   x_norm <- normalize_error(x)
-
-  if (has_weights && ot == "competing-risk" && x_norm %in% c("aalen", "delta")) {
+  if (has_weights && x_norm != "if") {
     warning(
       sprintf("%s with weights: error='%s' is not supported; falling back to 'if'.",
               ot, as.character(x)),
@@ -359,12 +378,14 @@ curve_check_error <- function(x, outcome.type, weights = NULL) {
   fallback
 }
 
+
 call_calculateAJ_Rcpp <- function(t, epsilon, w = NULL, strata = NULL,
                                    error = "greenwood",
                                    conf.type = "arcsin",
                                    conf.int = 0.95,
                                    report.influence.function = FALSE,
-                                   prob.bound = 1e-5) {
+                                   prob.bound = 1e-5,
+                                   n.risk.type = "weighted") {
   calculateAJ_Rcpp(
     t = t,
     epsilon = epsilon,
@@ -374,7 +395,8 @@ call_calculateAJ_Rcpp <- function(t, epsilon, w = NULL, strata = NULL,
     conf_type = conf.type,
     conf_int = conf.int,
     return_if = isTRUE(report.influence.function),
-    prob_bound = prob.bound
+    prob_bound = prob.bound,
+    n_risk_type = n.risk.type
   )
 }
 
@@ -392,4 +414,3 @@ harmonize_engine_output <- function(out) {
   out$`conf.type`          <- out$`conf.type`          %||% "arcsine-square root"
   out
 }
-

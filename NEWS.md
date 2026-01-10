@@ -1,3 +1,16 @@
+# cifmodeling 0.9.8
+
+* Second CRAN release.
+
+# cifmodeling 0.9.7
+
+* Added `n.risk.type` to `cifcurve()` to optionally display weighted, unweighted,
+  or Kish ESS risk set sizes without changing estimates or SEs.
+* Modified the risk table of `cifplot()` to display integer values.
+* Simplified the special-case handling for `cloglog` by unifying axis-application
+  logic, improving maintainability without changing user-facing results.
+* Added/strengthened robust tests for axis limits and breaks behavior.
+
 # cifmodeling 0.9.6
 
 * Documentation and tests were polished for CRAN submission.
