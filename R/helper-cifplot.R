@@ -135,14 +135,7 @@ plot_apply_style <- function(
   if (style=="g") style <- "grid"
   style <- tolower(style)
   style <- match.arg(style)
-  style_theme <- switch(
-    style,
-    classic    = plot_style_classic(font.family, font.size, legend.position),
-    bold       = plot_style_bold(font.family, font.size, legend.position),
-    framed     = plot_style_framed(font.family, font.size, legend.position),
-    grid       = plot_style_grid(font.family, font.size, legend.position),
-    gray       = plot_style_gray(font.family, font.size, legend.position)
-  )
+  style_theme <- output_plot_style(style, font.family, font.size, legend.position)
 
   p <- p + style_theme
 
@@ -315,7 +308,13 @@ plot_normalize_strata <- function(x, median_threshold = 9L) {
   res
 }
 
-plot_normalize_formula_data <- function(formula, data, median_threshold = 9L) {
+plot_normalize_formula_data <- function(
+    formula,
+    data,
+    median_threshold = 9L,
+    subset.condition = NULL,
+    na.action = stats::na.omit
+) {
   if (!inherits(formula, "formula")) {
     return(list(data = data, info = list()))
   }
@@ -327,82 +326,34 @@ plot_normalize_formula_data <- function(formula, data, median_threshold = 9L) {
   }
 
   out_data <- data
+  prep <- createAnalysisDataset(
+    formula = formula,
+    data = data,
+    subset.condition = subset.condition,
+    na.action = util_normalize_na_action(na.action),
+    return.info = TRUE
+  )
+  reference_rows <- prep$row.index
   info <- list()
   for (var_name in rhs_vars) {
     if (!nzchar(var_name) || grepl("\\(", var_name, fixed = FALSE)) next
     if (!var_name %in% names(out_data)) next
-    norm <- plot_normalize_strata(out_data[[var_name]], median_threshold = median_threshold)
-    out_data[[var_name]] <- norm$values
+    norm <- plot_normalize_strata(
+      out_data[[var_name]][reference_rows],
+      median_threshold = median_threshold
+    )
+    if (identical(norm$strategy, "median")) {
+      below <- plot_default_labels$strata$below_median
+      above <- plot_default_labels$strata$above_median
+      values <- ifelse(out_data[[var_name]] > norm$cutpoint, above, below)
+      values[is.na(out_data[[var_name]])] <- NA_character_
+      out_data[[var_name]] <- factor(values, levels = c(below, above))
+    } else {
+      out_data[[var_name]] <- factor(out_data[[var_name]], levels = norm$levels)
+    }
     info[[var_name]] <- norm
   }
   list(data = out_data, info = info)
-}
-
-plot_style_classic <- function(font.family = "sans", font.size = 12, legend.position = "top") {
-  ggplot2::theme_classic(base_size = font.size, base_family = font.family) +
-    ggplot2::theme(
-      legend.position   = legend.position,
-      axis.title        = ggplot2::element_text(size = font.size + 3, family = font.family),
-      axis.text         = ggplot2::element_text(size = font.size + 1, family = font.family),
-      legend.text       = ggplot2::element_text(size = font.size + 3, family = font.family),
-      legend.background = ggplot2::element_rect(fill = "transparent", color = NA),
-      panel.background  = element_rect(fill = "transparent", color = NA),
-      panel.border      = ggplot2::element_blank()
-    )
-}
-
-plot_style_bold <- function(font.family = "sans", font.size = 12, legend.position = "top") {
-  ggplot2::theme_classic(base_size = font.size, base_family = font.family) +
-    ggplot2::theme(
-      legend.position   = legend.position,
-      axis.title        = ggplot2::element_text(size = font.size + 2, face = "bold", family = font.family),
-      axis.text         = ggplot2::element_text(size = font.size,     family = font.family),
-      legend.text       = ggplot2::element_text(size = font.size + 2, family = font.family),
-      legend.background = ggplot2::element_rect(fill = "transparent", color = NA),
-      panel.background  = element_rect(fill = "transparent", color = NA),
-      panel.border      = ggplot2::element_blank()
-    )
-}
-
-plot_style_framed <- function(font.family = "sans", font.size = 12, legend.position = "top") {
-  ggplot2::theme_bw(base_size = font.size, base_family = font.family) +
-    ggplot2::theme(
-      legend.position   = legend.position,
-      axis.title        = ggplot2::element_text(size = font.size + 2, face = "bold", family = font.family),
-      axis.text         = ggplot2::element_text(size = font.size,     family = font.family),
-      legend.text       = ggplot2::element_text(size = font.size + 2, family = font.family),
-      legend.background = ggplot2::element_rect(fill = "transparent", color = NA),
-      panel.background  = element_rect(fill = "transparent", color = NA),
-      panel.grid        = ggplot2::element_blank(),
-      panel.border      = ggplot2::element_rect(color = "black", linewidth = 2)
-    )
-}
-
-plot_style_grid <- function(font.family = "sans", font.size = 12, legend.position = "top") {
-  ggplot2::theme_bw(base_size = font.size, base_family = font.family) +
-    ggplot2::theme(
-      legend.position   = legend.position,
-      axis.title        = ggplot2::element_text(size = font.size + 2, face = "bold", family = font.family),
-      axis.text         = ggplot2::element_text(size = font.size,     family = font.family),
-      legend.text       = ggplot2::element_text(size = font.size + 2, family = font.family),
-      legend.background = ggplot2::element_rect(fill = "transparent", color = NA),
-      panel.background  = element_rect(fill = "transparent", color = NA),
-      panel.border      = ggplot2::element_rect(color = "black", linewidth = 2)
-    )
-}
-
-plot_style_gray <- function(font.family = "sans", font.size = 12, legend.position = "top") {
-  ggplot2::theme_bw(base_size = font.size, base_family = font.family) +
-    ggplot2::theme(
-      legend.position   = legend.position,
-      axis.title        = ggplot2::element_text(size = font.size + 2, face = "bold", family = font.family),
-      axis.text         = ggplot2::element_text(size = font.size,     family = font.family),
-      legend.text       = ggplot2::element_text(size = font.size + 2, family = font.family),
-      legend.background = ggplot2::element_rect(fill = "transparent", color = NA),
-      panel.background  = element_rect(fill = 'gray97'),
-      panel.grid        = ggplot2::element_blank(),
-      panel.border      = ggplot2::element_rect(color = "black", linewidth = 0.2)
-    )
 }
 
 plot_draw_marks <- function(p, survfit_object, marks, type.y, shape, size) {

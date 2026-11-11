@@ -416,14 +416,14 @@ polyreg() results</h2>
 <li><code>output</code> controls the destination of the table (e.g.,
 <code>&quot;markdown&quot;</code>, <code>&quot;latex&quot;</code>, <code>&quot;html&quot;</code>, or a
 file path such as <code>&#39;results/cif_table.docx&#39;</code>).</li>
-<li><code>coef_map</code> or <code>coef_rename</code> renames model
-terms for interpretability.</li>
-<li><code>statistic</code> specifies which uncertainty summaries to
-display. Examples: <code>statistic = &quot;p.value&quot;</code> for p-values,
-<code>statistic = &quot;conf.int&quot;</code> for Wald CIs,
-<code>statistic = &quot;t&quot;</code> for t statistics,
-<code>and statistic = &quot;z&quot;</code> for z statistics, instead of SEs
-(default).</li>
+<li><code>coef_map</code> renames model terms for interpretability.</li>
+<li><code>statistic = &quot;conf.int&quot;</code> displays confidence intervals.
+Set <code>conf_level = 0.95</code> for 95% intervals and
+<code>exponentiate = TRUE</code> to display estimates and limits on the
+ratio scale.</li>
+<li>Use <code>statistic = &quot;p.value&quot;</code> to display p-values or
+<code>statistic = &quot;statistic&quot;</code> to display z statistics. The
+default displays standard errors.</li>
 </ul>
 <p>You can also supply multiple model summaries as a named list to
 compare estimates across specifications in a single table. See

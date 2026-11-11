@@ -39,6 +39,108 @@ ul.task-list{list-style: none;}
 
 
 
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
 
 
 
@@ -243,6 +345,10 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <!-- badges: end -->
 <div id="cifcurve" class="section level2">
 <h2>cifcurve()</h2>
+<p>Version 1.2.2 separates variance estimation (<code>error</code>), the
+CI transformation (<code>conf.type</code>), and the reference
+distribution (<code>conf.dist</code>). For the formulas, method
+combinations, and a worked example, see <a href="v3_formulas.html">Computational formulas in cifcurve()</a>.</p>
 <ul>
 <li><code>formula</code> A model formula specifying the time-to-event
 outcome on the left-hand side (typically
@@ -254,7 +360,9 @@ stratification variable on the right-hand side. Unlike
 <li><code>data</code> A data frame containing variables in
 <code>formula</code>.</li>
 <li><code>weights</code> Optional name of the weight variable in
-<code>data</code>. Weights must be nonnegative.</li>
+<code>data</code>. Weights must be nonnegative. Supplied weights are
+treated as fixed, including externally estimated IPTW; uncertainty from
+estimating a propensity-score model is not included.</li>
 <li><code>n.risk.type</code> Character string; one of
 <code>&quot;weighted&quot;</code>, <code>&quot;unweighted&quot;</code>, or
 <code>&quot;ess&quot;</code>. Controls which risk set size is returned in
@@ -281,19 +389,35 @@ coding.</li>
 (default <code>2</code>).</li>
 <li><code>code.censoring</code> Integer code of censoring (default
 <code>0</code>).</li>
-<li><code>error</code> Character string specifying the method for SEs
-and CIs used internally. For <code>&quot;survival&quot;</code> without weights,
-choose one of <code>&quot;greenwood&quot;</code> (default),
-<code>&quot;tsiatis&quot;</code>, or <code>&quot;if&quot;</code>. For
-<code>&quot;competing-risk&quot;</code> without weights, choose one of
-<code>&quot;delta&quot;</code> (default), <code>&quot;aalen&quot;</code>, or
-<code>&quot;if&quot;</code>. SEs and CIs based on influence functions
-(<code>&quot;if&quot;</code>) is recommended for weighted analysis.</li>
-<li><code>conf.type</code> Character specifying the method of
-transformation for CIs used internally (default
-<code>&quot;arcsine-square root&quot;</code>).</li>
+<li><code>error</code> Variance estimator. For unweighted KM, choose
+<code>&quot;greenwood&quot;</code> (default), <code>&quot;tsiatis&quot;</code>,
+<code>&quot;if&quot;</code>, or <code>&quot;fay&quot;</code>. For unweighted AJ, choose
+<code>&quot;delta&quot;</code> (default), <code>&quot;aalen&quot;</code>, <code>&quot;if&quot;</code>,
+or <code>&quot;fay&quot;</code>. With supplied weights, use <code>&quot;if&quot;</code>
+(default) or <code>&quot;fay&quot;</code>; other choices warn and fall back to
+<code>&quot;if&quot;</code>. <code>&quot;fay&quot;</code> applies a Fay–Graubard-type
+sandwich correction with a fixed leverage cap of 0.75; <code>&quot;fg&quot;</code>
+and <code>&quot;fay-graubard&quot;</code> are accepted aliases.</li>
+<li><code>conf.type</code> CI transformation: <code>&quot;plain&quot;</code>,
+<code>&quot;log&quot;</code>, <code>&quot;log-log&quot;</code>, <code>&quot;logit&quot;</code>,
+<code>&quot;arcsin&quot;</code> (default; aliases
+<code>&quot;arcsine-square root&quot;</code>, <code>&quot;a&quot;</code>), or
+<code>&quot;none&quot;</code> to omit CIs. It acts on KM survival or on
+<code>1 - CIF</code> for AJ. In particular, AJ <code>&quot;log-log&quot;</code>
+uses <code>log(-log(1 - CIF))</code>.</li>
 <li><code>conf.int</code> Numeric two-sided level of CIs (default
 <code>0.95</code>).</li>
+<li><code>conf.dist</code> Reference distribution for pointwise CIs:
+<code>&quot;normal&quot;</code> (default) or <code>&quot;t&quot;</code>. Student CIs require
+<code>error = &quot;if&quot;</code> or <code>&quot;fay&quot;</code>; omitting
+<code>error</code> with <code>conf.dist = &quot;t&quot;</code> selects
+<code>&quot;if&quot;</code>. This argument does not change the optional one-sided
+test, which uses a normal reference.</li>
+<li><code>df.method</code> Student degrees-of-freedom allocation:
+<code>&quot;deletion&quot;</code> (default; FDF) or <code>&quot;equal&quot;</code> (EDF,
+available only with <code>error = &quot;if&quot;</code>). Ignored for normal CIs.
+Degrees of freedom vary by time and stratum and are generally not the
+sample size minus one.</li>
 <li><code>time.point</code> Optional single time point at which a
 one-sided normal approximation test is performed when
 <code>null.hypothesis</code> is specified.</li>
@@ -314,15 +438,47 @@ influence function is also computed and returned (default
 report SE on the log-survival scale (survfit’s convention). Otherwise SE
 is on the probability scale.</li>
 <li><code>engine</code> Character. One of <code>&quot;auto&quot;</code>,
-<code>&quot;calculateKM&quot;</code>, or <code>&quot;calculateAJ_Rcpp&quot;</code> (default
-<code>&quot;calculateAJ_Rcpp&quot;</code>).</li>
+<code>&quot;calculateKM&quot;</code>, or <code>&quot;calculateAJ_Rcpp&quot;</code>
+(default). Student CIs and <code>error = &quot;fay&quot;</code> require
+<code>&quot;calculateAJ_Rcpp&quot;</code> or <code>&quot;auto&quot;</code>.</li>
 <li><code>prob.bound</code> Numeric lower bound used to internally
 truncate probabilities away from 0 and 1 (default
 <code>1e-7</code>).</li>
 </ul>
+<div id="returned-inference-diagnostics" class="section level3">
+<h3>Returned inference diagnostics</h3>
+<p>IF/FG fits record <code>conf.dist</code>, <code>df</code>,
+<code>df.reason</code>, <code>critical.value</code>, and
+<code>conf.status</code>; Student fits also record
+<code>df.method</code>. <code>fay.bound</code> in an FG fit records the
+fixed cap 0.75 and is not an input argument. Use
+<code>summary(fit, times = ..., extend = TRUE)</code> to extract saved
+estimates, CIs, and diagnostics at requested times. For AJ,
+<code>$surv</code> and its limits concern <code>1 - CIF</code>; reverse
+and complement the limits to obtain a CIF interval.</p>
+<p>On the C++ IF/FG path, valid boundary estimates have singleton
+intervals. Interior zero/invalid variance, unavailable Student degrees
+of freedom, and times beyond positive-weight follow-up support give
+missing limits. Student failures do not fall back to normal CIs. These
+are pointwise approximations, not simultaneous bands or exact Student
+intervals.</p>
+</div>
 </div>
 <div id="cifplot" class="section level2">
 <h2>cifplot()</h2>
+<p>To display IF-t (FDF or EDF) or FG-t intervals, first fit
+<code>cifcurve()</code> with <code>conf.dist = &quot;t&quot;</code> and the
+desired <code>df.method</code>, then pass that fitted object as
+<code>formula_or_fit</code>. These two options are not forwarded by the
+plotting formula interface through <code>...</code> or
+<code>survfit.info</code>. A supplied fit retains its saved intervals;
+plotting arguments do not refit it.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">cifcurve</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1, <span class="at">data =</span> diabetes.complications,</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>, <span class="at">error =</span> <span class="st">&quot;if&quot;</span>, <span class="at">conf.dist =</span> <span class="st">&quot;t&quot;</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  <span class="at">df.method =</span> <span class="st">&quot;equal&quot;</span>, <span class="at">conf.type =</span> <span class="st">&quot;log-log&quot;</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>)</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="fu">cifplot</span>(fit, <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>, <span class="at">add.risktable =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
 <ul>
 <li><code>formula_or_fit</code> Either a model formula or a survfit
 object. When a formula is supplied, the LHS must be
@@ -331,19 +487,17 @@ RHS specifies an optional stratification variable.</li>
 <li><code>data</code> A data frame containing variables in
 <code>formula</code>.</li>
 <li><code>weights</code> Optional name of the weight variable in
-<code>data</code>. Weights must be nonnegative.
-&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD:vignettes/arguments.Rmd</li>
-<li><h1 id="subset.condition-optional-character-string-giving-a-logical-condition-to-subset-data-default-null."><code>subset.condition</code>
-Optional character string giving a logical condition to subset
-<code>data</code> (default <code>NULL</code>).</h1></li>
+<code>data</code>. Weights must be nonnegative. Supplied weights are
+treated as fixed, including externally estimated IPTW; uncertainty from
+estimating a propensity-score model is not included.</li>
 <li><code>n.risk.type</code> Character string; one of
 <code>&quot;weighted&quot;</code>, <code>&quot;unweighted&quot;</code>, or
 <code>&quot;ess&quot;</code>. Controls which risk set size is returned in
 <code>$n.risk</code> without affecting estimates or standard errors
 (default <code>&quot;weighted&quot;</code>).</li>
-<li><code>subset.condition</code> Optional character expression to
-subset <code>data</code> before analysis. &gt;&gt;&gt;&gt;&gt;&gt;&gt;
-c37257fab9b9eea022f85536a2cf550f9b836311:vignettes/v7_arguments.Rmd</li>
+<li><code>subset.condition</code> Optional character string giving a
+logical condition to subset <code>data</code> (default
+<code>NULL</code>).</li>
 <li><code>na.action</code> A function specifying the action to take on
 missing values (default <code>na.omit</code>).</li>
 <li><code>outcome.type</code> Character string specifying the type of
@@ -375,17 +529,22 @@ displays (e.g. <code>cifpanel}()</code> or when
 <code>panel.per.event = TRUE</code> or
 <code>panel.censoring = TRUE</code>), <code>code.events</code> may also
 be a list of such numeric vectors, one per panel.</li>
-<li><code>error</code> Character string specifying the method for SEs
-and CIs used internally. For <code>&quot;survival&quot;</code> without weights,
-choose one of <code>&quot;greenwood&quot;</code> (default),
-<code>&quot;tsiatis&quot;</code>, or <code>&quot;if&quot;</code>. For
-<code>&quot;competing-risk&quot;</code> without weights, choose one of
-<code>&quot;delta&quot;</code> (default), <code>&quot;aalen&quot;</code>, or
-<code>&quot;if&quot;</code>. SEs and CIs based on influence functions
-(<code>&quot;if&quot;</code>) is recommended for weighted analysis.</li>
-<li><code>conf.type</code> Character specifying the method of
-transformation for CIs used internally (default
-<code>&quot;arcsine-square root&quot;</code>).</li>
+<li><code>error</code> Variance estimator. For unweighted KM, choose
+<code>&quot;greenwood&quot;</code> (default), <code>&quot;tsiatis&quot;</code>,
+<code>&quot;if&quot;</code>, or <code>&quot;fay&quot;</code>. For unweighted AJ, choose
+<code>&quot;delta&quot;</code> (default), <code>&quot;aalen&quot;</code>, <code>&quot;if&quot;</code>,
+or <code>&quot;fay&quot;</code>. With supplied weights, use <code>&quot;if&quot;</code>
+(default) or <code>&quot;fay&quot;</code>; other choices warn and fall back to
+<code>&quot;if&quot;</code>. <code>&quot;fay&quot;</code> applies a Fay–Graubard-type
+sandwich correction with a fixed leverage cap of 0.75; <code>&quot;fg&quot;</code>
+and <code>&quot;fay-graubard&quot;</code> are accepted aliases.</li>
+<li><code>conf.type</code> CI transformation: <code>&quot;plain&quot;</code>,
+<code>&quot;log&quot;</code>, <code>&quot;log-log&quot;</code>, <code>&quot;logit&quot;</code>,
+<code>&quot;arcsin&quot;</code> (default; aliases
+<code>&quot;arcsine-square root&quot;</code>, <code>&quot;a&quot;</code>), or
+<code>&quot;none&quot;</code> to omit CIs. It acts on KM survival or on
+<code>1 - CIF</code> for AJ. In particular, AJ <code>&quot;log-log&quot;</code>
+uses <code>log(-log(1 - CIF))</code>.</li>
 <li><code>conf.int</code> Numeric two-sided level of CIs (default
 <code>0.95</code>).</li>
 <li><code>type.y</code> Character string specifying the y-scale. For
@@ -526,11 +685,18 @@ curve (default <code>\code{</code>FALSE`).</li>
 <li><code>dpi.ggsave</code> Numeric specify dpi of the
 <code>ggsurvfit</code> plot.</li>
 <li><code>...</code> Additional arguments passed to internal helper
-functions.</li>
+functions. This does not provide forwarding of <code>conf.dist</code> or
+<code>df.method</code>; use a fitted <code>cifcurve</code> object for
+Student intervals.</li>
 </ul>
 </div>
 <div id="cifpanel" class="section level2">
 <h2>cifpanel()</h2>
+<p>For Student intervals, compute each curve with
+<code>cifcurve()</code>, plot each fitted object with
+<code>cifplot()</code>, and supply the resulting plots through
+<code>plots</code>. The formula-based panel interface does not forward
+<code>conf.dist</code> or <code>df.method</code>.</p>
 <ul>
 <li><p><code>plots</code> Optional list of existing ggplot objects to be
 arranged into a panel. When plots is supplied, no new models are fitted;
@@ -547,19 +713,17 @@ provided, overrides <code>formula</code>.</p></li>
 <li><p><code>data</code> A data frame containing variables in
 <code>formula</code>.</p></li>
 <li><p><code>weights</code> Optional name of the weight variable in
-<code>data</code>. Weights must be nonnegative.
-&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD:vignettes/arguments.Rmd</p></li>
-<li><h1 id="subset.condition-optional-character-string-giving-a-logical-condition-to-subset-data-default-null.-1"><code>subset.condition</code>
-Optional character string giving a logical condition to subset
-<code>data</code> (default <code>NULL</code>).</h1></li>
+<code>data</code>. Weights must be nonnegative. Supplied weights are
+treated as fixed, including externally estimated IPTW; uncertainty from
+estimating a propensity-score model is not included.</p></li>
 <li><p><code>n.risk.type</code> Character string; one of
 <code>&quot;weighted&quot;</code>, <code>&quot;unweighted&quot;</code>, or
 <code>&quot;ess&quot;</code>. Controls which risk set size is returned in
 <code>$n.risk</code> without affecting estimates or standard errors
 (default <code>&quot;weighted&quot;</code>).</p></li>
-<li><p><code>subset.condition</code> Optional character expression to
-subset <code>data</code> before analysis. &gt;&gt;&gt;&gt;&gt;&gt;&gt;
-c37257fab9b9eea022f85536a2cf550f9b836311:vignettes/v7_arguments.Rmd</p></li>
+<li><p><code>subset.condition</code> Optional character string giving a
+logical condition to subset <code>data</code> (default
+<code>NULL</code>).</p></li>
 <li><p><code>na.action</code> A function specifying the action to take
 on missing values (default <code>na.omit</code>).</p></li>
 <li><p><code>outcome.type</code> Character string specifying the type of
@@ -596,17 +760,22 @@ be a list of such numeric vectors, one per panel.</p></li>
 <code>code.event1</code>, <code>code.event2</code>, and
 <code>code.censoring</code> (primarily used when <code>cifpanel()</code>
 is called or when <code>panel.per.event = TRUE</code>).</p></li>
-<li><p><code>error</code> Character string specifying the method for SEs
-and CIs used internally. For <code>&quot;survival&quot;</code> without weights,
-choose one of <code>&quot;greenwood&quot;</code> (default),
-<code>&quot;tsiatis&quot;</code>, or <code>&quot;if&quot;</code>. For
-<code>&quot;competing-risk&quot;</code> without weights, choose one of
-<code>&quot;delta&quot;</code> (default), <code>&quot;aalen&quot;</code>, or
-<code>&quot;if&quot;</code>. SEs and CIs based on influence functions
-(<code>&quot;if&quot;</code>) is recommended for weighted analysis.</p></li>
-<li><p><code>conf.type</code> Character specifying the method of
-transformation for CIs used internally (default
-<code>&quot;arcsine-square root&quot;</code>).</p></li>
+<li><p><code>error</code> Variance estimator. For unweighted KM, choose
+<code>&quot;greenwood&quot;</code> (default), <code>&quot;tsiatis&quot;</code>,
+<code>&quot;if&quot;</code>, or <code>&quot;fay&quot;</code>. For unweighted AJ, choose
+<code>&quot;delta&quot;</code> (default), <code>&quot;aalen&quot;</code>, <code>&quot;if&quot;</code>,
+or <code>&quot;fay&quot;</code>. With supplied weights, use <code>&quot;if&quot;</code>
+(default) or <code>&quot;fay&quot;</code>; other choices warn and fall back to
+<code>&quot;if&quot;</code>. <code>&quot;fay&quot;</code> applies a Fay–Graubard-type
+sandwich correction with a fixed leverage cap of 0.75; <code>&quot;fg&quot;</code>
+and <code>&quot;fay-graubard&quot;</code> are accepted aliases.</p></li>
+<li><p><code>conf.type</code> CI transformation: <code>&quot;plain&quot;</code>,
+<code>&quot;log&quot;</code>, <code>&quot;log-log&quot;</code>, <code>&quot;logit&quot;</code>,
+<code>&quot;arcsin&quot;</code> (default; aliases
+<code>&quot;arcsine-square root&quot;</code>, <code>&quot;a&quot;</code>), or
+<code>&quot;none&quot;</code> to omit CIs. It acts on KM survival or on
+<code>1 - CIF</code> for AJ. In particular, AJ <code>&quot;log-log&quot;</code>
+uses <code>log(-log(1 - CIF))</code>.</p></li>
 <li><p><code>conf.int</code> Numeric two-sided level of CIs (default
 <code>0.95</code>).</p></li>
 <li><p><code>type.y</code> Character string specifying the y-scale. For

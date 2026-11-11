@@ -39,6 +39,108 @@ ul.task-list{list-style: none;}
 
 
 
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
 
 
 
@@ -285,18 +387,24 @@ is</p>
 adjusted Greenwood formula,</p>
 <p><strong>Greenwood variance for weighted Kaplan–Meier</strong> <span class="math display">\[
 \textrm{Var}\!\left\{\hat{S}(t)\right \}
-= \hat{S}(t)^2\sum_{t_j \le t} \frac{d_j^w Y_j}{M_j Y_j^w(Y_j^w -
-d_j^w)},
+= \hat{S}(t)^2\sum_{t_j \le t} \frac{d_j^w}{M_j (Y_j^w - d_j^w)},
 \]</span> where <span class="math inline">\(M_j\)</span> is an
 adjustment factor defined as <span class="math display">\[
 M_j = \frac{\left(\sum_{t_i \geq t_j} w_i \right)^2}{\sum_{t_i \geq t_j}
 w_i^2}.
-\]</span> The Tsiatis-type variance is calculated as follows in the same
-spirit.</p>
+\]</span> A Tsiatis-type variance, obtained in the same spirit by
+replacing the Greenwood denominator with its first-order counterpart, is
+calculated as follows. This extension is not the variance formula
+proposed by Xie and Liu (2005).</p>
 <p><strong>Tsiatis variance for weighted Kaplan–Meier</strong> <span class="math display">\[
 \textrm{Var}\!\left\{\hat{S}(t)\right \}
-= \hat{S}(t)^2\sum_{t_j \le t} \frac{d_j^w Y_j}{M_j (Y_j^w)^2}
+= \hat{S}(t)^2\sum_{t_j \le t} \frac{d_j^w}{M_j Y_j^w}
 \]</span></p>
+<p>These weighted Greenwood/Tsiatis expressions provide background. In
+the current <code>cifcurve()</code> API, supplied weights select IF
+inference by default, and the supported weighted variance choices are
+<code>&quot;if&quot;</code> and <code>&quot;fay&quot;</code>. Requesting another weighted
+variance method produces a warning and falls back to IF.</p>
 </div>
 <div id="formulas-for-the-aalen-johansen-estimator" class="section level2">
 <h2>Formulas for the Aalen-Johansen estimator</h2>
@@ -343,7 +451,7 @@ based on the delta method.</p>
 \frac{d_j}{Y_j\,(Y_j - d_j)}
 \\[2pt]
 &amp;\quad + \sum_{t_j \le t}
-\hat{S}^2(t_{i-1})
+\hat{S}^2(t_{j-1})
 \frac{d_{jk}\,(Y_j - d_{jk})}{Y_j^3}
 \\[2pt]
 &amp;\quad - 2 \sum_{t_j \le t}
@@ -353,52 +461,331 @@ based on the delta method.</p>
 \end{aligned}
 \]</span></p>
 <p><strong>Variance based on influence functions</strong></p>
-<p>It is known that the Aalen-Johansen estimator can be expanded under
-regularity conditions as<br />
-<span class="math display">\[
-  n^{1/2}\{\hat F_k(t) - F_k(t)\} = n^{-1/2} \sum_{i=1}^n IF_{ik}(t) +
-o_p(1)
+<p>For the unweighted Aalen-Johansen estimator, Zhang and Fine (2008)
+give the asymptotic linear expansion <span class="math display">\[
+  n^{1/2}\{\hat F_k(t) - F_k(t)\}
+  = n^{-1/2} \sum_{i=1}^n IF_{ik}(t) + o_p(1),
 \]</span> and the process <span class="math inline">\(n^{1/2}\{\hat
-F_{ik}(t) - F_{ik}(t)\}\)</span> converges weakly to a tight Gaussian
-process. Here <span class="math inline">\(IF_{ik}(t)\)</span> is the
-influence function, the contribution of <span class="math inline">\(i\)</span>-th observation to the Aalen-Johansen
-estimator, and may be written as <span class="math display">\[
-  IF_{ik}(t) =
-  \int_0^t
-    \frac{n S(u^-)}{Y(u)}\,dM_i(u)
-  -
-  \int_0^t
-    \frac{n F_k(u^-)}{Y(u)}\,dM_{ik}(u),
+F_k(t) - F_k(t)\}\)</span> converges weakly to a tight Gaussian process.
+Let <span class="math inline">\(Y(t)\)</span> denote the sample at-risk
+process and let <span class="math display">\[
+  y(t) = \lim_{n\to\infty} n^{-1}Y(t).
+\]</span> If <span class="math inline">\(M_i(t)\)</span> and <span class="math inline">\(M_{ik}(t)\)</span> are the martingales for the
+total event count and the cause-<span class="math inline">\(k\)</span>
+event count of observation <span class="math inline">\(i\)</span>,
+respectively, and the cumulative hazards are continuous, the influence
+function may be written as <span class="math display">\[
+\begin{aligned}
+  IF_{ik}(t)
+  &amp;= \int_0^t
+       S(u^-)
+       \frac{dM_{ik}(u)}{y(u)} \\
+  &amp;\quad - \int_0^t
+       S(u^-)
+       \left\{
+         \int_0^{u^-} \frac{dM_i(v)}{y(v)}
+       \right\}
+       d\Lambda_k(u).
+\end{aligned}
+\]</span> Equivalently, after changing the order of integration, <span class="math display">\[
+  IF_{ik}(t)
+  = \int_0^t \frac{S(u^-)}{y(u)}\,dM_{ik}(u)
+    - \int_0^t
+      \frac{F_k(t)-F_k(u^-)}{y(u)}\,dM_i(u).
+\]</span> A consistent estimator of the asymptotic variance of <span class="math inline">\(n^{1/2}\{\hat F_k(t)-F_k(t)\}\)</span> is <span class="math display">\[
+  \frac{1}{n}\sum_{i=1}^n \{\widehat{IF}_{ik}(t)\}^2,
+\]</span> so the variance of <span class="math inline">\(\hat
+F_k(t)\)</span> itself is estimated by <span class="math display">\[
+  \widehat{\textrm{Var}}\!\left\{\hat F_k(t)\right\}
+  = \frac{1}{n^2}\sum_{i=1}^n \{\widehat{IF}_{ik}(t)\}^2.
 \]</span></p>
-<p>where <span class="math inline">\(M_i(t)\)</span> and <span class="math inline">\(M_{ik}(t)\)</span> is the Martingale process of
-the total count and the count of cause <span class="math inline">\(k\)</span> of <span class="math inline">\(i\)</span>-th observation, respectively, and <span class="math inline">\(Y(t)\)</span> is the at-risk process. A consistent
-variance estimator for <span class="math inline">\(n^{1/2}\{\hat F_k(t)
-- F_k(t)\}\)</span> is <span class="math inline">\(n^{-1} \sum_{i=1}^n
-\{\widehat{IF}_{ik}(t)\}^2\)</span>.</p>
+<p>For weighted data, <code>cifcurve()</code> differentiates the
+weighted empirical product limit, including tied event times, as
+described below. Internally, the C++ routine stores the empirical
+contribution <span class="math inline">\(\widehat{IF}_{ik}(t)/n\)</span>; consequently, its
+probability-scale standard error is calculated as the square root of the
+sum of squared empirical contributions. The Zhang and Fine (2008) result
+above directly concerns the unweighted estimator. Supplied weights are
+held fixed in the implemented weighted calculation, including weights
+estimated externally from a propensity-score model; uncertainty from
+estimating those weights is not included.</p>
+</div>
+<div id="fixed-weight-if-and-faygraubard-type-variances" class="section level2">
+<h2>Fixed-weight IF and Fay–Graubard-type variances</h2>
+<p>The following calculations are performed separately within each
+stratum. Only observations with positive weights enter the variance and
+degrees-of-freedom system; write their number as <span class="math inline">\(m\)</span>. With no supplied weights, set <span class="math inline">\(w_i=1\)</span>. Define <span class="math display">\[
+Y_j^w=\sum_i w_iY_{ij},\qquad
+\hat h_{jk}=\frac{\sum_i w_i\Delta N_{ijk}}{Y_j^w},\qquad
+\hat h_j=\sum_k\hat h_{jk},
+\]</span> where <span class="math inline">\(Y_{ij}=1(T_i\ge
+t_j)\)</span> and <span class="math inline">\(\Delta
+N_{ijk}=1(T_i=t_j,\epsilon_i=k)\)</span>. For survival data there is one
+event cause. Set <span class="math display">\[
+r_{ijk}=w_i(\Delta N_{ijk}-Y_{ij}\hat h_{jk}),\qquad
+r_{ij}=\sum_k r_{ijk}.
+\]</span> Starting from <span class="math inline">\(a^S_{i0}=a^F_{ik0}=0\)</span> and <span class="math inline">\(\hat S_0=1\)</span>, the uncorrected empirical IF
+contributions obey <span class="math display">\[
+\begin{aligned}
+a^F_{ikj}&amp;=a^F_{ik,j-1}+\hat h_{jk}a^S_{i,j-1}
+                  +\hat S_{j-1}r_{ijk}/Y_j^w,\\
+a^S_{ij}&amp;=(1-\hat h_j)a^S_{i,j-1}
+                  -\hat S_{j-1}r_{ij}/Y_j^w.
+\end{aligned}
+\]</span> Thus the IF variance (<code>error = &quot;if&quot;</code>) is <span class="math inline">\(\sum_i(a^S_{ij})^2\)</span> for KM survival or
+<span class="math inline">\(\sum_i(a^F_{ikj})^2\)</span> for the
+cause-<span class="math inline">\(k\)</span> CIF. These are
+contributions on the estimator scale, already divided by the sample size
+in the usual IF convention. The recursion differentiates the actual
+product limit rather than a continuous-hazard approximation.</p>
+<p>For <code>error = &quot;fay&quot;</code>, replace each residual <span class="math inline">\(r_{ijk}\)</span> and <span class="math inline">\(r_{ij}\)</span> in this recursion by <span class="math inline">\(H_{ij}r_{ijk}\)</span> and <span class="math inline">\(H_{ij}r_{ij}\)</span>, respectively, where <span class="math display">\[
+\ell_{ij}=\frac{w_iY_{ij}}{Y_j^w},\qquad
+H_{ij}=\{1-\min(0.75,\ell_{ij})\}^{-1/2}.
+\]</span> The FG variance is the sum of squares of these corrected
+contributions. The estimate itself is unchanged. The leverage cap is
+fixed at 0.75: the returned <code>fay.bound</code> records this value
+and is not a user-supplied argument. <code>&quot;fg&quot;</code> and
+<code>&quot;fay-graubard&quot;</code> are aliases for <code>&quot;fay&quot;</code>.</p>
+<p>The returned influence-function matrices, when requested with
+<code>report.influence.function = TRUE</code>, always contain the
+<strong>uncorrected</strong> contributions for the event probability
+<code>1 - fit$surv</code>, even when the reported SE uses the FG
+correction. Zero-weight observations have zero contributions.</p>
+</div>
+<div id="degrees-of-freedom-for-if-t-and-fg-t" class="section level2">
+<h2>Degrees of freedom for IF-t and FG-t</h2>
+<p>Both Student constructions use a trace ratio, with a choice of
+covariance allocation for IF-t. To specify the calculation at time <span class="math inline">\(t\)</span>, stack the individual weighted hazard
+scores <span class="math inline">\(U_{h_j i}=w_i\{\Delta\mathbf
+N_i(t_j)-Y_{ij}\mathbf h_j\}\)</span> over event times <span class="math inline">\(t_j\le t\)</span>, using hazard logits with the
+no-event category as baseline. There are no additional time- or
+cause-specific equation multipliers. Only positive-probability
+coordinates are retained; at complete exit a positive event cause is
+used as baseline instead. At the fitted parameter <span class="math inline">\(\hat\vartheta\)</span>, define <span class="math display">\[
+\Omega_i=-\frac{\partial U_i}{\partial\vartheta^\top},\qquad
+B=\sum_i\Omega_i,\qquad c=\nabla_\vartheta\hat\theta(t),
+\]</span> where <span class="math inline">\(\hat\theta(t)\)</span> is
+the KM survival estimate or the AJ CIF. This production calculation
+contains hazard scores only, with no propensity-score estimating
+equations.</p>
+<p><strong>Deletion allocation (FDF).</strong> The default
+<code>df.method = &quot;deletion&quot;</code> uses <span class="math display">\[
+\rho_i=c^\top\{(B-\Omega_i)^{-1}-B^{-1}\}c,\qquad
+\alpha_i=\rho_i/\sum_j\rho_j.
+\]</span> These are derivative-based deletions at the original fit, not
+delete-one refits. They require invertible relevant deleted blocks and a
+nonnegative, nonzero allocation. The allocation can depend on the
+normalization of the estimating equations, so the score convention above
+is part of the method definition.</p>
+<p><strong>Equal allocation (EDF).</strong> With
+<code>error = &quot;if&quot;</code>, <code>df.method = &quot;equal&quot;</code> instead sets
+<span class="math inline">\(\alpha_i=1/m\)</span>. For this uncorrected
+IF construction, the resulting degrees of freedom are invariant to fixed
+invertible transformations of the same score system, with the
+corresponding transformation of derivatives. This statement holds for a
+fixed active set and does not cover arbitrary parameter-dependent
+changes of estimating equations. EDF is generally not <span class="math inline">\(m-1\)</span>, and its finite-sample coverage need
+not equal FDF coverage. Equal allocation is not available for FG-t.</p>
+<p>For either allocation, let <span class="math inline">\(H_i=I\)</span>
+for IF-t, and use the diagonal matrix containing the factors <span class="math inline">\(H_{ij}\)</span> above for FG-t. Form <span class="math display">\[
+\begin{aligned}
+T_i^H&amp;=H_iU_i,&amp; M_H&amp;=\sum_iT_i^H(T_i^H)^\top,\\
+L^H_{ij}&amp;=c^\top B^{-1}H_i\{1(i=j)I-\Omega_iB^{-1}\},\\
+Q_H&amp;=L^H\operatorname{blockdiag}(\alpha_1M_H,\ldots,\alpha_mM_H)(L^H)^\top,\\
+\hat\nu_H(t)&amp;=\frac{\{\operatorname{tr}(Q_H)\}^2}{\operatorname{tr}(Q_H^2)}.
+\end{aligned}
+\]</span> Here <span class="math inline">\(L^H\)</span> is the block
+matrix with blocks <span class="math inline">\(L^H_{ij}\)</span>. FG-t
+uses the original, uncorrected derivatives <span class="math inline">\(B,\Omega_i\)</span> and deletion allocation; <span class="math inline">\(H_i\)</span> is not differentiated. Both <span class="math inline">\(M_H\)</span> and <span class="math inline">\(L^H\)</span> include the correction at the
+displayed positions. Consequently, IF-t (deletion) and FG-t generally
+have different degrees of freedom as well as different variances.</p>
+<p>The trace ratio is a Satterthwaite moment match for a specified
+Gaussian working quadratic form. It does <strong>not</strong> equate the
+actual sampling moments of the estimated variance or establish an exact
+Student distribution. FDF denotes the FG-type deletion allocation; EDF
+denotes the equal-allocation alternative. Neither name implies a uniform
+improvement in small-sample coverage.</p>
 </div>
 <div id="confidence-interval-options" class="section level2">
 <h2>Confidence interval options</h2>
-<p><strong>Standard errors</strong> The default in
-<code>cifcurve()</code> with <code>weights=NULL</code> is the Greenwood
-SE when <code>outcome.type=&quot;survival&quot;</code> and the delta SE when
-<code>outcome.type=&quot;competing-risk&quot;</code>. The default in
-<code>cifcurve()</code> with weights is the SE based on influence
-functions. By default <code>cifcurve()</code> rescales the
-Greenwood/Tsiatis quantities so that <code>std.err</code> is reported on
-the probability scale; set <code>report.survfit.std.err = TRUE</code> to
-return the conventional log-survival SEs from
-<code>survival::survfit()</code>.</p>
-<p><strong>Confidence intervals</strong> <code>cifcurve()</code>
-constructs intervals on the probability scale using the requested
-transformation:
-<code>&quot;arcsine-square root&quot;</code>/<code>&quot;arcsin&quot;</code>/<code>&quot;a&quot;</code>
-(default), <code>&quot;plain&quot;</code>, <code>&quot;log&quot;</code>,
-<code>&quot;log-log&quot;</code>, or <code>&quot;logit&quot;</code>. Passing
-<code>&quot;none&quot;</code>/<code>&quot;n&quot;</code> skips interval computation
-entirely. The function exponentiates back to the probability scale,
-clips bounds to [0, 1], and replaces undefined values with
-<code>NA</code> so that interval endpoints remain well behaved in plots
-and summaries.</p>
+<p><strong>Defaults and method selection.</strong> With
+<code>weights = NULL</code> and <code>conf.dist = &quot;normal&quot;</code>, the
+default is Greenwood for KM and delta for AJ. With supplied weights, the
+default is IF. Specifying <code>conf.dist = &quot;t&quot;</code> without
+<code>error</code> selects IF. The variance, reference distribution, and
+transformation are separate choices:</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Construction</th>
+<th align="left"><code>error</code></th>
+<th align="left"><code>conf.dist</code></th>
+<th align="left"><code>df.method</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">IF-normal</td>
+<td align="left"><code>&quot;if&quot;</code></td>
+<td align="left"><code>&quot;normal&quot;</code></td>
+<td align="left">Not used</td>
+</tr>
+<tr class="even">
+<td align="left">IF-t (FDF)</td>
+<td align="left"><code>&quot;if&quot;</code></td>
+<td align="left"><code>&quot;t&quot;</code></td>
+<td align="left"><code>&quot;deletion&quot;</code> (default)</td>
+</tr>
+<tr class="odd">
+<td align="left">IF-t (EDF)</td>
+<td align="left"><code>&quot;if&quot;</code></td>
+<td align="left"><code>&quot;t&quot;</code></td>
+<td align="left"><code>&quot;equal&quot;</code></td>
+</tr>
+<tr class="even">
+<td align="left">FG-normal</td>
+<td align="left"><code>&quot;fay&quot;</code></td>
+<td align="left"><code>&quot;normal&quot;</code></td>
+<td align="left">Not used</td>
+</tr>
+<tr class="odd">
+<td align="left">FG-t</td>
+<td align="left"><code>&quot;fay&quot;</code></td>
+<td align="left"><code>&quot;t&quot;</code></td>
+<td align="left"><code>&quot;deletion&quot;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Student intervals require <code>error = &quot;if&quot;</code> or
+<code>&quot;fay&quot;</code>. Student and FG calculations require
+<code>engine = &quot;calculateAJ_Rcpp&quot;</code> (the default) or
+<code>&quot;auto&quot;</code>; they are unavailable with
+<code>engine = &quot;calculateKM&quot;</code>. Degrees of freedom are calculated
+separately for each time and stratum; this calculation can be expensive
+for large risk sets.</p>
+<p><strong>Transformations and probability scale.</strong> Let <span class="math inline">\(p=\hat S(t)\)</span> for KM and <span class="math inline">\(p=1-\hat F_1(t)\)</span> for AJ, matching the
+returned <code>fit$surv</code>. At an interior estimate with positive
+variance, the transformed interval is obtained from <span class="math display">\[
+g(p)\ \pm\ q\,|g&#39;(p)|\,\widehat{\operatorname{SE}}(p),\qquad
+q=\begin{cases}
+z_{(1+\mathrm{conf.int})/2},&amp;\text{normal},\\
+t_{\hat\nu(t),(1+\mathrm{conf.int})/2},&amp;\text{Student}.
+\end{cases}
+\]</span> The endpoints are mapped back using <span class="math inline">\(g^{-1}\)</span> and ordered on the probability
+scale. Bounds are restricted to the transformation range before
+inversion where necessary, and to <span class="math inline">\([0,1]\)</span>. The supported transformations
+are:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left"><code>conf.type</code></th>
+<th align="left"><span class="math inline">\(g(p)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>&quot;plain&quot;</code></td>
+<td align="left"><span class="math inline">\(p\)</span></td>
+</tr>
+<tr class="even">
+<td align="left"><code>&quot;log&quot;</code></td>
+<td align="left"><span class="math inline">\(\log p\)</span></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>&quot;log-log&quot;</code></td>
+<td align="left"><span class="math inline">\(\log(-\log p)\)</span></td>
+</tr>
+<tr class="even">
+<td align="left"><code>&quot;logit&quot;</code></td>
+<td align="left"><span class="math inline">\(\log\{p/(1-p)\}\)</span></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>&quot;arcsin&quot;</code> (default; aliases
+<code>&quot;arcsine-square root&quot;</code>, <code>&quot;a&quot;</code>)</td>
+<td align="left"><span class="math inline">\(\arcsin\sqrt
+p\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>For AJ, <code>fit$lower</code> and <code>fit$upper</code> bound <span class="math inline">\(1-\hat F_1(t)\)</span>; the CIF limits are
+<code>1 - fit$upper</code> and <code>1 - fit$lower</code>. Thus
+<code>&quot;log-log&quot;</code> uses <span class="math inline">\(\log[-\log\{1-\hat F_1(t)\}]\)</span> for AJ, not
+<span class="math inline">\(\log[-\log\hat F_1(t)]\)</span>.
+<code>cifplot()</code> displays the CIF limits when plotting risk.
+Passing <code>conf.type = &quot;none&quot;</code> (or <code>&quot;n&quot;</code>) skips
+intervals. By default, <code>std.err</code> is on the probability scale;
+<code>report.survfit.std.err = TRUE</code> requests the log scale of the
+stored <code>surv</code> component instead.</p>
+<p><strong>Boundary and failure rules.</strong> On the C++ IF/FG path, a
+valid estimate at 0 or 1 gives the corresponding singleton interval.
+This is an endpoint convention, not a guarantee of boundary coverage.
+Interior estimates with zero or invalid variance, unavailable Student
+degrees of freedom, or evaluation times beyond the positive-weight
+follow-up support have missing limits. Failed Student intervals are not
+replaced by normal intervals. The fit records time- and stratum-specific
+<code>df</code>, <code>df.reason</code>, <code>critical.value</code>,
+and <code>conf.status</code>;
+<code>summary(fit, times = ..., extend = TRUE)</code> extracts the saved
+inference results and preserves missing intervals outside support.</p>
+<p>These are pointwise confidence intervals, not simultaneous confidence
+bands. The optional one-sided test requested through
+<code>time.point</code> and <code>null.hypothesis</code> retains its
+normal reference distribution even when <code>conf.dist = &quot;t&quot;</code> is
+used for confidence intervals.</p>
+</div>
+<div id="examples" class="section level2">
+<h2>Examples</h2>
+<p>The following small dataset is illustrative, not clinical data. The
+same inference options apply to KM and AJ, with or without fixed
+weights.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(cifmodeling)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>example_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>  <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  <span class="at">status =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>),</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  <span class="at">weight =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">1.5</span>, <span class="fl">0.8</span>, <span class="fl">1.2</span>, <span class="dv">1</span>, <span class="fl">0.7</span>, <span class="fl">1.3</span>, <span class="dv">1</span>, <span class="fl">0.9</span>, <span class="fl">1.1</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co"># AJ with IF-t and equal-allocation degrees of freedom.</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>fit_edf <span class="ot">&lt;-</span> <span class="fu">cifcurve</span>(</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>  <span class="fu">Event</span>(time, status) <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> example_data, <span class="at">weights =</span> <span class="st">&quot;weight&quot;</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>, <span class="at">error =</span> <span class="st">&quot;if&quot;</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>  <span class="at">conf.dist =</span> <span class="st">&quot;t&quot;</span>, <span class="at">df.method =</span> <span class="st">&quot;equal&quot;</span>, <span class="at">conf.type =</span> <span class="st">&quot;log-log&quot;</span></span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>)</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a>at_five <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_edf, <span class="at">times =</span> <span class="dv">5</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>  <span class="at">time =</span> at_five<span class="sc">$</span>time, <span class="at">CIF =</span> <span class="dv">1</span> <span class="sc">-</span> at_five<span class="sc">$</span>surv,</span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a>  <span class="at">SE =</span> at_five<span class="sc">$</span>std.err, <span class="at">lower =</span> <span class="dv">1</span> <span class="sc">-</span> at_five<span class="sc">$</span>upper,</span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a>  <span class="at">upper =</span> <span class="dv">1</span> <span class="sc">-</span> at_five<span class="sc">$</span>lower, <span class="at">df =</span> at_five<span class="sc">$</span>df,</span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a>  <span class="at">status =</span> at_five<span class="sc">$</span>conf.status</span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>##   time    CIF        SE      lower     upper       df status
+## 1    5 0.1904 0.1220426 0.04291352 0.6383596 10.94327     ok</code></pre>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># KM for the composite of either event, with FG-t.</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>fit_fg <span class="ot">&lt;-</span> <span class="fu">cifcurve</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="fu">Event</span>(time, status <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> example_data,</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;survival&quot;</span>, <span class="at">error =</span> <span class="st">&quot;fay&quot;</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="at">conf.dist =</span> <span class="st">&quot;t&quot;</span>, <span class="at">conf.type =</span> <span class="st">&quot;arcsin&quot;</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>)</span></code></pre></div>
+<p>For plotting Student intervals, calculate them first and pass the
+fitted object to <code>cifplot()</code>. Its formula interface does not
+forward <code>conf.dist</code> or <code>df.method</code> to
+<code>cifcurve()</code>.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">cifplot</span>(fit_edf, <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>, <span class="at">add.risktable =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<p>See <a href="v7_arguments.html">Full lists of arguments</a> for the
+API options and <a href="v8_reporting_cif.html">Reporting cumulative
+incidence</a> for extracting estimates and constructing tables.</p>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<ul>
+<li>Xie J, Liu C. Adjusted Kaplan–Meier estimator and log-rank test with
+inverse probability of treatment weighting for survival data.
+<em>Statistics in Medicine</em>. 2005, 24(20), 3089–3110. <a href="https://doi.org/10.1002/sim.2174">doi:10.1002/sim.2174</a></li>
+</ul>
 </div>
 
 

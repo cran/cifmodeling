@@ -353,15 +353,16 @@ hazards</strong>, whose regression coefficients are only indirectly
 related to the observed differences between CIF curves for the event of
 interest. This makes it difficult to interpret the model on the
 probability scale and to quantify effects on all competing events.</p>
-<p>Direct polytomous regression was motivated by this gap. It models
-<strong>all cause-specific CIFs jointly</strong>, parameterizing the
-nuisance structure (i.e. a model of confounders) with polytomous log
-odds products. It also targets <strong>effect measures on the CIF scale
-itself</strong>: at user-specified time points it estimates ratios of
-CIFs (risk ratios, odds ratios, subdistribution hazard ratios), and in
-proportional-effect settings it compares CIFs in terms of a constant
-ratio over time. As a result, the regression parameters are much more
-directly aligned with what is visible in CIF curves.</p>
+<p>Tanaka and Scheike (2026) developed direct polytomous regression to
+address this gap. It models <strong>all cause-specific CIFs
+jointly</strong>, parameterizing the nuisance structure (i.e. a model of
+confounders) with polytomous log odds products. It also targets
+<strong>effect measures on the CIF scale itself</strong>: at
+user-specified time points it estimates ratios of CIFs (risk ratios,
+odds ratios, subdistribution hazard ratios), and in proportional-effect
+settings it compares CIFs in terms of a constant ratio over time. As a
+result, the regression parameters are much more directly aligned with
+what is visible in CIF curves.</p>
 </div>
 <div id="coherent-modeling-of-cifs-using-polytomous-log-odds-products" class="section level2">
 <h2>Coherent modeling of CIFs using polytomous log odds products</h2>
@@ -372,14 +373,14 @@ they can be <strong>incoherent</strong> in the sense that the implied
 cause-specific CIFs do not necessarily sum to at most one. Direct
 polytomous regression addresses these challenges by
 <strong>log-odds-product modeling of all cause-specific CIFs</strong>
-(Richardson, Robins and Wang 2017). It introduces a nuisance model
-specified as <strong>polytomous log odds products</strong> in addition
-to the model for effect measures (e.g., risk ratios for the exposure),
-so that the sum restriction on CIFs is enforced naturally. This model
-specification is equivalent to the Richardson model in the case of
-uncensored binary outcome (Richardson, Robins and Wang 2017). The same
-framework applies both to models with common multiplicative effects over
-time and to models targeting effects at specific time points.</p>
+(Tanaka and Scheike 2026). It introduces a nuisance model specified as
+<strong>polytomous log odds products</strong> in addition to the model
+for effect measures (e.g., risk ratios for the exposure), so that the
+sum restriction on CIFs is enforced naturally. For an uncensored binary
+outcome, this specification reduces to the log odds product model of
+Richardson, Robins and Wang (2017). The same framework applies both to
+models with common multiplicative effects over time and to models
+targeting effects at specific time points.</p>
 <p>The models in <code>polyreg</code> are specified by three main
 components:</p>
 <ul>
@@ -501,6 +502,14 @@ component can be passed to external tools such as
 <code>modelsummary</code> or <code>broom</code> for additional
 formatting if desired, but no external packages are required to inspect
 the model fit.</p>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<ul>
+<li>Tanaka S, Scheike TH. Estimating effects on cumulative incidence
+probabilities by direct polytomous regression and polytomous log-odds
+product. <em>Biometrics</em>. 2026, 82(3), ujag160. <a href="https://doi.org/10.1093/biomtc/ujag160">doi:10.1093/biomtc/ujag160</a></li>
+</ul>
 </div>
 
 

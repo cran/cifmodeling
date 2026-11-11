@@ -1,8 +1,9 @@
-calculateCI <- function(survfit_object, conf.int, conf.type, conf.lower=NULL) {
+calculateCI <- function(survfit_object, conf.int, conf.type, conf.lower=NULL,
+                        critical_value=NULL) {
   if (conf.int <= 0 | conf.int >= 1)
     stop("Confidence level must be between 0 and 1")
   alpha <- 1 - conf.int
-  critical_value <- qnorm(1 - alpha / 2)
+  if (is.null(critical_value)) critical_value <- qnorm(1 - alpha / 2)
   if (is.null(conf.type) | conf.type == "none" | conf.type == "n") {
     lower <- NULL
     upper <- NULL
@@ -95,109 +96,4 @@ calculateJackKnifeSE <- function(data, estimator, outputPseudo=FALSE) {
     return(list(std.err = results_sorted[,2], pseudo.obs = results_sorted[,-c(1, 2)]))
   }
   return(std.err)
-}
-
-calculateAalenDeltaSE <- function(
-    CIF_time,
-    CIF_value,
-    n.event1,
-    n.event2,
-    n.atrisk,
-    km_time,
-    km_value,
-    strata,
-    error = c("aalen","delta")
-){
-  sizes  <- as.integer(strata)
-  ends   <- cumsum(sizes)
-  starts <- ends - sizes + 1
-  idx_by_stratum <- Map(seq.int, starts, ends)
-  CIF2_var_0 <- numeric(length(CIF_time))
-
-  if (error == "aalen") {
-    for (ix in idx_by_stratum) {
-      CIF2_var_0[ix] <- calcAalenVariance(
-        CIF_time  = CIF_time[ix],
-        CIF_value = CIF_value[ix],
-        n.event1  = n.event1[ix],
-        n.event2  = n.event2[ix],
-        n.atrisk  = n.atrisk[ix],
-        km_time   = km_time[ix],
-        km_value  = km_value[ix]
-      )
-    }
-  } else { # error == "delta"
-    for (ix in idx_by_stratum) {
-      CIF2_var_0[ix] <- calcDeltaVariance(
-        CIF_time  = CIF_time[ix],
-        CIF_value = CIF_value[ix],
-        n.event1  = n.event1[ix],
-        n.event2  = n.event2[ix],
-        n.atrisk  = n.atrisk[ix],
-        km_time   = km_time[ix],
-        km_value  = km_value[ix]
-      )
-    }
-  }
-  return(sqrt(CIF2_var_0))
-}
-
-calcAalenVariance <- function(
-    CIF_time,
-    CIF_value,
-    n.event1,
-    n.event2,
-    n.atrisk,
-    km_time,
-    km_value
-){
-  n <- length(CIF_time)
-  first_term <- rep(NA, n)
-  second_term <- rep(NA, n)
-  third_term <- rep(NA, n)
-  first_cum <- 0
-  second_cum <- 0
-  third_cum <- 0
-  for(i in 1:n){
-    index <- min(length(CIF_value)-1, sum(as.numeric((km_time-CIF_time[i])<0)))
-    if(index!=0){
-      first_cum <- first_cum + ((CIF_value[index+1]-CIF_value[i])^2)*(n.event1[i]+n.event2[i])/(n.atrisk[i]-1)/(n.atrisk[i]-n.event1[i]-n.event2[i])
-      second_cum <- second_cum + (km_value[index]^2)*n.event1[i]*(n.atrisk[i]-n.event1[i])/(n.atrisk[i]^2)/(n.atrisk[i]-1)
-      third_cum <- third_cum + (CIF_value[index+1]-CIF_value[i])*km_value[index]*n.event1[i]*(n.atrisk[i]-n.event1[i])/n.atrisk[i]/(n.atrisk[i]-n.event1[i]-n.event2[i])/(n.atrisk[i]-1)
-    }
-    first_term[i] <- first_cum
-    second_term[i] <- second_cum
-    third_term[i] <- third_cum
-  }
-  return(first_term + second_term -2 * third_term)
-}
-
-calcDeltaVariance <- function(
-    CIF_time,
-    CIF_value,
-    n.event1,
-    n.event2,
-    n.atrisk,
-    km_time,
-    km_value
-){
-  n <- length(CIF_time)
-  first_term <- rep(NA, n)
-  second_term <- rep(NA, n)
-  third_term <- rep(NA, n)
-  first_cum <- 0
-  second_cum <- 0
-  third_cum <- 0
-  for(i in 1:n){
-    index <- min(length(CIF_value)-1, sum(as.numeric((km_time-CIF_time[i])<0)))
-    if(index!=0){
-      first_cum <- first_cum + ((CIF_value[index+1]-CIF_value[i])^2)*(n.event1[i]+n.event2[i])/n.atrisk[i]/(n.atrisk[i]-n.event1[i]-n.event2[i])
-      second_cum <- second_cum + (km_value[index]^2)*(n.event1[i])*(n.atrisk[i]-n.event1[i])/(n.atrisk[i]^3)
-      third_cum <- third_cum + ((CIF_value[index+1]-CIF_value[i])*km_value[index]*n.event1[i]/(n.atrisk[i]^2))
-    }
-    first_term[i] <- first_cum
-    second_term[i] <- second_cum
-    third_term[i] <- third_cum
-  }
-  return(first_term + second_term -2 * third_term)
 }

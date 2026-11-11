@@ -31,8 +31,8 @@ data(diabetes.complications)
 cifplot(Event(t,epsilon)~fruitq, data=diabetes.complications, 
         outcome.type="competing-risk", panel.per.event=TRUE)
 
-## ----example01-2, eval=requireNamespace("DiagrammeR", quietly = TRUE), warning=FALSE, message=FALSE----
-cifflowchart(
+## ----example01-2, eval=requireNamespace("DiagrammeR", quietly = TRUE) && exists("cifflowchart", envir = asNamespace("cifmodeling"), inherits = FALSE), warning=FALSE, message=FALSE----
+cifmodeling::cifflowchart(
   Event(t, epsilon) ~ fruitq1,
   data = diabetes.complications,
   time.point = 8,

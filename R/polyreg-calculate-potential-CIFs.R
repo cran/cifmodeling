@@ -1,6 +1,7 @@
-calculatePotentialCIFs <- function(alpha_beta_tmp, x_a, x_l, offset, epsilon, estimand, optim.method, prob.bound, initial.CIFs = NULL) {
+calculatePotentialCIFs <- function(alpha_beta_tmp, x_a, x_l, offset, event1, event2,
+                                   estimand, optim.method, prob.bound, initial.CIFs = NULL) {
   K <- estimand$exposure.levels
-  n  <- length(epsilon)
+  n  <- nrow(x_l)
   iv <- estimand$index.vector
 
   alpha_1    <- alpha_beta_tmp[seq_len(iv[1])]
@@ -10,15 +11,15 @@ calculatePotentialCIFs <- function(alpha_beta_tmp, x_a, x_l, offset, epsilon, es
   alpha_tmp_1 <- as.numeric(x_l %*% matrix(alpha_1, ncol = 1) + offset)
   alpha_tmp_2 <- as.numeric(x_l %*% matrix(alpha_2, ncol = 1) + offset)
 
-  tmp1 <- sum(epsilon == estimand$code.event1) / n + prob.bound
-  CIF1 <- rep(tmp1, K)
-  tmp2 <- sum(epsilon == estimand$code.event2) / n + prob.bound
-  CIF2 <- rep(tmp2, K)
-  p0 <- c(CIF1,CIF2)
-  p0     <- clampP(p0, prob.bound)
-  log_p0 <- log(p0)
+  # Leave positive probability for the event-free state at the starting point.
+  p0 <- (1 - 3 * prob.bound) * c(mean(event1), mean(event2)) + prob.bound
+  log_p0 <- log(rep(p0, each = K))
 
-  keys <- apply(x_l, 1, function(r) paste0(r, collapse = "\r"))
+  keys <- apply(
+    cbind(alpha_tmp_1, alpha_tmp_2),
+    1,
+    function(r) paste0(format(r, digits = 17), collapse = "\r")
+  )
   uniq <- match(keys, unique(keys))
   cache_log_CIFs <- vector("list", length = max(uniq))
 
@@ -164,7 +165,10 @@ calculatePotentialRisk_LM <- function(alpha_beta, x_a, x_l, offset, estimand, op
       init_vec <- if (!is.null(risk0)) {
         as.numeric(risk0[i, , drop = FALSE])
       } else {
-        base_pref <- clampP(stats::plogis(alpha_tmp_1[i]), prob.bound)
+        base_pref <- clampP(stats::plogis(alpha_tmp_1[i] / K), prob.bound)
+        if (estimand$effect.measure1 == "RR") {
+          base_pref <- min(base_pref, (1 - prob.bound) * exp(-max(0, beta_tmp_1)))
+        }
         make_initial_risk(base_pref, beta_tmp_1, estimand$effect.measure1)
       }
       log_risk0 <- log(clampP(init_vec, prob.bound))
@@ -317,20 +321,36 @@ LevenbergMarquardt <- function(start,
                                ptol  = 1e-10,
                                lambda0    = 1e-3,
                                lambda_max = 10,
-                               lambda_min = 0.1,
+                               lambda_min = 1e-6,
                                lambda_increment    = 2.0,
                                lambda_decrement    = 0.5,
                                do_linesearch = TRUE,
                                ls_c      = 1e-4,
                                ls_shrink = 0.5,
-                               verbose   = FALSE) {
+                               verbose   = FALSE,
+                               gtol      = 1e-6) {
   lp   <- as.numeric(start)
+  if (!all(is.finite(lp))) {
+    stop("All starting values must be finite.")
+  }
+  if (!is.finite(lambda_min) ||
+              !is.finite(lambda0) ||
+              !is.finite(lambda_max) ||
+              lambda_min < 0 ||
+              lambda_min > lambda0 ||
+              lambda0 > lambda_max) {
+    stop("Require 0 <= lambda_min <= lambda0 <= lambda_max.")
+  }
+
   r    <- res_fun(lp)
-  f2   <- drop(crossprod(r))
+  f    <- 0.5*drop(crossprod(r))
   J    <- jac_fun(lp)
   g    <- drop(crossprod(J, r))
   lam  <- lambda0
-  prev_f2 <- Inf
+
+  converged  <- FALSE
+  termination <- "maximum number of iterations reached"
+  iterations <- 0L
 
   if (isTRUE(verbose)) {
     hist <- list(it=integer(), f2=double(),
@@ -339,33 +359,56 @@ LevenbergMarquardt <- function(start,
   }
 
   for (k in seq_len(maxit)) {
+    iterations <- k
+    f_before <- f
+    rho <- NA_real_
     grad_inf <- max(abs(g))
-    if (is.finite(grad_inf) && grad_inf < 1e-6) break
+
+    if (!is.finite(grad_inf)) {
+        termination <- "non-finite gradient"
+        break
+    }
+    if (grad_inf < gtol) {
+        converged <- TRUE
+        termination <- "gradient tolerance satisfied"
+        break
+    }
+
     A <- crossprod(J)
     diag(A) <- diag(A) + lam
     R <- try(chol(A), silent = TRUE)
     if (inherits(R, "try-error")) {
+      if (lam >= lambda_max) {
+          termination <- "Cholesky factorization failed at lambda_max"
+          break
+      }
       lam <- min(lam * 10, lambda_max)
       next
     }
     delta <- -backsolve(R, forwardsolve(t(R), g))
     step_norm <- max(abs(delta))
 
-    if (is.finite(step_norm) &&
-        step_norm <= ptol * (ptol + max(1, max(abs(lp))))) break
+    if (!is.finite(step_norm)) {
+        termination <- "non-finite step"
+        break
+    }
+    if (step_norm <= ptol * (ptol + max(1, max(abs(lp))))) {
+        converged <- TRUE
+        termination <- "parameter tolerance satisfied"
+        break
+    }
 
     pred <- 0.5 * sum(delta * (lam * delta - g))
     if (!is.finite(pred) || pred <= 0) pred <- .Machine$double.eps
 
     lp_try <- lp + delta
     r_try  <- res_fun(lp_try)
-    f2_try <- drop(crossprod(r_try))
-
-    rho <- (f2 - f2_try) / pred
+    f_try  <- 0.5 * drop(crossprod(r_try))
+    rho <- (f - f_try) / pred
     accepted <- FALSE
 
     if (is.finite(rho) && rho > 0) {
-      lp <- lp_try; r <- r_try; f2 <- f2_try
+      lp <- lp_try; r <- r_try; f <- f_try
       lam <- max(lambda_min, lam * max(lambda_decrement, 1/(1 + rho)))
       accepted <- TRUE
     } else {
@@ -375,10 +418,11 @@ LevenbergMarquardt <- function(start,
         while (t > 1e-6) {
           lp_ls <- lp + t * delta
           r_ls  <- res_fun(lp_ls)
-          f2_ls <- drop(crossprod(r_ls))
-          if (is.finite(f2_ls) &&
-              f2_ls <= f2 + ls_c * t * gTd) {
-            lp <- lp_ls; r <- r_ls; f2 <- f2_ls
+
+
+          f_ls  <- 0.5 * drop(crossprod(r_ls))
+          if (is.finite(f_ls) && f_ls <= f + ls_c * t * gTd) {
+            lp <- lp_ls; r <- r_ls; f <- f_ls
             accepted <- TRUE
             break
           }
@@ -386,23 +430,33 @@ LevenbergMarquardt <- function(start,
         }
       }
     }
+
     J <- jac_fun(lp)
     g <- drop(crossprod(J, r))
 
-    if (k > 1L &&
-        is.finite(prev_f2) && is.finite(f2) &&
-        abs(prev_f2 - f2) <= ftol * (abs(f2) + ftol)) break
-
-    if (isTRUE(verbose)) { # ログの記録
+    if (isTRUE(verbose)) {
       hist$it        <- c(hist$it, k)
-      hist$f2        <- c(hist$f2, f2)
+      hist$f2        <- c(hist$f2, 2*f)
       hist$grad_inf  <- c(hist$grad_inf, grad_inf)
       hist$lambda    <- c(hist$lambda, lam)
       hist$step_norm <- c(hist$step_norm, step_norm)
-      hist$rho       <- c(hist$rho, if (exists("rho")) rho else NA_real_)
+      hist$rho       <- c(hist$rho, rho)
+
     }
-    prev_f2 <- f2
+
+      if (accepted &&
+               is.finite(f_before) &&
+               is.finite(f) &&
+               abs(f_before - f) <= ftol * (abs(f) + ftol)) {
+        converged <- TRUE
+        termination <- "objective-function tolerance satisfied"
+        break
+      }
   }
+
+  attr(lp, "converged") <- converged
+  attr(lp, "iterations") <- iterations
+  attr(lp, "termination") <- termination
   if (isTRUE(verbose)) attr(lp, "history") <- hist
   return(lp)
 }
@@ -425,20 +479,21 @@ callLevenbergMarquardt <- function(log_CIFs0, alpha1, beta1, alpha2, beta2, opti
     ptol          = optim.method$optim.parameter8   %||% 1e-10,
     lambda0       = optim.method$optim.parameter9   %||% 1e-3,
     lambda_max    = optim.method$optim.parameter10  %||% 10,
-    lambda_min    = optim.method$optim.parameter11  %||% 0.1,
+    lambda_min    = optim.method$optim.parameter11  %||% 1e-6,
     lambda_increment  = optim.method$optim.parameter12  %||% 2.0,
     lambda_decrement  = optim.method$optim.parameter13  %||% 0.5,
     do_linesearch = TRUE,
     ls_c          = 1e-4,
     ls_shrink     = 0.5,
-    verbose       = FALSE
+    verbose       = FALSE,
+    gtol          = optim.method$gradient.tolerance %||% 1e-6
   )
   return(out_LevenbergMarquardt)
 }
 
 residuals_risk <- function(log_risk, alpha1, beta1, estimand, prob.bound) {
   K <- estimand$exposure.levels
-  clog_risk <- clampLogP(as.numeric(log_risk))
+  clog_risk <- clampLogP(as.numeric(log_risk), prob.bound)
   if (length(clog_risk) != K) stop("log_risk length must equal exposure levels.")
 
   p1 <- exp(clog_risk)
@@ -447,11 +502,8 @@ residuals_risk <- function(log_risk, alpha1, beta1, estimand, prob.bound) {
 
   if (K < 2) stop("exposure.levels must be at least 2.")
 
-  r <- numeric(2 * (K - 1))
-  for (k in 2:K) {
-    idx <- k - 1
-    r[idx] <- alpha1 - clog_risk[1] - clog_risk[k] + logp0[1] + logp0[k]
-  }
+  r <- numeric(K)
+  r[1L] <- alpha1 - sum(clog_risk - logp0)
 
   calculateResidualBeta <- function(effect.measure, pref, pL, clogpref, clogpL, beta) {
     if (length(beta) != length(pL) || length(beta) != length(clogpL)) {
@@ -468,14 +520,13 @@ residuals_risk <- function(log_risk, alpha1, beta1, estimand, prob.bound) {
     } else stop("effect.measure must be RR, OR, or SHR.")
   }
 
-  beta_idx <- (K - 1) + seq_len(K - 1)
-  r[beta_idx] <- calculateResidualBeta(estimand$effect.measure1, p1[1], p1[2:K], clog_risk[1], clog_risk[2:K], beta1)
+  r[2:K] <- calculateResidualBeta(estimand$effect.measure1, p1[1], p1[2:K], clog_risk[1], clog_risk[2:K], beta1)
   r
 }
 
 jacobian_risk <- function(log_risk, alpha1, beta1, estimand, prob.bound) {
   K <- estimand$exposure.levels
-  clog_risk <- clampLogP(as.numeric(log_risk))
+  clog_risk <- clampLogP(as.numeric(log_risk), prob.bound)
   if (length(clog_risk) != K) stop("log_risk length must equal exposure levels.")
 
   p1 <- exp(clog_risk)
@@ -485,19 +536,14 @@ jacobian_risk <- function(log_risk, alpha1, beta1, estimand, prob.bound) {
 
   if (K < 2) stop("exposure.levels must be at least 2.")
 
-  J <- matrix(0.0, nrow = 2 * (K - 1), ncol = K)
-  for (k in 2:K) {
-    r1 <- k - 1
-    J[r1, 1] <- -1 + dlogrem_dlp[1]
-    J[r1, k] <- -1 + dlogrem_dlp[k]
-  }
+  J <- matrix(0.0, nrow = K, ncol = K)
+  J[1L, ] <- -1 + dlogrem_dlp
 
-  row_beta_start <- K
   idx_L <- 2:K
   pL <- p1[2:K]
 
   for (k in seq_along(idx_L)) {
-    row <- row_beta_start + k - 1
+    row <- k + 1L
     idx <- idx_L[k]
     if (estimand$effect.measure1 == "RR") {
       J[row, 1] <- 1
