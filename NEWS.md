@@ -1,3 +1,13 @@
+# cifmodeling 1.2.4
+
+* Shortened package checks by making the full-cohort adjusted regression
+  example in the Examples vignette runnable on demand and by using a
+  reproducible sample for the cumulative incidence reporting examples.
+* Reduced check time for reporting, bootstrap, and confidence interval tests
+  using smaller fixtures and fewer repeated cases.
+* Included pre-rendered Gallery figures and made the additional effect-measure
+  model comparison runnable on demand in the CIF regression reporting vignette.
+
 # cifmodeling 1.2.3
 
 * `tidy.polyreg()` accepts the default arguments forwarded by

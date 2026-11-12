@@ -10,7 +10,9 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = reporting_ready)
 library(cifmodeling)
 library(gtsummary)
 data(diabetes.complications)
-report_data <- diabetes.complications
+set.seed(1)
+report_data <- diabetes.complications[
+  sample.int(nrow(diabetes.complications), 200L), ]
 report_data$fruitq1 <- factor(report_data$fruitq1, levels = c(0, 1),
                             labels = c("Other intake", "Low intake"))
 

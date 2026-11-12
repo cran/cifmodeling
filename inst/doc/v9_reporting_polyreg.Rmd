@@ -71,10 +71,10 @@ Choose the effect measure during estimation, not while formatting the table.
 RR compares cumulative incidence probabilities, OR compares their odds, and
 SHR is the subdistribution hazard ratio parameterization. At a fixed time,
 the latter is the ratio of `-log(1 - CIF)` values; it is not a cause-specific
-hazard ratio. The following tables use the same exposure comparison and
-8-year target, with three different effect-measure models.
+hazard ratio. Run the following code interactively to compare the three models
+for the same exposure and 8-year target.
 
-```{r effect-measures}
+```{r effect-measures, eval=FALSE}
 fit_or <- polyreg(Event(t, epsilon) ~ age + sex, exposure = "fruitq1",
   code.exposure.ref = "Other intake", data = report_data, time.point = 8,
   effect.measure1 = "OR", effect.measure2 = "OR")

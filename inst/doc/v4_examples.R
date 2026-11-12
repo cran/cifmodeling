@@ -78,13 +78,13 @@ output4 <- polyreg(nuisance.model=Event(t,d)~1,
           effect.measure1="RR", time.point=8, outcome.type="survival")
 summary(output4)
 
-## ----example04-3, fig.cap="Joint estimation of adjusted risk ratios at 8 years using polyreg()", warning=FALSE, message=FALSE----
-output5 <- polyreg(nuisance.model=Event(t,epsilon)~age+sex+bmi+hba1c
-          +diabetes_duration+drug_oha+drug_insulin+sbp+ldl+hdl+tg
-          +current_smoker+alcohol_drinker+ltpa, 
-          exposure="fruitq1", strata="strata", data=diabetes.complications,
-          effect.measure1="RR", time.point=8, outcome.type="competing-risk")
-summary(output5)
+## ----example04-3, eval=FALSE, fig.cap="Joint estimation of adjusted risk ratios at 8 years using polyreg()", warning=FALSE, message=FALSE----
+# output5 <- polyreg(nuisance.model=Event(t,epsilon)~age+sex+bmi+hba1c
+#           +diabetes_duration+drug_oha+drug_insulin+sbp+ldl+hdl+tg
+#           +current_smoker+alcohol_drinker+ltpa,
+#           exposure="fruitq1", strata="strata", data=diabetes.complications,
+#           effect.measure1="RR", time.point=8, outcome.type="competing-risk")
+# summary(output5)
 
 ## ----example04-4, fig.cap="Cumulative incidence curves for event 1 vs event 2 using cifpanel()", warning=FALSE, message=FALSE----
 output6 <- cifpanel(

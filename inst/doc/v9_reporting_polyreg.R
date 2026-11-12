@@ -27,17 +27,17 @@ macrovascular_table <- tbl_regression(fit, exponentiate = TRUE, event = "event2"
 tbl_merge(list(retinopathy_table, macrovascular_table),
   tab_spanner = c("**Retinopathy**", "**Macrovascular complications**"))
 
-## ----effect-measures----------------------------------------------------------
-fit_or <- polyreg(Event(t, epsilon) ~ age + sex, exposure = "fruitq1",
-  code.exposure.ref = "Other intake", data = report_data, time.point = 8,
-  effect.measure1 = "OR", effect.measure2 = "OR")
-fit_shr <- polyreg(Event(t, epsilon) ~ age + sex, exposure = "fruitq1",
-  code.exposure.ref = "Other intake", data = report_data, time.point = 8,
-  effect.measure1 = "SHR", effect.measure2 = "SHR")
-tbl_merge(list(tbl_regression(fit, exponentiate = TRUE),
-               tbl_regression(fit_or, exponentiate = TRUE),
-               tbl_regression(fit_shr, exponentiate = TRUE)),
-  tab_spanner = c("**RR model**", "**OR model**", "**SHR model**"))
+## ----effect-measures, eval=FALSE----------------------------------------------
+# fit_or <- polyreg(Event(t, epsilon) ~ age + sex, exposure = "fruitq1",
+#   code.exposure.ref = "Other intake", data = report_data, time.point = 8,
+#   effect.measure1 = "OR", effect.measure2 = "OR")
+# fit_shr <- polyreg(Event(t, epsilon) ~ age + sex, exposure = "fruitq1",
+#   code.exposure.ref = "Other intake", data = report_data, time.point = 8,
+#   effect.measure1 = "SHR", effect.measure2 = "SHR")
+# tbl_merge(list(tbl_regression(fit, exponentiate = TRUE),
+#                tbl_regression(fit_or, exponentiate = TRUE),
+#                tbl_regression(fit_shr, exponentiate = TRUE)),
+#   tab_spanner = c("**RR model**", "**OR model**", "**SHR model**"))
 
 ## ----mixed-effect-measures----------------------------------------------------
 fit_mixed <- polyreg(Event(t, epsilon) ~ age + sex, exposure = "fruitq1",

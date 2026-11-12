@@ -552,33 +552,16 @@ specified.</p>
 </div>
 <div id="example-3.-adjusted-competing-risks-analysis" class="section level2">
 <h2>Example 3. Adjusted competing risks analysis</h2>
-<p>The code below specifies direct polytomous regression for both of
-competing events (<code>outcome.type=&quot;competing-risk&quot;</code>). Here 15
-covariates and censoring strata are specified in
-<code>nuisance.model=</code> and <code>strata=</code>, respectively.</p>
+<p>The code below fits a covariate-adjusted competing risks model for
+both events and accounts for censoring within strata. Run this example
+interactively to see the adjusted risk ratios. The full-cohort fit takes
+several minutes.</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>output5 <span class="ot">&lt;-</span> <span class="fu">polyreg</span>(<span class="at">nuisance.model=</span><span class="fu">Event</span>(t,epsilon)<span class="sc">~</span>age<span class="sc">+</span>sex<span class="sc">+</span>bmi<span class="sc">+</span>hba1c</span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>          <span class="sc">+</span>diabetes_duration<span class="sc">+</span>drug_oha<span class="sc">+</span>drug_insulin<span class="sc">+</span>sbp<span class="sc">+</span>ldl<span class="sc">+</span>hdl<span class="sc">+</span>tg</span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>          <span class="sc">+</span>current_smoker<span class="sc">+</span>alcohol_drinker<span class="sc">+</span>ltpa, </span>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>          <span class="at">exposure=</span><span class="st">&quot;fruitq1&quot;</span>, <span class="at">strata=</span><span class="st">&quot;strata&quot;</span>, <span class="at">data=</span>diabetes.complications,</span>
 <span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>          <span class="at">effect.measure1=</span><span class="st">&quot;RR&quot;</span>, <span class="at">time.point=</span><span class="dv">8</span>, <span class="at">outcome.type=</span><span class="st">&quot;competing-risk&quot;</span>)</span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="fu">summary</span>(output5)</span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt;                       event1        event2      </span></span>
-<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; ---------------------------------------------- </span></span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; fruitq1, Q2 to Q4 vs Q1 </span></span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;                       0.644         1.100       </span></span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt;                       [0.510, 0.814]  [0.588, 2.055]</span></span>
-<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt;                       (p=0.000)     (p=0.766)   </span></span>
-<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt; ---------------------------------------------- </span></span>
-<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt; effect.measure        RR at 8       RR at 8     </span></span>
-<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt; n.events              279 in N = 978  79 in N = 978</span></span>
-<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt; median.follow.up      8             -           </span></span>
-<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt; range.follow.up       [0.05, 11.00]  -           </span></span>
-<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt; n.parameters          32            -           </span></span>
-<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="co">#&gt; converged.by          Converged in objective function  -           </span></span>
-<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a><span class="co">#&gt; nleqslv.message       Function criterion near zero  -</span></span></code></pre></div>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="fu">summary</span>(output5)</span></code></pre></div>
 </div>
 <div id="example-4.-description-of-cumulative-incidence-of-competing-events" class="section level2">
 <h2>Example 4. Description of cumulative incidence of competing
