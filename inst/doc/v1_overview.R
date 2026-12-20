@@ -2,7 +2,7 @@
 knitr::opts_chunk$set(
   collapse   = TRUE,
   comment    = "#>",
-  fig.path   = "fig/overview-", 
+  fig.path   = "fig/overview-",
   fig.ext    = "png",
   fig.width  = 6,
   fig.height = 4,
@@ -11,31 +11,47 @@ knitr::opts_chunk$set(
   fig.align  = "center",
   out.width  = "70%"
 )
-
-if (requireNamespace("cifmodeling", quietly = TRUE)) {
-  library(cifmodeling)
-} else {
+if (!requireNamespace("cifmodeling", quietly = TRUE)) {
   stop("Package 'cifmodeling' is not available during vignette build.")
 }
-library(nleqslv)
-library(boot)
-library(ggplot2)
-library(ggsurvfit)
-library(patchwork)
+library(cifmodeling)
 data("diabetes.complications", package = "cifmodeling")
 set.seed(1)
 
-## ----example01-1, fig.cap="Aalen-Johansen cumulative incidence curves from cifplot()", warning=FALSE, message=FALSE----
-library(cifmodeling)
-data(diabetes.complications)
-cifplot(Event(t,epsilon)~fruitq, data=diabetes.complications, 
-        outcome.type="competing-risk", panel.per.event=TRUE)
-
-## ----example01-2, eval=requireNamespace("DiagrammeR", quietly = TRUE) && exists("cifflowchart", envir = asNamespace("cifmodeling"), inherits = FALSE), warning=FALSE, message=FALSE----
-cifmodeling::cifflowchart(
+## ----overview-cif, fig.cap="Cumulative incidence of diabetic retinopathy in two fruit-intake groups", warning=FALSE, message=FALSE----
+fit_cif <- cifcurve(
   Event(t, epsilon) ~ fruitq1,
   data = diabetes.complications,
-  time.point = 8,
-  outcome.type = "competing-risk"
+  outcome.type = "competing-risk",
+  code.event1 = 1
 )
+
+cifplot(
+  fit_cif,
+  type.y = "risk",
+  label.x = "Years from registration",
+  label.y = "Cumulative incidence of retinopathy",
+  add.risktable = FALSE
+)
+
+## ----overview-gray, warning=FALSE, message=FALSE------------------------------
+ciftest(
+  Event(t, epsilon) ~ fruitq1,
+  data = diabetes.complications,
+  outcome.type = "competing-risk",
+  test = "gray"
+)
+
+## ----overview-polyreg, eval=FALSE---------------------------------------------
+# fit_rr <- polyreg(
+#   nuisance.model = Event(t, epsilon) ~ age + sex,
+#   exposure = "fruitq1",
+#   data = diabetes.complications,
+#   code.exposure.ref = 0,
+#   time.point = 8,
+#   outcome.type = "competing-risk",
+#   effect.measure1 = "RR",
+#   effect.measure2 = "RR"
+# )
+# summary(fit_rr)
 

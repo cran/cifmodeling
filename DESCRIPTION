@@ -1,7 +1,7 @@
 Package: cifmodeling
 Title: Visualization and Polytomous Modeling of Survival and Competing
         Risks
-Version: 1.2.4
+Version: 1.2.8
 Authors@R: c(person("Shiro", "Tanaka", , "gestimation@gmail.com", role = c("aut", "cre", "cph"), comment = c(ORCID = "0000-0001-6817-5235")), person("Shigetaka", "Kobari", role = "ctb"), person("Chisato", "Honda", role = "ctb"))
 Description: A publication-ready toolkit for modern survival and competing risks
     analysis with a minimal, formula-based interface. Both nonparametric
@@ -13,9 +13,9 @@ Description: A publication-ready toolkit for modern survival and competing risks
     function 'polyreg()' performs direct polytomous regression for coherent joint
     modeling of all cause-specific CIFs to estimate risk ratios, odds ratios, or
     subdistribution hazard ratios at user-specified time points. The function
-    'ciftest()' provides log-rank, Gray, robust score, augmented score, and
-    multiple-direction tests for survival and competing-risk outcomes. All core
-    functions adopt a formula-and-data syntax and return tidy and extensible
+    'ciftest()' provides log-rank, Gray, augmented score, and time-directed tests
+    for survival and competing-risk outcomes. All core functions adopt
+    a formula-and-data syntax and return tidy and extensible
     outputs that integrate smoothly with 'modelsummary', 'broom', and the broader
     'tidyverse' ecosystem. Key numerical routines are implemented in C++ via
     'Rcpp'.
@@ -25,10 +25,10 @@ RoxygenNote: 7.3.3
 RdMacros: lifecycle
 Config/Needs/website: lifecycle
 Depends: R (>= 4.1.0)
-Suggests: survival, mets, numDeriv, modelsummary, gtsummary (>= 2.6.1),
-        broom, broom.helpers (>= 1.20.0), cardx (>= 0.3.4), glue, gt,
-        flextable, DiagrammeR, knitr, rmarkdown, testthat (>= 3.0.0),
-        pkgdown
+Suggests: survival, mets, numDeriv, modelsummary, parameters, gtsummary
+        (>= 2.6.1), broom, broom.helpers (>= 1.20.0), cardx (>= 0.3.4),
+        glue, gt, flextable, DiagrammeR, knitr, rmarkdown, xml2, zip,
+        testthat (>= 3.0.0), pkgdown
 Config/testthat/edition: 3
 LinkingTo: Rcpp
 Imports: Rcpp, nleqslv, boot, ggsurvfit, ggplot2, patchwork, scales,
@@ -39,11 +39,11 @@ URL: https://gestimation.github.io/cifmodeling/,
         https://github.com/gestimation/cifmodeling
 BugReports: https://github.com/gestimation/cifmodeling/issues
 NeedsCompilation: yes
-Packaged: 2026-11-11 05:28:38 UTC; Shiro
+Packaged: 2026-12-20 22:15:15 UTC; Shiro
 Author: Shiro Tanaka [aut, cre, cph] (ORCID:
     <https://orcid.org/0000-0001-6817-5235>),
   Shigetaka Kobari [ctb],
   Chisato Honda [ctb]
 Maintainer: Shiro Tanaka <gestimation@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-11-12 16:40:09 UTC
+Date/Publication: 2026-12-20 23:20:02 UTC

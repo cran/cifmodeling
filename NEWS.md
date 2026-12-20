@@ -1,3 +1,65 @@
+# cifmodeling 1.2.8
+
+* Fixed interval-censored risk and estimate tables on the standard PDF device.
+  The tables draw stratum markers as shapes and display unavailable estimates
+  as `NA`.
+
+# cifmodeling 1.2.7
+
+* `ciftest(test = "maxcombo")` (alias `"m"`) combines augmented scores for two groups with a
+  competing-risk outcome. Its defaults are a two-sided test and Fleming–Harrington
+  directions `(0, 0)`, `(2, 0)`, and `(0, 1)`. Use `alternative` for a one-sided
+  test and `code.exposure.ref` to specify the reference group.
+  MaxCombo computes joint normal probabilities internally.
+  The alias `"m"` warns because it selected the multiple-direction
+  quadratic-form test in 1.2.4. Use `test = "maxcombo"` to select
+  MaxCombo explicitly.
+* Use `ciftest(test = "ditzhaus")` or `test = "d"` for the quadratic-form test.
+  Its default Fleming–Harrington directions are `(0, 0)`, `(0, 1)`, and `(2, 0)`.
+  To use the 1.2.4 weights, supply
+  `directions = list(early = c(2, 0), late = c(0, 2), unweighted = c(0, 0))`.
+  The selectors `"multiple"` and `"multi"` were removed. Supplying
+  `directions` still selects the quadratic-form test unless `test = "maxcombo"`.
+  Use `component.test` to choose a component for the Ditzhaus test.
+  The former `ciftest_mdir()` entry point is internal, and existing result
+  objects keep their S3 methods.
+
+* `cifreport()` writes files only when an output path is supplied.
+* The Gallery vignette generates representative plots from its example code
+  when rebuilt from the source package.
+* `modelsummary::msummary()` uses `polyreg()` inference with either extraction
+  backend, including stored confidence intervals at the fitted level.
+* Shortened the `cifreport()`, `polyreg()`, and `cifpanel()` help examples.
+
+# cifmodeling 1.2.6
+
+* `cifcurve()` accepts `Interval(l, r, epsilon)` for interval-censored
+  survival and competing-risk outcomes with known event types. The
+  nonparametric maximum likelihood estimator allocates mass uniformly within
+  finite support intervals. `summary()` flags interpolated estimates and
+  reports confirmed numbers at risk. Standard errors and confidence
+  intervals are unavailable for interval-censored fits.
+* `cifplot()` accepts fitted interval-censored curves and draws linear
+  segments and exact event jumps. The risk table shows confirmed counts,
+  and the optional estimate table flags interpolated values.
+* Simplified internal curve preparation and fixed-time reporting, preserving
+  existing function arguments and report formats.
+
+# cifmodeling 1.2.5
+
+* Added `cifreport()` for survival and competing-risk analyses, including
+  baseline summaries with p-values, outcome definitions, fixed-time estimates
+  and crude risk ratios, curve comparisons, and figures by exposure and subgroup.
+  `filename.cifreport` accepts Word with editable tables, PDF, and self-contained
+  HTML filenames in one call. Table percentages use one decimal place by default.
+* `cifreport()` accepts a shared `outcome.type` with per-outcome overrides and
+  uses the same automatic detection rule as `cifcurve()`. `cifplot.args` applies
+  common figure settings across outcomes and subgroups.
+* Unified variable and value labels across reporting, plotting, and regression
+  summaries. Explicit labels take precedence over data attributes, followed by
+  the original variable names or levels. Saved fits retain label information
+  while analysis codes and `order.strata` behavior are preserved.
+
 # cifmodeling 1.2.4
 
 * Shortened package checks by making the full-cohort adjusted regression

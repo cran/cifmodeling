@@ -2,6 +2,7 @@
 % Please edit documentation in R/ciftest.R
 \name{ciftest}
 \alias{ciftest}
+\alias{ciftest_mdir}
 \title{Tests for survival and cumulative incidence curves}
 \usage{
 ciftest(
@@ -25,6 +26,10 @@ ciftest(
   tau = NULL,
   prob.bound = 1e-07,
   prob.truncation = NULL,
+  directions = NULL,
+  component.test = NULL,
+  alternative = "two.sided",
+  code.exposure.ref = NULL,
   ...
 )
 }
@@ -47,12 +52,17 @@ The standard Gray branch currently accepts integer frequency weights.}
 The aliases \code{"C"} and \code{"S"} are accepted.}
 
 \item{test}{One of \code{"auto"}, \code{"early"}, \code{"late"}, \code{"logrank"}, \code{"gray"},
-\code{"score"}, \code{"augmented"}, or \code{"multiple"}. The aliases \code{"L"}, \code{"LR"},
+\code{"score"}, \code{"augmented"}, \code{"ditzhaus"}, or \code{"maxcombo"}. The aliases \code{"L"}, \code{"LR"},
 and \code{"log-rank"} select log-rank; \code{"G"} selects Gray; and \code{"A"}, \code{"aug"},
 and \code{"augmentation"} select the augmented score test. The early and late
-choices are outcome-specific single-direction presets. \code{"multiple"}
-(aliases \code{"multi"} and \code{"m"}) returns \code{\link[=ciftest_mdir]{ciftest_mdir()}} using the default
-directions \verb{(rho, gamma) = (2, 0), (0, 2), (0, 0)}. \code{"score"} uses the
+choices are outcome-specific single-direction presets. \code{"ditzhaus"}
+(alias \code{"d"}) runs the quadratic-form test with default directions
+\verb{(rho, gamma) = (0, 0), (0, 1), (2, 0)}. \code{"maxcombo"} (alias \code{"m"}) uses
+augmented scores with default directions \verb{(0, 0), (2, 0), (0, 1)}.
+The alias \code{"m"} warns because it selected the multiple-direction
+quadratic-form test in version 1.2.4. Use \code{"maxcombo"} to select
+MaxCombo explicitly.
+\code{"score"} uses the
 null score-IID variance; for competing-risk outcomes it may use censoring
 Kaplan--Meier strata.}
 
@@ -64,7 +74,8 @@ Kaplan--Meier strata.}
 
 \item{rho, gamma}{Optional non-negative Fleming-Harrington weight
 parameters. Omitted values default to zero. They cannot be combined with
-the fixed \code{"early"} and \code{"late"} presets.}
+the fixed \code{"early"} and \code{"late"} presets, \code{"ditzhaus"}, \code{"maxcombo"}, or
+\code{directions}.}
 
 \item{iteration}{Non-negative integer giving the number of Scheike
 fixed-point refinements. \code{0} returns the closed-form augmented score;
@@ -100,6 +111,30 @@ than being silently replaced.}
 \code{prob.bound}. It is applied only to positive censoring and working-survival
 denominators used by score and augmented tests.}
 
+\item{directions}{Optional Fleming--Harrington directions supplied as a
+character vector of \code{"early"}, \code{"late"},
+or \code{"unweighted"} presets (respectively \verb{(2, 0)}, \verb{(0, 2)}, and \verb{(0, 0)}),
+a two-column numeric matrix or data frame with \code{rho} and \code{gamma}, or a
+named list of numeric pairs. A non-\code{NULL} value supplies the directions
+for \code{test = "maxcombo"} or selects the Ditzhaus test for other test
+choices, even with a single direction.}
+
+\item{component.test}{Optional component test for the Ditzhaus test.
+Accepts \code{"auto"},
+\code{"logrank"}, \code{"gray"}, \code{"score"}, or \code{"augmented"} and their aliases.
+The default \code{NULL} is equivalent to \code{"auto"}, which selects log-rank for
+survival and the augmented score test for competing risks.}
+
+\item{alternative}{Alternative for MaxCombo. \code{"two.sided"} is the default.
+\code{"less"} tests for lower cumulative incidence of \code{code.event1} in the
+comparison group relative to the reference along the specified score
+directions. \code{"greater"} tests in the opposite direction.}
+
+\item{code.exposure.ref}{Reference group for MaxCombo. Supply a numeric
+code or a character level present in the analysis data. With \code{NULL}
+(the default), the first factor level among groups present in the analysis
+data is the reference.}
+
 \item{...}{Reserved for future extensions.}
 }
 \value{
@@ -121,6 +156,10 @@ process actually used by the fit is returned in
 \code{diagnostics$fh.weight.process}, including whether it came from the pooled
 or event-stratified AJ left limit or the native Gray subdistribution
 construction.
+Multiple-direction results inherit from \code{"ciftest_mdir"} and store the
+directions in \code{directions} and the individual fits in \code{components}.
+MaxCombo results also store the standardized scores in \code{z}, the selected
+\code{alternative}, and the reference and comparison group levels in \code{comparison}.
 }
 \description{
 Provides a formula-based interface for log-rank, Fleming-Harrington, Gray,
@@ -136,4 +175,30 @@ used. Setting \code{iteration} to a positive integer applies that many Scheike
 fixed-point refinements. Finite iterates are anchored as the closed-form
 score plus the change in the AIPWCC image from the seed to the refined
 direction, preserving the zeroth-step identity in the observed sample.
+}
+\details{
+The Ditzhaus test combines Fleming--Harrington scores in the
+quadratic form of Ditzhaus and Friedrich. Log-rank and Gray components use
+their joint classical covariances. Score and augmented components use the
+cross-product of stacked individual score contributions. The reference
+distribution is chi-square with degrees of freedom given by the numerical
+rank of the joint covariance.
+
+MaxCombo is a two-group test for competing-risk outcomes. It uses the
+largest absolute standardized augmented score for a two-sided test, the
+largest standardized score for \code{"greater"}, and the largest negated
+standardized score for \code{"less"}. The joint normal reference distribution
+uses the correlations estimated from the stacked individual scores.
+Joint normal probabilities are evaluated by one-dimensional quadrature
+for two or three directions and by conditional normal integration for
+larger sets. The numerical error estimate is in
+\code{diagnostics$integration.error}.
+}
+\references{
+Ditzhaus M, Friedrich S. More powerful logrank permutation
+tests for two-sample survival data. arXiv preprint (2018).
+Plackett RL. A reduction formula for normal multivariate integrals.
+Biometrika. 1954;41:351--360. \doi{10.1093/biomet/41.3-4.351}
+Genz A. Numerical computation of multivariate normal probabilities.
+J Comput Graph Stat. 1992;1:141--149. \doi{10.1080/10618600.1992.10477010}
 }

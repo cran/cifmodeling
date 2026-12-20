@@ -1,0 +1,3427 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Reporting results</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Reporting results</h1>
+
+
+
+<p>Choose the reporting workflow that matches your analysis:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Your starting point</th>
+<th align="left">Recommended workflow</th>
+<th align="left">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Dataset and outcome definitions</td>
+<td align="left"><code>cifreport()</code></td>
+<td align="left">Complete analysis report with tables and figures</td>
+</tr>
+<tr class="even">
+<td align="left">Fitted <code>cifcurve()</code> object</td>
+<td align="left"><code>gtsummary::tbl_survfit()</code></td>
+<td align="left">Cumulative incidence table</td>
+</tr>
+<tr class="odd">
+<td align="left">Fitted <code>polyreg()</code> object</td>
+<td align="left"><code>gtsummary::tbl_regression()</code> or
+<code>modelsummary</code></td>
+<td align="left">Event-specific effect estimates</td>
+</tr>
+</tbody>
+</table>
+<p>The examples generate and interpret tables and figures. Code using
+<code>gtsummary</code> requires version 2.6.1 or later; the regression
+tables also require <code>broom.helpers</code> 1.20.0 or later.
+<code>cifreport()</code> was added in version 1.2.5. Its examples run
+only if the function is available. The other table-formatting examples
+do not require it. Check your installation with
+<code>&quot;cifreport&quot; %in% getNamespaceExports(&quot;cifmodeling&quot;)</code>. For an
+end-to-end analysis, see <a href="v5_examples.html">Worked examples</a>;
+for plots, see <a href="v6_gallery.html">Gallery</a>.</p>
+<div id="automated-reports" class="section level2">
+<h2>1. Create a complete report with <code>cifreport()</code></h2>
+<p><code>cifreport()</code> produces baseline characteristics, event
+counts, estimated probabilities, unadjusted (crude) risk ratios,
+curve-comparison tests, and figures. It can <strong>analyze several
+outcomes in one report</strong> and export Word, HTML, or PDF files. The
+function also returns the tables, plots, fitted models, and analysis
+status for inspection in R.</p>
+<div id="create-an-editable-word-report" class="section level3">
+<h3>Create an editable Word report</h3>
+<p>Supply a dataset, outcome definition, grouping variable, and output
+filename to save an editable Word report.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;diabetes.complications&quot;</span>, <span class="at">package =</span> <span class="st">&quot;cifmodeling&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">cifreport</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>  diabetes.complications,</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  <span class="at">outcomes =</span> <span class="fu">list</span>(<span class="at">Retinopathy =</span> <span class="fu">list</span>(</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>    <span class="at">time =</span> <span class="st">&quot;t&quot;</span>, <span class="at">event =</span> <span class="st">&quot;epsilon&quot;</span>, <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>    <span class="at">time.point =</span> <span class="dv">8</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>  )),</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>  <span class="at">exposure =</span> <span class="st">&quot;fruitq1&quot;</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>  <span class="at">characteristics =</span> <span class="fu">c</span>(<span class="st">&quot;age&quot;</span>, <span class="st">&quot;sex&quot;</span>),</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>  <span class="at">filename.cifreport =</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;diabetes-report.docx&quot;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>)</span></code></pre></div>
+<p>Word tables are editable. Use <code>.html</code> or <code>.pdf</code>
+filenames for the other formats, or a vector of filenames to save
+multiple formats in one analysis. The directory must already exist;
+existing files are overwritten. File output requires Pandoc, Word also
+needs <code>xml2</code> and <code>zip</code>, and PDF requires Chrome,
+Chromium, or Microsoft Edge (set <code>CIFREPORT_BROWSER</code> if
+necessary).</p>
+</div>
+<div id="inspect-an-analysis-with-two-outcomes-in-r" class="section level3">
+<h3>Inspect an analysis with two outcomes in R</h3>
+<p>In <code>diabetes.complications</code>, event code 1 denotes diabetic
+retinopathy, code 2 denotes macrovascular complications, and code 0
+denotes censoring. We report the retinopathy CIF and
+<em>complication-free survival</em>, for which either complication
+counts as an event. Follow-up time <code>t</code> is measured in
+years.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">library</span>(cifmodeling)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;diabetes.complications&quot;</span>, <span class="at">package =</span> <span class="st">&quot;cifmodeling&quot;</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>cohort <span class="ot">&lt;-</span> <span class="fu">transform</span>(diabetes.complications, <span class="at">all_event =</span> epsilon <span class="sc">!=</span> <span class="dv">0</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>report <span class="ot">&lt;-</span> <span class="fu">cifreport</span>(</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>  cohort,</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>  <span class="at">exposure =</span> <span class="fu">c</span>(<span class="st">&quot;Fruit intake&quot;</span> <span class="ot">=</span> <span class="st">&quot;fruitq1&quot;</span>),</span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a>  <span class="at">code.exposure.ref =</span> <span class="dv">0</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>  <span class="at">characteristics =</span> <span class="fu">c</span>(<span class="st">&quot;age&quot;</span>, <span class="st">&quot;sex&quot;</span>),</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>  <span class="at">outcomes =</span> <span class="fu">list</span>(</span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a>    <span class="at">Retinopathy =</span> <span class="fu">list</span>(</span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>      <span class="at">time =</span> <span class="st">&quot;t&quot;</span>, <span class="at">event =</span> <span class="st">&quot;epsilon&quot;</span>, <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a>      <span class="at">time.point =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a>    ),</span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a>    <span class="st">&quot;Complication-free survival&quot;</span> <span class="ot">=</span> <span class="fu">list</span>(</span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a>      <span class="at">time =</span> <span class="st">&quot;t&quot;</span>, <span class="at">event =</span> <span class="st">&quot;all_event&quot;</span>, <span class="at">outcome.type =</span> <span class="st">&quot;survival&quot;</span>,</span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a>      <span class="at">time.point =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">8</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a>    )</span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a>  ),</span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a>  <span class="at">overall =</span> <span class="cn">TRUE</span></span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a>)</span>
+<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a><span class="co"># Estimated probabilities at the requested time points (Table 3)</span></span>
+<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a>report<span class="sc">$</span>tables<span class="sc">$</span>All[[<span class="st">&quot;Fruit intake&quot;</span>]]<span class="sc">$</span>table3</span>
+<span id="cb2-26"><a href="#cb2-26" tabindex="-1"></a><span class="co">#&gt;   population_id     group_id                 outcome_id timepoint group_level</span></span>
+<span id="cb2-27"><a href="#cb2-27" tabindex="-1"></a><span class="co">#&gt; 1           All Fruit intake                Retinopathy         4           0</span></span>
+<span id="cb2-28"><a href="#cb2-28" tabindex="-1"></a><span class="co">#&gt; 2           All Fruit intake                Retinopathy         8           0</span></span>
+<span id="cb2-29"><a href="#cb2-29" tabindex="-1"></a><span class="co">#&gt; 3           All Fruit intake                Retinopathy         4           1</span></span>
+<span id="cb2-30"><a href="#cb2-30" tabindex="-1"></a><span class="co">#&gt; 4           All Fruit intake                Retinopathy         8           1</span></span>
+<span id="cb2-31"><a href="#cb2-31" tabindex="-1"></a><span class="co">#&gt; 5           All Fruit intake Complication-free survival         3           0</span></span>
+<span id="cb2-32"><a href="#cb2-32" tabindex="-1"></a><span class="co">#&gt; 6           All Fruit intake Complication-free survival         8           0</span></span>
+<span id="cb2-33"><a href="#cb2-33" tabindex="-1"></a><span class="co">#&gt; 7           All Fruit intake Complication-free survival         3           1</span></span>
+<span id="cb2-34"><a href="#cb2-34" tabindex="-1"></a><span class="co">#&gt; 8           All Fruit intake Complication-free survival         8           1</span></span>
+<span id="cb2-35"><a href="#cb2-35" tabindex="-1"></a><span class="co">#&gt;   group_label primary competing  estimate  conf.low conf.high estimator status</span></span>
+<span id="cb2-36"><a href="#cb2-36" tabindex="-1"></a><span class="co">#&gt; 1           0     128        25 0.1779768 0.1509053 0.2067678        AJ     ok</span></span>
+<span id="cb2-37"><a href="#cb2-37" tabindex="-1"></a><span class="co">#&gt; 2           0     188        57 0.2619722 0.2304570 0.2947619        AJ     ok</span></span>
+<span id="cb2-38"><a href="#cb2-38" tabindex="-1"></a><span class="co">#&gt; 3           1      67        10 0.2596899 0.2081071 0.3148464        AJ     ok</span></span>
+<span id="cb2-39"><a href="#cb2-39" tabindex="-1"></a><span class="co">#&gt; 4           1      91        22 0.3531391 0.2960080 0.4124579        AJ     ok</span></span>
+<span id="cb2-40"><a href="#cb2-40" tabindex="-1"></a><span class="co">#&gt; 5           0     122        NA 0.8304559 0.8021812 0.8569671        KM     ok</span></span>
+<span id="cb2-41"><a href="#cb2-41" tabindex="-1"></a><span class="co">#&gt; 6           0     245        NA 0.6584656 0.6233520 0.6927301        KM     ok</span></span>
+<span id="cb2-42"><a href="#cb2-42" tabindex="-1"></a><span class="co">#&gt; 7           1      62        NA 0.7596899 0.7057517 0.8097663        KM     ok</span></span>
+<span id="cb2-43"><a href="#cb2-43" tabindex="-1"></a><span class="co">#&gt; 8           1     113        NA 0.5613174 0.5003831 0.6213374        KM     ok</span></span></code></pre></div>
+<p>By default, <code>cifreport()</code> computes the results without
+writing a file. The returned <code>report$status</code> data frame
+records skipped analyses, warnings, and failures. A failure in one
+analysis does not necessarily stop the others.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">head</span>(report<span class="sc">$</span>status)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt; [1] population_id group_id      outcome_id    timepoint     group_level  </span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; [6] analysis      status        message      </span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; &lt;0 rows&gt; (or 0-length row.names)</span></span></code></pre></div>
+<p>You can specify separate time points and probability scales for each
+outcome, as in the example above.</p>
+</div>
+<div id="view-results-from-the-report" class="section level3">
+<h3>View results from the report</h3>
+<p>The table above and figure below are taken directly from the returned
+<code>report</code> object, not recreated from example numbers. When
+<code>cifreport()</code> is available, they are generated by the
+vignette build from the fitted analysis.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>report_figure <span class="ot">&lt;-</span> report<span class="sc">$</span>figures<span class="sc">$</span>All[[<span class="st">&quot;Fruit intake&quot;</span>]][[<span class="st">&quot;Retinopathy&quot;</span>]]</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(report_figure)) {</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">&quot;The retinopathy figure was not returned by cifreport().&quot;</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>}</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="fu">print</span>(report_figure)</span></code></pre></div>
+<div class="float">
+<img role="img" aria-label="Retinopathy cumulative incidence figure produced by cifreport()" src="data:image/png;base64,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" alt="Retinopathy cumulative incidence figure produced by cifreport()" />
+<div class="figcaption">Retinopathy cumulative incidence figure produced
+by cifreport()</div>
+</div>
+<p>To inspect the event counts, probabilities, and analysis status, use
+<code>report$tables</code> and <code>report$status</code>; the example
+above displays Table 3 and the first status records. The plot uses the
+same fitted analysis as the report tables. The Word export organizes
+these results into a document with editable tables.</p>
+</div>
+<div id="what-does-the-report-contain" class="section level3">
+<h3>What does the report contain?</h3>
+<p>The report includes five tables for each analysis population and
+exposure definition:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Table</th>
+<th align="left">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">1</td>
+<td align="left">Baseline patient characteristics, with optional overall
+column and group-comparison p-values</td>
+</tr>
+<tr class="even">
+<td align="left">2</td>
+<td align="left">Observed event and censoring counts over follow-up</td>
+</tr>
+<tr class="odd">
+<td align="left">3</td>
+<td align="left">Observed cumulative counts and estimated KM or AJ
+probabilities at the requested times, with pointwise confidence
+intervals</td>
+</tr>
+<tr class="even">
+<td align="left">4</td>
+<td align="left">Unadjusted risk ratios at each requested time, fitted
+using <code>polyreg()</code></td>
+</tr>
+<tr class="odd">
+<td align="left">5</td>
+<td align="left">Curve comparison tests: log-rank for survival and Gray
+for competing risks</td>
+</tr>
+</tbody>
+</table>
+<p>Each figure displays an outcome on the selected probability scale.
+For a survival endpoint, the default is KM survival; for competing
+risks, it is the primary-event AJ cumulative incidence. Use
+<code>estimator = &quot;1-KM&quot;</code> or <code>&quot;1-AJ&quot;</code> within an outcome
+definition to report the complementary probability. Table 4 always
+concerns <strong>event probabilities</strong>: <code>1 - KM</code> for a
+survival endpoint and the cause-specific CIFs for competing risks. The
+reported RRs are unadjusted; no baseline covariates enter these
+fits.</p>
+</div>
+<div id="useful-options-and-scope" class="section level3">
+<h3>Useful options and scope</h3>
+<p>Use <code>subset.condition</code> to select the analysis population
+and <code>subgroup</code> to report results separately for each level of
+a categorical variable. Add multiple exposures by passing a named
+vector, for example
+<code>exposure = c(&quot;Fruit intake&quot; = &quot;fruitq1&quot;, Sex = &quot;sex&quot;)</code>. You
+can change exposure reference codes with <code>code.exposure.ref</code>,
+display labels with <code>label.strata</code>, and figure settings with
+<code>cifplot.args</code>. The report’s group labels and order are
+shared by tables and figures.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">cifreport</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  cohort,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="at">outcomes =</span> <span class="fu">list</span>(<span class="at">Retinopathy =</span> <span class="fu">list</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>    <span class="at">time =</span> <span class="st">&quot;t&quot;</span>, <span class="at">event =</span> <span class="st">&quot;epsilon&quot;</span>, <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>    <span class="at">time.point =</span> <span class="dv">8</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>  )),</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>  <span class="at">exposure =</span> <span class="st">&quot;fruitq1&quot;</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>  <span class="at">subgroup =</span> <span class="st">&quot;sex&quot;</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>  <span class="at">subset.condition =</span> <span class="st">&quot;age &gt;= 50&quot;</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>  <span class="at">label.strata =</span> <span class="fu">c</span>(<span class="st">&quot;0&quot;</span> <span class="ot">=</span> <span class="st">&quot;Other intake&quot;</span>, <span class="st">&quot;1&quot;</span> <span class="ot">=</span> <span class="st">&quot;Low intake&quot;</span>),</span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>  <span class="at">cifplot.args =</span> <span class="fu">list</span>(<span class="at">label.x =</span> <span class="st">&quot;Years&quot;</span>, <span class="at">add.risktable =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>  <span class="at">filename.cifreport =</span> <span class="cn">NULL</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>)</span></code></pre></div>
+<p><code>cifreport()</code> supports unweighted, right-censored data
+with one row per subject and at most one competing-event code per
+outcome. It does not fit adjusted risk-ratio models, handle
+time-dependent covariates or recurrent events, or construct simultaneous
+confidence bands. Some results may be unavailable: for example, an RR
+requires adequate follow-up in each group, and competing-risk regression
+requires both event types to have been observed by the requested time.
+Review <code>report$status</code> when preparing results for
+publication. For detailed options, see <code>?cifreport</code>.</p>
+</div>
+</div>
+<div id="reporting-cumulative-incidence" class="section level2">
+<h2>2. Report cumulative incidence from <code>cifcurve()</code></h2>
+<p>If a curve is already fitted, you can create a publication table
+without running <code>cifreport()</code>. The example uses
+<code>gtsummary::tbl_survfit()</code> on a reproducible sample of 200
+observations from the same diabetes cohort.</p>
+<div id="a-table-of-cumulative-incidence-probabilities" class="section level3">
+<h3>A table of cumulative incidence probabilities</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">library</span>(cifmodeling)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="fu">library</span>(gtsummary)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;diabetes.complications&quot;</span>, <span class="at">package =</span> <span class="st">&quot;cifmodeling&quot;</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>report_data <span class="ot">&lt;-</span> diabetes.complications[</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>  <span class="fu">sample.int</span>(<span class="fu">nrow</span>(diabetes.complications), <span class="dv">200</span><span class="dt">L</span>),</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>]</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>report_data<span class="sc">$</span>fruitq1 <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>  report_data<span class="sc">$</span>fruitq1, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Other intake&quot;</span>, <span class="st">&quot;Low intake&quot;</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>)</span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>curve <span class="ot">&lt;-</span> <span class="fu">cifcurve</span>(</span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1, <span class="at">data =</span> report_data,</span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a>)</span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a>cif_table <span class="ot">&lt;-</span> <span class="fu">tbl_survfit</span>(</span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a>  curve, <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>), <span class="at">type =</span> <span class="st">&quot;risk&quot;</span>,</span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a>  <span class="at">label_header =</span> <span class="st">&quot;**{time}-year CIF**&quot;</span></span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a>)</span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a>cif_table</span></code></pre></div>
+<div id="oteyegelnf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#oteyegelnf table {
+font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+#oteyegelnf thead, #oteyegelnf tbody, #oteyegelnf tfoot, #oteyegelnf tr, #oteyegelnf td, #oteyegelnf th {
+border-style: none;
+}
+#oteyegelnf p {
+margin: 0;
+padding: 0;
+}
+#oteyegelnf .gt_table {
+display: table;
+border-collapse: collapse;
+line-height: normal;
+margin-left: auto;
+margin-right: auto;
+color: #333333;
+font-size: 16px;
+font-weight: normal;
+font-style: normal;
+background-color: #FFFFFF;
+width: auto;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #A8A8A8;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #A8A8A8;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+}
+#oteyegelnf .gt_caption {
+padding-top: 4px;
+padding-bottom: 4px;
+}
+#oteyegelnf .gt_title {
+color: #333333;
+font-size: 125%;
+font-weight: initial;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-color: #FFFFFF;
+border-bottom-width: 0;
+}
+#oteyegelnf .gt_subtitle {
+color: #333333;
+font-size: 85%;
+font-weight: initial;
+padding-top: 3px;
+padding-bottom: 5px;
+padding-left: 5px;
+padding-right: 5px;
+border-top-color: #FFFFFF;
+border-top-width: 0;
+}
+#oteyegelnf .gt_heading {
+background-color: #FFFFFF;
+text-align: center;
+border-bottom-color: #FFFFFF;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+}
+#oteyegelnf .gt_bottom_border {
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#oteyegelnf .gt_col_headings {
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+}
+#oteyegelnf .gt_col_heading {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: normal;
+text-transform: inherit;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: bottom;
+padding-top: 5px;
+padding-bottom: 6px;
+padding-left: 5px;
+padding-right: 5px;
+overflow-x: hidden;
+}
+#oteyegelnf .gt_column_spanner_outer {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: normal;
+text-transform: inherit;
+padding-top: 0;
+padding-bottom: 0;
+padding-left: 4px;
+padding-right: 4px;
+}
+#oteyegelnf .gt_column_spanner_outer:first-child {
+padding-left: 0;
+}
+#oteyegelnf .gt_column_spanner_outer:last-child {
+padding-right: 0;
+}
+#oteyegelnf .gt_column_spanner {
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+vertical-align: bottom;
+padding-top: 5px;
+padding-bottom: 5px;
+overflow-x: hidden;
+display: inline-block;
+width: 100%;
+}
+#oteyegelnf .gt_spanner_row {
+border-bottom-style: hidden;
+}
+#oteyegelnf .gt_group_heading {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: middle;
+text-align: left;
+}
+#oteyegelnf .gt_empty_group_heading {
+padding: 0.5px;
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+vertical-align: middle;
+}
+#oteyegelnf .gt_from_md > :first-child {
+margin-top: 0;
+}
+#oteyegelnf .gt_from_md > :last-child {
+margin-bottom: 0;
+}
+#oteyegelnf .gt_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+margin: 10px;
+border-top-style: solid;
+border-top-width: 1px;
+border-top-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: middle;
+overflow-x: hidden;
+}
+#oteyegelnf .gt_stub {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-right-style: solid;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+padding-left: 5px;
+padding-right: 5px;
+}
+#oteyegelnf .gt_stub_row_group {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-right-style: solid;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+padding-left: 5px;
+padding-right: 5px;
+vertical-align: top;
+}
+#oteyegelnf .gt_row_group_first td {
+border-top-width: 2px;
+}
+#oteyegelnf .gt_row_group_first th {
+border-top-width: 2px;
+}
+#oteyegelnf .gt_summary_row {
+color: #333333;
+background-color: #FFFFFF;
+text-transform: inherit;
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#oteyegelnf .gt_first_summary_row {
+border-top-style: solid;
+border-top-color: #D3D3D3;
+}
+#oteyegelnf .gt_first_summary_row.thick {
+border-top-width: 2px;
+}
+#oteyegelnf .gt_last_summary_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#oteyegelnf .gt_grand_summary_row {
+color: #333333;
+background-color: #FFFFFF;
+text-transform: inherit;
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#oteyegelnf .gt_first_grand_summary_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-top-style: double;
+border-top-width: 6px;
+border-top-color: #D3D3D3;
+}
+#oteyegelnf .gt_last_grand_summary_row_top {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-style: double;
+border-bottom-width: 6px;
+border-bottom-color: #D3D3D3;
+}
+#oteyegelnf .gt_striped {
+background-color: rgba(128, 128, 128, 0.05);
+}
+#oteyegelnf .gt_table_body {
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#oteyegelnf .gt_footnotes {
+color: #333333;
+background-color: #FFFFFF;
+border-bottom-style: none;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+}
+#oteyegelnf .gt_footnote {
+margin: 0px;
+font-size: 90%;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#oteyegelnf .gt_sourcenotes {
+color: #333333;
+background-color: #FFFFFF;
+border-bottom-style: none;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+}
+#oteyegelnf .gt_sourcenote {
+font-size: 90%;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#oteyegelnf .gt_left {
+text-align: left;
+}
+#oteyegelnf .gt_center {
+text-align: center;
+}
+#oteyegelnf .gt_right {
+text-align: right;
+font-variant-numeric: tabular-nums;
+}
+#oteyegelnf .gt_font_normal {
+font-weight: normal;
+}
+#oteyegelnf .gt_font_bold {
+font-weight: bold;
+}
+#oteyegelnf .gt_font_italic {
+font-style: italic;
+}
+#oteyegelnf .gt_super {
+font-size: 65%;
+}
+#oteyegelnf .gt_footnote_marks {
+font-size: 75%;
+vertical-align: 0.4em;
+position: initial;
+}
+#oteyegelnf .gt_asterisk {
+font-size: 100%;
+vertical-align: 0;
+}
+#oteyegelnf .gt_indent_1 {
+text-indent: 5px;
+}
+#oteyegelnf .gt_indent_2 {
+text-indent: 10px;
+}
+#oteyegelnf .gt_indent_3 {
+text-indent: 15px;
+}
+#oteyegelnf .gt_indent_4 {
+text-indent: 20px;
+}
+#oteyegelnf .gt_indent_5 {
+text-indent: 25px;
+}
+#oteyegelnf .katex-display {
+display: inline-flex !important;
+margin-bottom: 0.75em !important;
+}
+#oteyegelnf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+height: 0px !important;
+}
+</style>
+<table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="label"><span class="gt_from_md"><strong>Characteristic</strong></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_1"><span class="gt_from_md"><strong>4-year CIF</strong></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_2"><span class="gt_from_md"><strong>8-year CIF</strong></span></th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr><td headers="label" class="gt_row gt_left">fruitq1</td>
+<td headers="stat_1" class="gt_row gt_center"><br /></td>
+<td headers="stat_2" class="gt_row gt_center"><br /></td></tr>
+    <tr><td headers="label" class="gt_row gt_left">    Other intake</td>
+<td headers="stat_1" class="gt_row gt_center">18% (12%, 25%)</td>
+<td headers="stat_2" class="gt_row gt_center">25% (18%, 32%)</td></tr>
+    <tr><td headers="label" class="gt_row gt_left">    Low intake</td>
+<td headers="stat_1" class="gt_row gt_center">27% (16%, 39%)</td>
+<td headers="stat_2" class="gt_row gt_center">34% (22%, 47%)</td></tr>
+  </tbody>
+  
+</table>
+</div>
+<p>For competing risks, <code>cifcurve()</code> stores
+<code>surv = 1 - CIF</code> in its <code>survfit</code>-compatible
+result. Therefore, <strong><code>type = &quot;risk&quot;</code> displays the
+CIF</strong>, with the saved confidence limits complemented and
+reordered as needed. <code>tbl_survfit()</code> uses the fitted
+estimates and intervals without refitting the curve.</p>
+</div>
+<div id="choose-the-confidence-interval-before-making-the-table" class="section level3">
+<h3>Choose the confidence interval before making the table</h3>
+<p>Specify the variance method, reference distribution, and
+transformation in <code>cifcurve()</code>, not in
+<code>tbl_survfit()</code>. The next example requests an
+influence-function (IF) variance, Student critical values, and a log-log
+transformation. On the CIF scale, this corresponds to a complementary
+log–log transformation.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>student_curve <span class="ot">&lt;-</span> <span class="fu">cifcurve</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1, <span class="at">data =</span> report_data,</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>  <span class="at">error =</span> <span class="st">&quot;if&quot;</span>, <span class="at">conf.dist =</span> <span class="st">&quot;t&quot;</span>, <span class="at">conf.type =</span> <span class="st">&quot;log-log&quot;</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>)</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>student_table <span class="ot">&lt;-</span> <span class="fu">tbl_survfit</span>(</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>  student_curve, <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>), <span class="at">type =</span> <span class="st">&quot;risk&quot;</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>  <span class="at">label_header =</span> <span class="st">&quot;**{time}-year CIF**&quot;</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>  <span class="fu">modify_footnote_header</span>(</span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a>    <span class="at">columns =</span> <span class="fu">all_stat_cols</span>(),</span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a>    <span class="at">footnote =</span> <span class="fu">paste</span>(</span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a>      <span class="st">&quot;95% pointwise IF-t intervals; log-log transformation of 1 - CIF;&quot;</span>,</span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a>      <span class="st">&quot;deletion allocation for degrees of freedom.&quot;</span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a>    )</span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a>  )</span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a>student_table</span></code></pre></div>
+<div id="tpobacxifq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tpobacxifq table {
+font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+#tpobacxifq thead, #tpobacxifq tbody, #tpobacxifq tfoot, #tpobacxifq tr, #tpobacxifq td, #tpobacxifq th {
+border-style: none;
+}
+#tpobacxifq p {
+margin: 0;
+padding: 0;
+}
+#tpobacxifq .gt_table {
+display: table;
+border-collapse: collapse;
+line-height: normal;
+margin-left: auto;
+margin-right: auto;
+color: #333333;
+font-size: 16px;
+font-weight: normal;
+font-style: normal;
+background-color: #FFFFFF;
+width: auto;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #A8A8A8;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #A8A8A8;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+}
+#tpobacxifq .gt_caption {
+padding-top: 4px;
+padding-bottom: 4px;
+}
+#tpobacxifq .gt_title {
+color: #333333;
+font-size: 125%;
+font-weight: initial;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-color: #FFFFFF;
+border-bottom-width: 0;
+}
+#tpobacxifq .gt_subtitle {
+color: #333333;
+font-size: 85%;
+font-weight: initial;
+padding-top: 3px;
+padding-bottom: 5px;
+padding-left: 5px;
+padding-right: 5px;
+border-top-color: #FFFFFF;
+border-top-width: 0;
+}
+#tpobacxifq .gt_heading {
+background-color: #FFFFFF;
+text-align: center;
+border-bottom-color: #FFFFFF;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+}
+#tpobacxifq .gt_bottom_border {
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#tpobacxifq .gt_col_headings {
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+}
+#tpobacxifq .gt_col_heading {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: normal;
+text-transform: inherit;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: bottom;
+padding-top: 5px;
+padding-bottom: 6px;
+padding-left: 5px;
+padding-right: 5px;
+overflow-x: hidden;
+}
+#tpobacxifq .gt_column_spanner_outer {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: normal;
+text-transform: inherit;
+padding-top: 0;
+padding-bottom: 0;
+padding-left: 4px;
+padding-right: 4px;
+}
+#tpobacxifq .gt_column_spanner_outer:first-child {
+padding-left: 0;
+}
+#tpobacxifq .gt_column_spanner_outer:last-child {
+padding-right: 0;
+}
+#tpobacxifq .gt_column_spanner {
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+vertical-align: bottom;
+padding-top: 5px;
+padding-bottom: 5px;
+overflow-x: hidden;
+display: inline-block;
+width: 100%;
+}
+#tpobacxifq .gt_spanner_row {
+border-bottom-style: hidden;
+}
+#tpobacxifq .gt_group_heading {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: middle;
+text-align: left;
+}
+#tpobacxifq .gt_empty_group_heading {
+padding: 0.5px;
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+vertical-align: middle;
+}
+#tpobacxifq .gt_from_md > :first-child {
+margin-top: 0;
+}
+#tpobacxifq .gt_from_md > :last-child {
+margin-bottom: 0;
+}
+#tpobacxifq .gt_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+margin: 10px;
+border-top-style: solid;
+border-top-width: 1px;
+border-top-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: middle;
+overflow-x: hidden;
+}
+#tpobacxifq .gt_stub {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-right-style: solid;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+padding-left: 5px;
+padding-right: 5px;
+}
+#tpobacxifq .gt_stub_row_group {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-right-style: solid;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+padding-left: 5px;
+padding-right: 5px;
+vertical-align: top;
+}
+#tpobacxifq .gt_row_group_first td {
+border-top-width: 2px;
+}
+#tpobacxifq .gt_row_group_first th {
+border-top-width: 2px;
+}
+#tpobacxifq .gt_summary_row {
+color: #333333;
+background-color: #FFFFFF;
+text-transform: inherit;
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#tpobacxifq .gt_first_summary_row {
+border-top-style: solid;
+border-top-color: #D3D3D3;
+}
+#tpobacxifq .gt_first_summary_row.thick {
+border-top-width: 2px;
+}
+#tpobacxifq .gt_last_summary_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#tpobacxifq .gt_grand_summary_row {
+color: #333333;
+background-color: #FFFFFF;
+text-transform: inherit;
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#tpobacxifq .gt_first_grand_summary_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-top-style: double;
+border-top-width: 6px;
+border-top-color: #D3D3D3;
+}
+#tpobacxifq .gt_last_grand_summary_row_top {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-style: double;
+border-bottom-width: 6px;
+border-bottom-color: #D3D3D3;
+}
+#tpobacxifq .gt_striped {
+background-color: rgba(128, 128, 128, 0.05);
+}
+#tpobacxifq .gt_table_body {
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#tpobacxifq .gt_footnotes {
+color: #333333;
+background-color: #FFFFFF;
+border-bottom-style: none;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+}
+#tpobacxifq .gt_footnote {
+margin: 0px;
+font-size: 90%;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#tpobacxifq .gt_sourcenotes {
+color: #333333;
+background-color: #FFFFFF;
+border-bottom-style: none;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+}
+#tpobacxifq .gt_sourcenote {
+font-size: 90%;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#tpobacxifq .gt_left {
+text-align: left;
+}
+#tpobacxifq .gt_center {
+text-align: center;
+}
+#tpobacxifq .gt_right {
+text-align: right;
+font-variant-numeric: tabular-nums;
+}
+#tpobacxifq .gt_font_normal {
+font-weight: normal;
+}
+#tpobacxifq .gt_font_bold {
+font-weight: bold;
+}
+#tpobacxifq .gt_font_italic {
+font-style: italic;
+}
+#tpobacxifq .gt_super {
+font-size: 65%;
+}
+#tpobacxifq .gt_footnote_marks {
+font-size: 75%;
+vertical-align: 0.4em;
+position: initial;
+}
+#tpobacxifq .gt_asterisk {
+font-size: 100%;
+vertical-align: 0;
+}
+#tpobacxifq .gt_indent_1 {
+text-indent: 5px;
+}
+#tpobacxifq .gt_indent_2 {
+text-indent: 10px;
+}
+#tpobacxifq .gt_indent_3 {
+text-indent: 15px;
+}
+#tpobacxifq .gt_indent_4 {
+text-indent: 20px;
+}
+#tpobacxifq .gt_indent_5 {
+text-indent: 25px;
+}
+#tpobacxifq .katex-display {
+display: inline-flex !important;
+margin-bottom: 0.75em !important;
+}
+#tpobacxifq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+height: 0px !important;
+}
+</style>
+<table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="label"><span class="gt_from_md"><strong>Characteristic</strong></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_1"><span class="gt_from_md"><strong>4-year CIF</strong></span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="stat_2"><span class="gt_from_md"><strong>8-year CIF</strong></span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr><td headers="label" class="gt_row gt_left">fruitq1</td>
+<td headers="stat_1" class="gt_row gt_center"><br /></td>
+<td headers="stat_2" class="gt_row gt_center"><br /></td></tr>
+    <tr><td headers="label" class="gt_row gt_left">    Other intake</td>
+<td headers="stat_1" class="gt_row gt_center">18% (13%, 25%)</td>
+<td headers="stat_2" class="gt_row gt_center">25% (19%, 33%)</td></tr>
+    <tr><td headers="label" class="gt_row gt_left">    Low intake</td>
+<td headers="stat_1" class="gt_row gt_center">27% (17%, 41%)</td>
+<td headers="stat_2" class="gt_row gt_center">34% (23%, 48%)</td></tr>
+  </tbody>
+  <tfoot>
+    <tr class="gt_footnotes">
+      <td class="gt_footnote" colspan="3"><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span> <span class="gt_from_md">95% pointwise IF-t intervals; log-log transformation of 1 - CIF; deletion allocation for degrees of freedom.</span></td>
+    </tr>
+  </tfoot>
+</table>
+</div>
+<p><code>error = &quot;fay&quot;</code> instead requests a Fay–Graubard-type
+variance correction; <code>df.method = &quot;equal&quot;</code> selects an
+alternative degrees-of-freedom allocation for IF-t. All supplied weights
+are treated as fixed; uncertainty in an externally estimated propensity
+score is not included. For the definitions and limitations, see <a href="v4_formulas.html">Computational formulas</a>.</p>
+<p>You can inspect the degrees of freedom and interval status
+separately, without adding diagnostic columns to the publication
+table:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">summary</span>(student_curve, <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>), <span class="at">extend =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">group =</span> s<span class="sc">$</span>strata, <span class="at">time =</span> s<span class="sc">$</span>time,</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="at">df =</span> s<span class="sc">$</span>df, <span class="at">interval_status =</span> s<span class="sc">$</span>conf.status</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>)</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt;                  group time        df interval_status</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; 1 fruitq1=Other intake    4 131.54005              ok</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; 2 fruitq1=Other intake    8 124.85132              ok</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; 3   fruitq1=Low intake    4  49.50586              ok</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; 4   fruitq1=Low intake    8  47.15456              ok</span></span></code></pre></div>
+<p>Unavailable intervals remain missing, including beyond observed
+positive-weight follow-up. These intervals are
+<strong>pointwise</strong>, not simultaneous bands.</p>
+</div>
+<div id="add-a-curve-comparison-test" class="section level3">
+<h3>Add a curve-comparison test</h3>
+<p>The probabilities at 4 and 8 years are fixed-time estimates. By
+contrast, <code>ciftest()</code> compares curves <strong>over a
+follow-up period</strong>. The next example summarizes three tests
+restricted to eight years of follow-up; it does not perform a separate
+test for each column above.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>tests <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  <span class="at">Gray =</span> <span class="fu">ciftest</span>(<span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1, report_data,</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>                 <span class="at">test =</span> <span class="st">&quot;gray&quot;</span>, <span class="at">tau =</span> <span class="dv">8</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="at">Early =</span> <span class="fu">ciftest</span>(<span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1, report_data,</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>                  <span class="at">test =</span> <span class="st">&quot;score&quot;</span>, <span class="at">rho =</span> <span class="dv">1</span>, <span class="at">gamma =</span> <span class="dv">0</span>, <span class="at">tau =</span> <span class="dv">8</span>),</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  <span class="at">Late =</span> <span class="fu">ciftest</span>(<span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1, report_data,</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>                 <span class="at">test =</span> <span class="st">&quot;score&quot;</span>, <span class="at">rho =</span> <span class="dv">0</span>, <span class="at">gamma =</span> <span class="dv">1</span>, <span class="at">tau =</span> <span class="dv">8</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>)</span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt; Detected &gt;2 status levels; outcome.type set to &#39;competing-risk&#39;.</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt; Detected &gt;2 status levels; outcome.type set to &#39;competing-risk&#39;.</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt; Detected &gt;2 status levels; outcome.type set to &#39;competing-risk&#39;.</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a>test_results <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(tests), <span class="cf">function</span>(name) {</span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a>  x <span class="ot">&lt;-</span> generics<span class="sc">::</span><span class="fu">tidy</span>(tests[[name]])</span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">test =</span> name, <span class="at">statistic =</span> x<span class="sc">$</span>statistic, <span class="at">p.value =</span> x<span class="sc">$</span>p.value)</span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a>}))</span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a></span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="fu">as_gtsummary</span>(test_results) <span class="sc">|&gt;</span></span>
+<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a>  <span class="fu">modify_header</span>(</span>
+<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a>    <span class="at">test =</span> <span class="st">&quot;**Curve comparison through 8 years**&quot;</span>,</span>
+<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a>    <span class="at">statistic =</span> <span class="st">&quot;**Statistic**&quot;</span>, <span class="at">p.value =</span> <span class="st">&quot;**p-value**&quot;</span></span>
+<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a>  <span class="fu">modify_fmt_fun</span>(<span class="at">p.value =</span> <span class="fu">label_style_pvalue</span>(<span class="at">digits =</span> <span class="dv">3</span>))</span></code></pre></div>
+<div id="teiluhdqiu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#teiluhdqiu table {
+font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+#teiluhdqiu thead, #teiluhdqiu tbody, #teiluhdqiu tfoot, #teiluhdqiu tr, #teiluhdqiu td, #teiluhdqiu th {
+border-style: none;
+}
+#teiluhdqiu p {
+margin: 0;
+padding: 0;
+}
+#teiluhdqiu .gt_table {
+display: table;
+border-collapse: collapse;
+line-height: normal;
+margin-left: auto;
+margin-right: auto;
+color: #333333;
+font-size: 16px;
+font-weight: normal;
+font-style: normal;
+background-color: #FFFFFF;
+width: auto;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #A8A8A8;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #A8A8A8;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+}
+#teiluhdqiu .gt_caption {
+padding-top: 4px;
+padding-bottom: 4px;
+}
+#teiluhdqiu .gt_title {
+color: #333333;
+font-size: 125%;
+font-weight: initial;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-color: #FFFFFF;
+border-bottom-width: 0;
+}
+#teiluhdqiu .gt_subtitle {
+color: #333333;
+font-size: 85%;
+font-weight: initial;
+padding-top: 3px;
+padding-bottom: 5px;
+padding-left: 5px;
+padding-right: 5px;
+border-top-color: #FFFFFF;
+border-top-width: 0;
+}
+#teiluhdqiu .gt_heading {
+background-color: #FFFFFF;
+text-align: center;
+border-bottom-color: #FFFFFF;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+}
+#teiluhdqiu .gt_bottom_border {
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#teiluhdqiu .gt_col_headings {
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+}
+#teiluhdqiu .gt_col_heading {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: normal;
+text-transform: inherit;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: bottom;
+padding-top: 5px;
+padding-bottom: 6px;
+padding-left: 5px;
+padding-right: 5px;
+overflow-x: hidden;
+}
+#teiluhdqiu .gt_column_spanner_outer {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: normal;
+text-transform: inherit;
+padding-top: 0;
+padding-bottom: 0;
+padding-left: 4px;
+padding-right: 4px;
+}
+#teiluhdqiu .gt_column_spanner_outer:first-child {
+padding-left: 0;
+}
+#teiluhdqiu .gt_column_spanner_outer:last-child {
+padding-right: 0;
+}
+#teiluhdqiu .gt_column_spanner {
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+vertical-align: bottom;
+padding-top: 5px;
+padding-bottom: 5px;
+overflow-x: hidden;
+display: inline-block;
+width: 100%;
+}
+#teiluhdqiu .gt_spanner_row {
+border-bottom-style: hidden;
+}
+#teiluhdqiu .gt_group_heading {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: middle;
+text-align: left;
+}
+#teiluhdqiu .gt_empty_group_heading {
+padding: 0.5px;
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+vertical-align: middle;
+}
+#teiluhdqiu .gt_from_md > :first-child {
+margin-top: 0;
+}
+#teiluhdqiu .gt_from_md > :last-child {
+margin-bottom: 0;
+}
+#teiluhdqiu .gt_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+margin: 10px;
+border-top-style: solid;
+border-top-width: 1px;
+border-top-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: middle;
+overflow-x: hidden;
+}
+#teiluhdqiu .gt_stub {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-right-style: solid;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+padding-left: 5px;
+padding-right: 5px;
+}
+#teiluhdqiu .gt_stub_row_group {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-right-style: solid;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+padding-left: 5px;
+padding-right: 5px;
+vertical-align: top;
+}
+#teiluhdqiu .gt_row_group_first td {
+border-top-width: 2px;
+}
+#teiluhdqiu .gt_row_group_first th {
+border-top-width: 2px;
+}
+#teiluhdqiu .gt_summary_row {
+color: #333333;
+background-color: #FFFFFF;
+text-transform: inherit;
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#teiluhdqiu .gt_first_summary_row {
+border-top-style: solid;
+border-top-color: #D3D3D3;
+}
+#teiluhdqiu .gt_first_summary_row.thick {
+border-top-width: 2px;
+}
+#teiluhdqiu .gt_last_summary_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#teiluhdqiu .gt_grand_summary_row {
+color: #333333;
+background-color: #FFFFFF;
+text-transform: inherit;
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#teiluhdqiu .gt_first_grand_summary_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-top-style: double;
+border-top-width: 6px;
+border-top-color: #D3D3D3;
+}
+#teiluhdqiu .gt_last_grand_summary_row_top {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-style: double;
+border-bottom-width: 6px;
+border-bottom-color: #D3D3D3;
+}
+#teiluhdqiu .gt_striped {
+background-color: rgba(128, 128, 128, 0.05);
+}
+#teiluhdqiu .gt_table_body {
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#teiluhdqiu .gt_footnotes {
+color: #333333;
+background-color: #FFFFFF;
+border-bottom-style: none;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+}
+#teiluhdqiu .gt_footnote {
+margin: 0px;
+font-size: 90%;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#teiluhdqiu .gt_sourcenotes {
+color: #333333;
+background-color: #FFFFFF;
+border-bottom-style: none;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+}
+#teiluhdqiu .gt_sourcenote {
+font-size: 90%;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#teiluhdqiu .gt_left {
+text-align: left;
+}
+#teiluhdqiu .gt_center {
+text-align: center;
+}
+#teiluhdqiu .gt_right {
+text-align: right;
+font-variant-numeric: tabular-nums;
+}
+#teiluhdqiu .gt_font_normal {
+font-weight: normal;
+}
+#teiluhdqiu .gt_font_bold {
+font-weight: bold;
+}
+#teiluhdqiu .gt_font_italic {
+font-style: italic;
+}
+#teiluhdqiu .gt_super {
+font-size: 65%;
+}
+#teiluhdqiu .gt_footnote_marks {
+font-size: 75%;
+vertical-align: 0.4em;
+position: initial;
+}
+#teiluhdqiu .gt_asterisk {
+font-size: 100%;
+vertical-align: 0;
+}
+#teiluhdqiu .gt_indent_1 {
+text-indent: 5px;
+}
+#teiluhdqiu .gt_indent_2 {
+text-indent: 10px;
+}
+#teiluhdqiu .gt_indent_3 {
+text-indent: 15px;
+}
+#teiluhdqiu .gt_indent_4 {
+text-indent: 20px;
+}
+#teiluhdqiu .gt_indent_5 {
+text-indent: 25px;
+}
+#teiluhdqiu .katex-display {
+display: inline-flex !important;
+margin-bottom: 0.75em !important;
+}
+#teiluhdqiu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+height: 0px !important;
+}
+</style>
+<table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="test"><span class="gt_from_md"><strong>Curve comparison through 8 years</strong></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="statistic"><span class="gt_from_md"><strong>Statistic</strong></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="p.value"><span class="gt_from_md"><strong>p-value</strong></span></th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr><td headers="test" class="gt_row gt_center">Gray</td>
+<td headers="statistic" class="gt_row gt_center">1.8509852</td>
+<td headers="p.value" class="gt_row gt_center">0.174</td></tr>
+    <tr><td headers="test" class="gt_row gt_center">Early</td>
+<td headers="statistic" class="gt_row gt_center">1.7665239</td>
+<td headers="p.value" class="gt_row gt_center">0.184</td></tr>
+    <tr><td headers="test" class="gt_row gt_center">Late</td>
+<td headers="statistic" class="gt_row gt_center">0.7536029</td>
+<td headers="p.value" class="gt_row gt_center">0.385</td></tr>
+  </tbody>
+  
+</table>
+</div>
+<p>The standard Gray test uses its classical covariance estimator; each
+score test uses its corresponding variance estimator. For the choice of
+weights and more advanced multiple-direction tests, see <a href="v3_gray_extensions.html">Tests of cumulative incidence
+functions</a>.</p>
+</div>
+<div id="export-the-table" class="section level3">
+<h3>Export the table</h3>
+<p>Export the table with standard <code>gtsummary</code> converters.
+Replace the example filenames with your preferred paths:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>gt<span class="sc">::</span><span class="fu">gtsave</span>(gtsummary<span class="sc">::</span><span class="fu">as_gt</span>(student_table), <span class="st">&quot;cif-table.html&quot;</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>flextable<span class="sc">::</span><span class="fu">save_as_docx</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  gtsummary<span class="sc">::</span><span class="fu">as_flex_table</span>(student_table),</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  <span class="at">path =</span> <span class="st">&quot;cif-table.docx&quot;</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+</div>
+<div id="reporting-cif-regression" class="section level2">
+<h2>3. Report regression results from <code>polyreg()</code></h2>
+<p><code>polyreg()</code> estimates effects for both competing events in
+one joint model. <code>gtsummary</code> can display each event
+separately or combine their results side by side. Here, we use the full
+diabetes cohort, rather than the 200-record sample above, to estimate
+<strong>8-year risk ratios</strong> adjusted for age and sex.</p>
+<div id="make-an-event-specific-regression-table" class="section level3">
+<h3>Make an event-specific regression table</h3>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">library</span>(cifmodeling)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="fu">library</span>(gtsummary)</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;diabetes.complications&quot;</span>, <span class="at">package =</span> <span class="st">&quot;cifmodeling&quot;</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>regression_data <span class="ot">&lt;-</span> diabetes.complications</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>regression_data<span class="sc">$</span>fruitq1 <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>  regression_data<span class="sc">$</span>fruitq1, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a>  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Other intake&quot;</span>, <span class="st">&quot;Low intake&quot;</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a>)</span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="fu">attr</span>(regression_data<span class="sc">$</span>fruitq1, <span class="st">&quot;label&quot;</span>) <span class="ot">&lt;-</span> <span class="st">&quot;Fruit intake&quot;</span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">polyreg</span>(</span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a>  <span class="at">nuisance.model =</span> <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> age <span class="sc">+</span> sex,</span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a>  <span class="at">exposure =</span> <span class="st">&quot;fruitq1&quot;</span>, <span class="at">code.exposure.ref =</span> <span class="st">&quot;Other intake&quot;</span>,</span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a>  <span class="at">data =</span> regression_data, <span class="at">time.point =</span> <span class="dv">8</span>,</span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a>  <span class="at">effect.measure1 =</span> <span class="st">&quot;RR&quot;</span>, <span class="at">effect.measure2 =</span> <span class="st">&quot;RR&quot;</span></span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a>)</span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a></span>
+<span id="cb11-19"><a href="#cb11-19" tabindex="-1"></a>retinopathy_table <span class="ot">&lt;-</span> <span class="fu">tbl_regression</span>(fit, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-20"><a href="#cb11-20" tabindex="-1"></a>retinopathy_table</span></code></pre></div>
+<div id="autjnjyxuu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#autjnjyxuu table {
+font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+#autjnjyxuu thead, #autjnjyxuu tbody, #autjnjyxuu tfoot, #autjnjyxuu tr, #autjnjyxuu td, #autjnjyxuu th {
+border-style: none;
+}
+#autjnjyxuu p {
+margin: 0;
+padding: 0;
+}
+#autjnjyxuu .gt_table {
+display: table;
+border-collapse: collapse;
+line-height: normal;
+margin-left: auto;
+margin-right: auto;
+color: #333333;
+font-size: 16px;
+font-weight: normal;
+font-style: normal;
+background-color: #FFFFFF;
+width: auto;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #A8A8A8;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #A8A8A8;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+}
+#autjnjyxuu .gt_caption {
+padding-top: 4px;
+padding-bottom: 4px;
+}
+#autjnjyxuu .gt_title {
+color: #333333;
+font-size: 125%;
+font-weight: initial;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-color: #FFFFFF;
+border-bottom-width: 0;
+}
+#autjnjyxuu .gt_subtitle {
+color: #333333;
+font-size: 85%;
+font-weight: initial;
+padding-top: 3px;
+padding-bottom: 5px;
+padding-left: 5px;
+padding-right: 5px;
+border-top-color: #FFFFFF;
+border-top-width: 0;
+}
+#autjnjyxuu .gt_heading {
+background-color: #FFFFFF;
+text-align: center;
+border-bottom-color: #FFFFFF;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+}
+#autjnjyxuu .gt_bottom_border {
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#autjnjyxuu .gt_col_headings {
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+}
+#autjnjyxuu .gt_col_heading {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: normal;
+text-transform: inherit;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: bottom;
+padding-top: 5px;
+padding-bottom: 6px;
+padding-left: 5px;
+padding-right: 5px;
+overflow-x: hidden;
+}
+#autjnjyxuu .gt_column_spanner_outer {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: normal;
+text-transform: inherit;
+padding-top: 0;
+padding-bottom: 0;
+padding-left: 4px;
+padding-right: 4px;
+}
+#autjnjyxuu .gt_column_spanner_outer:first-child {
+padding-left: 0;
+}
+#autjnjyxuu .gt_column_spanner_outer:last-child {
+padding-right: 0;
+}
+#autjnjyxuu .gt_column_spanner {
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+vertical-align: bottom;
+padding-top: 5px;
+padding-bottom: 5px;
+overflow-x: hidden;
+display: inline-block;
+width: 100%;
+}
+#autjnjyxuu .gt_spanner_row {
+border-bottom-style: hidden;
+}
+#autjnjyxuu .gt_group_heading {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: middle;
+text-align: left;
+}
+#autjnjyxuu .gt_empty_group_heading {
+padding: 0.5px;
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+vertical-align: middle;
+}
+#autjnjyxuu .gt_from_md > :first-child {
+margin-top: 0;
+}
+#autjnjyxuu .gt_from_md > :last-child {
+margin-bottom: 0;
+}
+#autjnjyxuu .gt_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+margin: 10px;
+border-top-style: solid;
+border-top-width: 1px;
+border-top-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: middle;
+overflow-x: hidden;
+}
+#autjnjyxuu .gt_stub {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-right-style: solid;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+padding-left: 5px;
+padding-right: 5px;
+}
+#autjnjyxuu .gt_stub_row_group {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-right-style: solid;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+padding-left: 5px;
+padding-right: 5px;
+vertical-align: top;
+}
+#autjnjyxuu .gt_row_group_first td {
+border-top-width: 2px;
+}
+#autjnjyxuu .gt_row_group_first th {
+border-top-width: 2px;
+}
+#autjnjyxuu .gt_summary_row {
+color: #333333;
+background-color: #FFFFFF;
+text-transform: inherit;
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#autjnjyxuu .gt_first_summary_row {
+border-top-style: solid;
+border-top-color: #D3D3D3;
+}
+#autjnjyxuu .gt_first_summary_row.thick {
+border-top-width: 2px;
+}
+#autjnjyxuu .gt_last_summary_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#autjnjyxuu .gt_grand_summary_row {
+color: #333333;
+background-color: #FFFFFF;
+text-transform: inherit;
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#autjnjyxuu .gt_first_grand_summary_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-top-style: double;
+border-top-width: 6px;
+border-top-color: #D3D3D3;
+}
+#autjnjyxuu .gt_last_grand_summary_row_top {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-style: double;
+border-bottom-width: 6px;
+border-bottom-color: #D3D3D3;
+}
+#autjnjyxuu .gt_striped {
+background-color: rgba(128, 128, 128, 0.05);
+}
+#autjnjyxuu .gt_table_body {
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#autjnjyxuu .gt_footnotes {
+color: #333333;
+background-color: #FFFFFF;
+border-bottom-style: none;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+}
+#autjnjyxuu .gt_footnote {
+margin: 0px;
+font-size: 90%;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#autjnjyxuu .gt_sourcenotes {
+color: #333333;
+background-color: #FFFFFF;
+border-bottom-style: none;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+}
+#autjnjyxuu .gt_sourcenote {
+font-size: 90%;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#autjnjyxuu .gt_left {
+text-align: left;
+}
+#autjnjyxuu .gt_center {
+text-align: center;
+}
+#autjnjyxuu .gt_right {
+text-align: right;
+font-variant-numeric: tabular-nums;
+}
+#autjnjyxuu .gt_font_normal {
+font-weight: normal;
+}
+#autjnjyxuu .gt_font_bold {
+font-weight: bold;
+}
+#autjnjyxuu .gt_font_italic {
+font-style: italic;
+}
+#autjnjyxuu .gt_super {
+font-size: 65%;
+}
+#autjnjyxuu .gt_footnote_marks {
+font-size: 75%;
+vertical-align: 0.4em;
+position: initial;
+}
+#autjnjyxuu .gt_asterisk {
+font-size: 100%;
+vertical-align: 0;
+}
+#autjnjyxuu .gt_indent_1 {
+text-indent: 5px;
+}
+#autjnjyxuu .gt_indent_2 {
+text-indent: 10px;
+}
+#autjnjyxuu .gt_indent_3 {
+text-indent: 15px;
+}
+#autjnjyxuu .gt_indent_4 {
+text-indent: 20px;
+}
+#autjnjyxuu .gt_indent_5 {
+text-indent: 25px;
+}
+#autjnjyxuu .katex-display {
+display: inline-flex !important;
+margin-bottom: 0.75em !important;
+}
+#autjnjyxuu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+height: 0px !important;
+}
+</style>
+<table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="label"><span class="gt_from_md"><strong>Characteristic</strong></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="estimate"><span class="gt_from_md"><strong>RR</strong></span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="conf.low"><span class="gt_from_md"><strong>95% CI</strong></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="p.value"><span class="gt_from_md"><strong>p-value</strong></span></th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr><td headers="label" class="gt_row gt_left">Fruit intake</td>
+<td headers="estimate" class="gt_row gt_center"><br /></td>
+<td headers="conf.low" class="gt_row gt_center"><br /></td>
+<td headers="p.value" class="gt_row gt_center"><br /></td></tr>
+    <tr><td headers="label" class="gt_row gt_left">    Other intake</td>
+<td headers="estimate" class="gt_row gt_center">—</td>
+<td headers="conf.low" class="gt_row gt_center">—</td>
+<td headers="p.value" class="gt_row gt_center"><br /></td></tr>
+    <tr><td headers="label" class="gt_row gt_left">    Low intake</td>
+<td headers="estimate" class="gt_row gt_center">1.42</td>
+<td headers="conf.low" class="gt_row gt_center">1.15, 1.76</td>
+<td headers="p.value" class="gt_row gt_center">0.001</td></tr>
+  </tbody>
+  <tfoot>
+    <tr class="gt_footnotes">
+      <td class="gt_footnote" colspan="4"><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span> <span class="gt_from_md">RR for event 1 at time 8</span></td>
+    </tr>
+    <tr class="gt_sourcenotes">
+      <td class="gt_sourcenote" colspan="4"><span class="gt_from_md">Abbreviation: CI = Confidence Interval</span></td>
+    </tr>
+  </tfoot>
+</table>
+</div>
+<p>By default, the table reports event 1 (diabetic retinopathy).
+<code>exponentiate = TRUE</code> shows risk ratios and the confidence
+limits stored in the fit. Standard errors and test statistics remain on
+the log-effect scale. These associations are not automatically causal
+effects.</p>
+</div>
+<div id="show-both-competing-events" class="section level3">
+<h3>Show both competing events</h3>
+<p>Set <code>event = &quot;event2&quot;</code> to display results for
+macrovascular complications. Because the model fits both events jointly,
+no second fit is needed.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>macrovascular_table <span class="ot">&lt;-</span> <span class="fu">tbl_regression</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  fit, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">event =</span> <span class="st">&quot;event2&quot;</span></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>)</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="fu">tbl_merge</span>(</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  <span class="fu">list</span>(retinopathy_table, macrovascular_table),</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>  <span class="at">tab_spanner =</span> <span class="fu">c</span>(<span class="st">&quot;**Retinopathy**&quot;</span>, <span class="st">&quot;**Macrovascular complications**&quot;</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>)</span></code></pre></div>
+<div id="vfrpbhndzh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vfrpbhndzh table {
+font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+#vfrpbhndzh thead, #vfrpbhndzh tbody, #vfrpbhndzh tfoot, #vfrpbhndzh tr, #vfrpbhndzh td, #vfrpbhndzh th {
+border-style: none;
+}
+#vfrpbhndzh p {
+margin: 0;
+padding: 0;
+}
+#vfrpbhndzh .gt_table {
+display: table;
+border-collapse: collapse;
+line-height: normal;
+margin-left: auto;
+margin-right: auto;
+color: #333333;
+font-size: 16px;
+font-weight: normal;
+font-style: normal;
+background-color: #FFFFFF;
+width: auto;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #A8A8A8;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #A8A8A8;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+}
+#vfrpbhndzh .gt_caption {
+padding-top: 4px;
+padding-bottom: 4px;
+}
+#vfrpbhndzh .gt_title {
+color: #333333;
+font-size: 125%;
+font-weight: initial;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-color: #FFFFFF;
+border-bottom-width: 0;
+}
+#vfrpbhndzh .gt_subtitle {
+color: #333333;
+font-size: 85%;
+font-weight: initial;
+padding-top: 3px;
+padding-bottom: 5px;
+padding-left: 5px;
+padding-right: 5px;
+border-top-color: #FFFFFF;
+border-top-width: 0;
+}
+#vfrpbhndzh .gt_heading {
+background-color: #FFFFFF;
+text-align: center;
+border-bottom-color: #FFFFFF;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+}
+#vfrpbhndzh .gt_bottom_border {
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#vfrpbhndzh .gt_col_headings {
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+}
+#vfrpbhndzh .gt_col_heading {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: normal;
+text-transform: inherit;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: bottom;
+padding-top: 5px;
+padding-bottom: 6px;
+padding-left: 5px;
+padding-right: 5px;
+overflow-x: hidden;
+}
+#vfrpbhndzh .gt_column_spanner_outer {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: normal;
+text-transform: inherit;
+padding-top: 0;
+padding-bottom: 0;
+padding-left: 4px;
+padding-right: 4px;
+}
+#vfrpbhndzh .gt_column_spanner_outer:first-child {
+padding-left: 0;
+}
+#vfrpbhndzh .gt_column_spanner_outer:last-child {
+padding-right: 0;
+}
+#vfrpbhndzh .gt_column_spanner {
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+vertical-align: bottom;
+padding-top: 5px;
+padding-bottom: 5px;
+overflow-x: hidden;
+display: inline-block;
+width: 100%;
+}
+#vfrpbhndzh .gt_spanner_row {
+border-bottom-style: hidden;
+}
+#vfrpbhndzh .gt_group_heading {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: middle;
+text-align: left;
+}
+#vfrpbhndzh .gt_empty_group_heading {
+padding: 0.5px;
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+vertical-align: middle;
+}
+#vfrpbhndzh .gt_from_md > :first-child {
+margin-top: 0;
+}
+#vfrpbhndzh .gt_from_md > :last-child {
+margin-bottom: 0;
+}
+#vfrpbhndzh .gt_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+margin: 10px;
+border-top-style: solid;
+border-top-width: 1px;
+border-top-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: middle;
+overflow-x: hidden;
+}
+#vfrpbhndzh .gt_stub {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-right-style: solid;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+padding-left: 5px;
+padding-right: 5px;
+}
+#vfrpbhndzh .gt_stub_row_group {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-right-style: solid;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+padding-left: 5px;
+padding-right: 5px;
+vertical-align: top;
+}
+#vfrpbhndzh .gt_row_group_first td {
+border-top-width: 2px;
+}
+#vfrpbhndzh .gt_row_group_first th {
+border-top-width: 2px;
+}
+#vfrpbhndzh .gt_summary_row {
+color: #333333;
+background-color: #FFFFFF;
+text-transform: inherit;
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#vfrpbhndzh .gt_first_summary_row {
+border-top-style: solid;
+border-top-color: #D3D3D3;
+}
+#vfrpbhndzh .gt_first_summary_row.thick {
+border-top-width: 2px;
+}
+#vfrpbhndzh .gt_last_summary_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#vfrpbhndzh .gt_grand_summary_row {
+color: #333333;
+background-color: #FFFFFF;
+text-transform: inherit;
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#vfrpbhndzh .gt_first_grand_summary_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-top-style: double;
+border-top-width: 6px;
+border-top-color: #D3D3D3;
+}
+#vfrpbhndzh .gt_last_grand_summary_row_top {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-style: double;
+border-bottom-width: 6px;
+border-bottom-color: #D3D3D3;
+}
+#vfrpbhndzh .gt_striped {
+background-color: rgba(128, 128, 128, 0.05);
+}
+#vfrpbhndzh .gt_table_body {
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#vfrpbhndzh .gt_footnotes {
+color: #333333;
+background-color: #FFFFFF;
+border-bottom-style: none;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+}
+#vfrpbhndzh .gt_footnote {
+margin: 0px;
+font-size: 90%;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#vfrpbhndzh .gt_sourcenotes {
+color: #333333;
+background-color: #FFFFFF;
+border-bottom-style: none;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+}
+#vfrpbhndzh .gt_sourcenote {
+font-size: 90%;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#vfrpbhndzh .gt_left {
+text-align: left;
+}
+#vfrpbhndzh .gt_center {
+text-align: center;
+}
+#vfrpbhndzh .gt_right {
+text-align: right;
+font-variant-numeric: tabular-nums;
+}
+#vfrpbhndzh .gt_font_normal {
+font-weight: normal;
+}
+#vfrpbhndzh .gt_font_bold {
+font-weight: bold;
+}
+#vfrpbhndzh .gt_font_italic {
+font-style: italic;
+}
+#vfrpbhndzh .gt_super {
+font-size: 65%;
+}
+#vfrpbhndzh .gt_footnote_marks {
+font-size: 75%;
+vertical-align: 0.4em;
+position: initial;
+}
+#vfrpbhndzh .gt_asterisk {
+font-size: 100%;
+vertical-align: 0;
+}
+#vfrpbhndzh .gt_indent_1 {
+text-indent: 5px;
+}
+#vfrpbhndzh .gt_indent_2 {
+text-indent: 10px;
+}
+#vfrpbhndzh .gt_indent_3 {
+text-indent: 15px;
+}
+#vfrpbhndzh .gt_indent_4 {
+text-indent: 20px;
+}
+#vfrpbhndzh .gt_indent_5 {
+text-indent: 25px;
+}
+#vfrpbhndzh .katex-display {
+display: inline-flex !important;
+margin-bottom: 0.75em !important;
+}
+#vfrpbhndzh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+height: 0px !important;
+}
+</style>
+<table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_col_headings gt_spanner_row">
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="2" colspan="1" scope="col" id="label"><span class="gt_from_md"><strong>Characteristic</strong></span></th>
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="3" scope="colgroup" id="level-1;-estimate_1">
+        <div class="gt_column_spanner"><span class="gt_from_md"><strong>Retinopathy</strong></span></div>
+      </th>
+      <th class="gt_center gt_columns_top_border gt_column_spanner_outer" rowspan="1" colspan="3" scope="colgroup" id="level-1;-estimate_2">
+        <div class="gt_column_spanner"><span class="gt_from_md"><strong>Macrovascular complications</strong></span></div>
+      </th>
+    </tr>
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="estimate_1"><span class="gt_from_md"><strong>RR</strong></span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="conf.low_1"><span class="gt_from_md"><strong>95% CI</strong></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="p.value_1"><span class="gt_from_md"><strong>p-value</strong></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="estimate_2"><span class="gt_from_md"><strong>RR</strong></span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="conf.low_2"><span class="gt_from_md"><strong>95% CI</strong></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="p.value_2"><span class="gt_from_md"><strong>p-value</strong></span></th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr><td headers="label" class="gt_row gt_left">Fruit intake</td>
+<td headers="estimate_1" class="gt_row gt_center"><br /></td>
+<td headers="conf.low_1" class="gt_row gt_center"><br /></td>
+<td headers="p.value_1" class="gt_row gt_center"><br /></td>
+<td headers="estimate_2" class="gt_row gt_center"><br /></td>
+<td headers="conf.low_2" class="gt_row gt_center"><br /></td>
+<td headers="p.value_2" class="gt_row gt_center"><br /></td></tr>
+    <tr><td headers="label" class="gt_row gt_left">    Other intake</td>
+<td headers="estimate_1" class="gt_row gt_center">—</td>
+<td headers="conf.low_1" class="gt_row gt_center">—</td>
+<td headers="p.value_1" class="gt_row gt_center"><br /></td>
+<td headers="estimate_2" class="gt_row gt_center">—</td>
+<td headers="conf.low_2" class="gt_row gt_center">—</td>
+<td headers="p.value_2" class="gt_row gt_center"><br /></td></tr>
+    <tr><td headers="label" class="gt_row gt_left">    Low intake</td>
+<td headers="estimate_1" class="gt_row gt_center">1.42</td>
+<td headers="conf.low_1" class="gt_row gt_center">1.15, 1.76</td>
+<td headers="p.value_1" class="gt_row gt_center">0.001</td>
+<td headers="estimate_2" class="gt_row gt_center">1.03</td>
+<td headers="conf.low_2" class="gt_row gt_center">0.61, 1.74</td>
+<td headers="p.value_2" class="gt_row gt_center">&gt;0.9</td></tr>
+  </tbody>
+  <tfoot>
+    <tr class="gt_footnotes">
+      <td class="gt_footnote" colspan="7"><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span> <span class="gt_from_md">RR for event 1 at time 8</span></td>
+    </tr>
+    <tr class="gt_footnotes">
+      <td class="gt_footnote" colspan="7"><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>2</sup></span> <span class="gt_from_md">RR for event 2 at time 8</span></td>
+    </tr>
+    <tr class="gt_sourcenotes">
+      <td class="gt_sourcenote" colspan="7"><span class="gt_from_md">Abbreviation: CI = Confidence Interval</span></td>
+    </tr>
+  </tfoot>
+</table>
+</div>
+<p>To obtain a tidy data frame of coefficients for both events, use
+<code>generics::tidy(fit, event = &quot;both&quot;, exponentiate = TRUE)</code>.</p>
+</div>
+<div id="display-other-effect-measures" class="section level3">
+<h3>Display other effect measures</h3>
+<p>Select the effect measure <strong>when fitting the model</strong>;
+formatting the table does not change it. <code>polyreg()</code> supports
+RR, OR, and SHR. At a fixed time, SHR is a ratio of cumulative
+subdistribution hazards, <code>-log(1 - CIF)</code>, rather than a
+cause-specific hazard ratio. The two events can use different
+measures.</p>
+<p>This example specifies an RR for retinopathy and an SHR for
+macrovascular complications:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>fit_mixed <span class="ot">&lt;-</span> <span class="fu">polyreg</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  <span class="at">nuisance.model =</span> <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> age <span class="sc">+</span> sex,</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  <span class="at">exposure =</span> <span class="st">&quot;fruitq1&quot;</span>, <span class="at">code.exposure.ref =</span> <span class="st">&quot;Other intake&quot;</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>  <span class="at">data =</span> regression_data, <span class="at">time.point =</span> <span class="dv">8</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  <span class="at">effect.measure1 =</span> <span class="st">&quot;RR&quot;</span>, <span class="at">effect.measure2 =</span> <span class="st">&quot;SHR&quot;</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>)</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="fu">tbl_merge</span>(</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>  <span class="fu">list</span>(<span class="fu">tbl_regression</span>(fit_mixed, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>       <span class="fu">tbl_regression</span>(fit_mixed, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">event =</span> <span class="st">&quot;event2&quot;</span>)),</span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>  <span class="at">tab_spanner =</span> <span class="fu">c</span>(<span class="st">&quot;**Retinopathy (RR)**&quot;</span>, <span class="st">&quot;**Macrovascular (SHR)**&quot;</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="confidence-intervals-and-labels" class="section level3">
+<h3>Confidence intervals and labels</h3>
+<p><code>tbl_regression()</code> uses the intervals computed by
+<code>polyreg()</code>, including bootstrap intervals when those are
+stored. It does not replace them with ordinary Wald intervals during
+exponentiation. To specify the fitted confidence level explicitly, pass
+<code>conf.level = fit$conf.int</code>.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">tbl_regression</span>(</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  fit, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.level =</span> fit<span class="sc">$</span>conf.int,</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="at">label =</span> <span class="fu">list</span>(fruitq1 <span class="sc">~</span> <span class="st">&quot;Low fruit intake versus other intake&quot;</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>)</span></code></pre></div>
+<div id="uehxgtdqjd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#uehxgtdqjd table {
+font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+#uehxgtdqjd thead, #uehxgtdqjd tbody, #uehxgtdqjd tfoot, #uehxgtdqjd tr, #uehxgtdqjd td, #uehxgtdqjd th {
+border-style: none;
+}
+#uehxgtdqjd p {
+margin: 0;
+padding: 0;
+}
+#uehxgtdqjd .gt_table {
+display: table;
+border-collapse: collapse;
+line-height: normal;
+margin-left: auto;
+margin-right: auto;
+color: #333333;
+font-size: 16px;
+font-weight: normal;
+font-style: normal;
+background-color: #FFFFFF;
+width: auto;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #A8A8A8;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #A8A8A8;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+}
+#uehxgtdqjd .gt_caption {
+padding-top: 4px;
+padding-bottom: 4px;
+}
+#uehxgtdqjd .gt_title {
+color: #333333;
+font-size: 125%;
+font-weight: initial;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-color: #FFFFFF;
+border-bottom-width: 0;
+}
+#uehxgtdqjd .gt_subtitle {
+color: #333333;
+font-size: 85%;
+font-weight: initial;
+padding-top: 3px;
+padding-bottom: 5px;
+padding-left: 5px;
+padding-right: 5px;
+border-top-color: #FFFFFF;
+border-top-width: 0;
+}
+#uehxgtdqjd .gt_heading {
+background-color: #FFFFFF;
+text-align: center;
+border-bottom-color: #FFFFFF;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+}
+#uehxgtdqjd .gt_bottom_border {
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#uehxgtdqjd .gt_col_headings {
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+}
+#uehxgtdqjd .gt_col_heading {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: normal;
+text-transform: inherit;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: bottom;
+padding-top: 5px;
+padding-bottom: 6px;
+padding-left: 5px;
+padding-right: 5px;
+overflow-x: hidden;
+}
+#uehxgtdqjd .gt_column_spanner_outer {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: normal;
+text-transform: inherit;
+padding-top: 0;
+padding-bottom: 0;
+padding-left: 4px;
+padding-right: 4px;
+}
+#uehxgtdqjd .gt_column_spanner_outer:first-child {
+padding-left: 0;
+}
+#uehxgtdqjd .gt_column_spanner_outer:last-child {
+padding-right: 0;
+}
+#uehxgtdqjd .gt_column_spanner {
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+vertical-align: bottom;
+padding-top: 5px;
+padding-bottom: 5px;
+overflow-x: hidden;
+display: inline-block;
+width: 100%;
+}
+#uehxgtdqjd .gt_spanner_row {
+border-bottom-style: hidden;
+}
+#uehxgtdqjd .gt_group_heading {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: middle;
+text-align: left;
+}
+#uehxgtdqjd .gt_empty_group_heading {
+padding: 0.5px;
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+vertical-align: middle;
+}
+#uehxgtdqjd .gt_from_md > :first-child {
+margin-top: 0;
+}
+#uehxgtdqjd .gt_from_md > :last-child {
+margin-bottom: 0;
+}
+#uehxgtdqjd .gt_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+margin: 10px;
+border-top-style: solid;
+border-top-width: 1px;
+border-top-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 1px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 1px;
+border-right-color: #D3D3D3;
+vertical-align: middle;
+overflow-x: hidden;
+}
+#uehxgtdqjd .gt_stub {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-right-style: solid;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+padding-left: 5px;
+padding-right: 5px;
+}
+#uehxgtdqjd .gt_stub_row_group {
+color: #333333;
+background-color: #FFFFFF;
+font-size: 100%;
+font-weight: initial;
+text-transform: inherit;
+border-right-style: solid;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+padding-left: 5px;
+padding-right: 5px;
+vertical-align: top;
+}
+#uehxgtdqjd .gt_row_group_first td {
+border-top-width: 2px;
+}
+#uehxgtdqjd .gt_row_group_first th {
+border-top-width: 2px;
+}
+#uehxgtdqjd .gt_summary_row {
+color: #333333;
+background-color: #FFFFFF;
+text-transform: inherit;
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#uehxgtdqjd .gt_first_summary_row {
+border-top-style: solid;
+border-top-color: #D3D3D3;
+}
+#uehxgtdqjd .gt_first_summary_row.thick {
+border-top-width: 2px;
+}
+#uehxgtdqjd .gt_last_summary_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#uehxgtdqjd .gt_grand_summary_row {
+color: #333333;
+background-color: #FFFFFF;
+text-transform: inherit;
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#uehxgtdqjd .gt_first_grand_summary_row {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-top-style: double;
+border-top-width: 6px;
+border-top-color: #D3D3D3;
+}
+#uehxgtdqjd .gt_last_grand_summary_row_top {
+padding-top: 8px;
+padding-bottom: 8px;
+padding-left: 5px;
+padding-right: 5px;
+border-bottom-style: double;
+border-bottom-width: 6px;
+border-bottom-color: #D3D3D3;
+}
+#uehxgtdqjd .gt_striped {
+background-color: rgba(128, 128, 128, 0.05);
+}
+#uehxgtdqjd .gt_table_body {
+border-top-style: solid;
+border-top-width: 2px;
+border-top-color: #D3D3D3;
+border-bottom-style: solid;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+}
+#uehxgtdqjd .gt_footnotes {
+color: #333333;
+background-color: #FFFFFF;
+border-bottom-style: none;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+}
+#uehxgtdqjd .gt_footnote {
+margin: 0px;
+font-size: 90%;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#uehxgtdqjd .gt_sourcenotes {
+color: #333333;
+background-color: #FFFFFF;
+border-bottom-style: none;
+border-bottom-width: 2px;
+border-bottom-color: #D3D3D3;
+border-left-style: none;
+border-left-width: 2px;
+border-left-color: #D3D3D3;
+border-right-style: none;
+border-right-width: 2px;
+border-right-color: #D3D3D3;
+}
+#uehxgtdqjd .gt_sourcenote {
+font-size: 90%;
+padding-top: 4px;
+padding-bottom: 4px;
+padding-left: 5px;
+padding-right: 5px;
+}
+#uehxgtdqjd .gt_left {
+text-align: left;
+}
+#uehxgtdqjd .gt_center {
+text-align: center;
+}
+#uehxgtdqjd .gt_right {
+text-align: right;
+font-variant-numeric: tabular-nums;
+}
+#uehxgtdqjd .gt_font_normal {
+font-weight: normal;
+}
+#uehxgtdqjd .gt_font_bold {
+font-weight: bold;
+}
+#uehxgtdqjd .gt_font_italic {
+font-style: italic;
+}
+#uehxgtdqjd .gt_super {
+font-size: 65%;
+}
+#uehxgtdqjd .gt_footnote_marks {
+font-size: 75%;
+vertical-align: 0.4em;
+position: initial;
+}
+#uehxgtdqjd .gt_asterisk {
+font-size: 100%;
+vertical-align: 0;
+}
+#uehxgtdqjd .gt_indent_1 {
+text-indent: 5px;
+}
+#uehxgtdqjd .gt_indent_2 {
+text-indent: 10px;
+}
+#uehxgtdqjd .gt_indent_3 {
+text-indent: 15px;
+}
+#uehxgtdqjd .gt_indent_4 {
+text-indent: 20px;
+}
+#uehxgtdqjd .gt_indent_5 {
+text-indent: 25px;
+}
+#uehxgtdqjd .katex-display {
+display: inline-flex !important;
+margin-bottom: 0.75em !important;
+}
+#uehxgtdqjd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+height: 0px !important;
+}
+</style>
+<table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="label"><span class="gt_from_md"><strong>Characteristic</strong></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="estimate"><span class="gt_from_md"><strong>RR</strong></span><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="conf.low"><span class="gt_from_md"><strong>95% CI</strong></span></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_center" rowspan="1" colspan="1" scope="col" id="p.value"><span class="gt_from_md"><strong>p-value</strong></span></th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr><td headers="label" class="gt_row gt_left">Low fruit intake versus other intake</td>
+<td headers="estimate" class="gt_row gt_center"><br /></td>
+<td headers="conf.low" class="gt_row gt_center"><br /></td>
+<td headers="p.value" class="gt_row gt_center"><br /></td></tr>
+    <tr><td headers="label" class="gt_row gt_left">    Other intake</td>
+<td headers="estimate" class="gt_row gt_center">—</td>
+<td headers="conf.low" class="gt_row gt_center">—</td>
+<td headers="p.value" class="gt_row gt_center"><br /></td></tr>
+    <tr><td headers="label" class="gt_row gt_left">    Low intake</td>
+<td headers="estimate" class="gt_row gt_center">1.42</td>
+<td headers="conf.low" class="gt_row gt_center">1.15, 1.76</td>
+<td headers="p.value" class="gt_row gt_center">0.001</td></tr>
+  </tbody>
+  <tfoot>
+    <tr class="gt_footnotes">
+      <td class="gt_footnote" colspan="4"><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span> <span class="gt_from_md">RR for event 1 at time 8</span></td>
+    </tr>
+    <tr class="gt_sourcenotes">
+      <td class="gt_sourcenote" colspan="4"><span class="gt_from_md">Abbreviation: CI = Confidence Interval</span></td>
+    </tr>
+  </tfoot>
+</table>
+</div>
+<p>Use <code>label.exposure</code> and <code>label.strata</code> in
+<code>polyreg()</code> to set display labels when fitting. For
+programmatic extraction, <code>generics::tidy(fit)</code> returns
+log-scale estimates by default; set <code>exponentiate = TRUE</code> to
+obtain ratios. The usual <code>tidy()</code> arguments are logical
+<code>conf.int</code> and numeric <code>conf.level</code>.</p>
+</div>
+<div id="use-modelsummary-or-export-the-regression-table" class="section level3">
+<h3>Use <code>modelsummary</code> or export the regression table</h3>
+<p>For <code>modelsummary</code>, use <code>as_modelsummary()</code> to
+supply event-specific inference results and display labels. Direct
+<code>coef(fit)</code> and <code>tidy(fit)</code> retain the underlying
+coefficient names. Set <code>display.labels = FALSE</code> in
+<code>as_modelsummary()</code> if you need those names for
+<code>coef_map</code> or <code>coef_omit</code>.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>modelsummary<span class="sc">::</span><span class="fu">msummary</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  <span class="fu">as_modelsummary</span>(fit, <span class="at">event =</span> <span class="st">&quot;event1&quot;</span>),</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="at">exponentiate =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>  <span class="at">estimate =</span> <span class="st">&quot;{estimate} [{conf.low}, {conf.high}]&quot;</span>,</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>  <span class="at">statistic =</span> <span class="cn">NULL</span></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>)</span></code></pre></div>
+<p>Export the <code>gtsummary</code> regression table in the same way as
+the CIF table:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>gt<span class="sc">::</span><span class="fu">gtsave</span>(gtsummary<span class="sc">::</span><span class="fu">as_gt</span>(retinopathy_table), <span class="st">&quot;regression-table.html&quot;</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>flextable<span class="sc">::</span><span class="fu">save_as_docx</span>(</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>  gtsummary<span class="sc">::</span><span class="fu">as_flex_table</span>(retinopathy_table),</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>  <span class="at">path =</span> <span class="st">&quot;regression-table.docx&quot;</span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+</div>
+<div id="where-to-go-next" class="section level2">
+<h2>Where to go next</h2>
+<p>For effect-model assumptions and interpretation, see <a href="v2_polyreg.html">Direct polytomous regression</a>. For the choice
+of test, see <a href="v3_gray_extensions.html">Tests of cumulative
+incidence functions</a>. For technical details of the IF-based
+intervals, see <a href="v4_formulas.html">Computational formulas</a>,
+and for complete function arguments, see <a href="v9_arguments.html">Function reference</a>.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

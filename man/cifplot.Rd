@@ -21,7 +21,7 @@ cifplot(
   conf.int = 0.95,
   n.risk.type = c("weighted", "unweighted", "ess"),
   type.y = NULL,
-  label.x = "Time",
+  label.x = NULL,
   label.y = NULL,
   label.strata = NULL,
   level.strata = NULL,
@@ -74,7 +74,8 @@ cifplot(
   inset.info = NULL,
   print.info = NULL,
   ggsave.info = NULL,
-  ...
+  ...,
+  label.legend = NULL
 )
 }
 \arguments{
@@ -134,17 +135,16 @@ Controls which risk set size is returned in \verb{$n.risk} without affecting est
 or \code{"cloglog"} to generate a complementary log-log plot.
 If \code{NULL}, a default is chosen from \code{outcome.type} or the survfit object.}
 
-\item{label.x}{Character x-axis label (default \code{"Time"}).}
+\item{label.x}{Character x-axis label. Defaults to the time variable's
+label or name for a cifcurve fit, and \code{"Time"} if unavailable.}
 
 \item{label.y}{Character y-axis label (default is chosen automatically from \code{outcome.type}
 and \code{type.y}, e.g. "Survival", "Cumulative incidence" or "Cumulative hazard").}
 
-\item{label.strata}{Character vector or named character vector specifying labels for strata.
-Names (if present) must match the (re-ordered) underlying strata levels.
-\strong{Note:} when any of the panel modes is active
-(\code{panel.per.variable = TRUE}, \code{panel.per.event = TRUE}, \code{panel.censoring = TRUE},
-or \code{panel.mode = "auto"} and it actually dispatches to a panel),
-strata labels are suppressed to avoid duplicated legends across sub-plots.}
+\item{label.strata}{Character vector of display labels for strata. Names map
+to the original strata codes. Unnamed labels follow \code{level.strata} or
+the fitted strata order. Unspecified labels use stored value labels
+from the data and then the original stratum levels.}
 
 \item{level.strata}{Optional character vector giving the full set of expected strata levels.
 When provided, both \code{order.strata} and \code{label.strata} are validated against it
@@ -276,6 +276,9 @@ invisibly for further modification (default \code{FALSE}).}
 \item{survfit.info, axis.info, visual.info, panel.info, style.info, inset.info, print.info, ggsave.info}{Internal lists used for programmatic control. Not intended for direct user input.}
 
 \item{...}{Additional arguments passed to internal helper functions.}
+
+\item{label.legend}{Optional stratum legend title. Defaults to the
+stratification variable's label or name when available.}
 }
 \value{
 A \code{"cifplot"} object (a list) with at least the following elements:
@@ -458,6 +461,24 @@ For ADaM-style data, use \code{code.event1 = 0}, \code{code.censoring = 1}.
 
 }
 }
+\section{Interval-censored fits}{
+
+Pass a fit made with \code{cifcurve(Interval(l, r, epsilon) ~ strata, data = d)}
+to \code{cifplot()}. The plot uses the same estimates as \code{summary(fit)}, with
+linear segments within finite support intervals and jumps at exact event
+times. The supported scales are \code{type.y = "risk"} and \code{"surv"}.
+The risk table shows confirmed counts at the x-axis breaks. The optional
+estimate table shows point estimates on the selected scale and flags
+interpolated values with an asterisk. Censoring marks show observed
+right-censoring times. The returned \code{plot} contains
+the curve and \code{patchwork} contains the combined display when tables are
+requested. Printing and \code{filename.ggsave} use the combined display.
+Set \code{breaks.x} and \code{limits.x} in \code{cifplot()} to update the axis and tables
+together. Later modifications to \code{plot} do not rebuild \code{patchwork}.
+Confidence bands, competing and intercurrent event marks, and quantiles
+are unavailable for these plots.
+}
+
 \section{Lifecycle}{
 
 \lifecycle{stable}

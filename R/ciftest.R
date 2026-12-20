@@ -15,6 +15,23 @@
 #' score plus the change in the AIPWCC image from the seed to the refined
 #' direction, preserving the zeroth-step identity in the observed sample.
 #'
+#' @details The Ditzhaus test combines Fleming--Harrington scores in the
+#'   quadratic form of Ditzhaus and Friedrich. Log-rank and Gray components use
+#'   their joint classical covariances. Score and augmented components use the
+#'   cross-product of stacked individual score contributions. The reference
+#'   distribution is chi-square with degrees of freedom given by the numerical
+#'   rank of the joint covariance.
+#'
+#'   MaxCombo is a two-group test for competing-risk outcomes. It uses the
+#'   largest absolute standardized augmented score for a two-sided test, the
+#'   largest standardized score for `"greater"`, and the largest negated
+#'   standardized score for `"less"`. The joint normal reference distribution
+#'   uses the correlations estimated from the stacked individual scores.
+#'   Joint normal probabilities are evaluated by one-dimensional quadrature
+#'   for two or three directions and by conditional normal integration for
+#'   larger sets. The numerical error estimate is in
+#'   `diagnostics$integration.error`.
+#'
 #' @param formula A two-sided formula with an `Event()` or `Surv()` response
 #'   and one grouping variable on the right-hand side.
 #'   `Surv()` responses must be right-censored.
@@ -32,17 +49,23 @@
 #' @param code.event2 Integer code of the competing risk (default `2`).
 #' @param code.censoring Integer code of censoring (default `0`).
 #' @param test One of `"auto"`, `"early"`, `"late"`, `"logrank"`, `"gray"`,
-#'   `"score"`, `"augmented"`, or `"multiple"`. The aliases `"L"`, `"LR"`,
+#'   `"score"`, `"augmented"`, `"ditzhaus"`, or `"maxcombo"`. The aliases `"L"`, `"LR"`,
 #'   and `"log-rank"` select log-rank; `"G"` selects Gray; and `"A"`, `"aug"`,
 #'   and `"augmentation"` select the augmented score test. The early and late
-#'   choices are outcome-specific single-direction presets. `"multiple"`
-#'   (aliases `"multi"` and `"m"`) returns [ciftest_mdir()] using the default
-#'   directions `(rho, gamma) = (2, 0), (0, 2), (0, 0)`. `"score"` uses the
+#'   choices are outcome-specific single-direction presets. `"ditzhaus"`
+#'   (alias `"d"`) runs the quadratic-form test with default directions
+#'   `(rho, gamma) = (0, 0), (0, 1), (2, 0)`. `"maxcombo"` (alias `"m"`) uses
+#'   augmented scores with default directions `(0, 0), (2, 0), (0, 1)`.
+#'   The alias `"m"` warns because it selected the multiple-direction
+#'   quadratic-form test in version 1.2.4. Use `"maxcombo"` to select
+#'   MaxCombo explicitly.
+#'   `"score"` uses the
 #'   null score-IID variance; for competing-risk outcomes it may use censoring
 #'   Kaplan--Meier strata.
 #' @param rho,gamma Optional non-negative Fleming-Harrington weight
 #'   parameters. Omitted values default to zero. They cannot be combined with
-#'   the fixed `"early"` and `"late"` presets.
+#'   the fixed `"early"` and `"late"` presets, `"ditzhaus"`, `"maxcombo"`, or
+#'   `directions`.
 #' @param iteration Non-negative integer giving the number of Scheike
 #'   fixed-point refinements. `0` returns the closed-form augmented score;
 #'   positive values use the closed-form-anchored AIPWCC difference.
@@ -69,6 +92,26 @@
 #' @param prob.truncation Optional probability lower truncation strictly above
 #'   `prob.bound`. It is applied only to positive censoring and working-survival
 #'   denominators used by score and augmented tests.
+#' @param directions Optional Fleming--Harrington directions supplied as a
+#'   character vector of `"early"`, `"late"`,
+#'   or `"unweighted"` presets (respectively `(2, 0)`, `(0, 2)`, and `(0, 0)`),
+#'   a two-column numeric matrix or data frame with `rho` and `gamma`, or a
+#'   named list of numeric pairs. A non-`NULL` value supplies the directions
+#'   for `test = "maxcombo"` or selects the Ditzhaus test for other test
+#'   choices, even with a single direction.
+#' @param component.test Optional component test for the Ditzhaus test.
+#'   Accepts `"auto"`,
+#'   `"logrank"`, `"gray"`, `"score"`, or `"augmented"` and their aliases.
+#'   The default `NULL` is equivalent to `"auto"`, which selects log-rank for
+#'   survival and the augmented score test for competing risks.
+#' @param alternative Alternative for MaxCombo. `"two.sided"` is the default.
+#'   `"less"` tests for lower cumulative incidence of `code.event1` in the
+#'   comparison group relative to the reference along the specified score
+#'   directions. `"greater"` tests in the opposite direction.
+#' @param code.exposure.ref Reference group for MaxCombo. Supply a numeric
+#'   code or a character level present in the analysis data. With `NULL`
+#'   (the default), the first factor level among groups present in the analysis
+#'   data is the reference.
 #' @param ... Reserved for future extensions.
 #'
 #' @return An object inheriting from `"ciftest"` and `"htest"`, with a
@@ -89,6 +132,18 @@
 #'   `diagnostics$fh.weight.process`, including whether it came from the pooled
 #'   or event-stratified AJ left limit or the native Gray subdistribution
 #'   construction.
+#'   Multiple-direction results inherit from `"ciftest_mdir"` and store the
+#'   directions in `directions` and the individual fits in `components`.
+#'   MaxCombo results also store the standardized scores in `z`, the selected
+#'   `alternative`, and the reference and comparison group levels in `comparison`.
+#' @references Ditzhaus M, Friedrich S. More powerful logrank permutation
+#'   tests for two-sample survival data. arXiv preprint (2018).
+#'   Plackett RL. A reduction formula for normal multivariate integrals.
+#'   Biometrika. 1954;41:351--360. \doi{10.1093/biomet/41.3-4.351}
+#'   Genz A. Numerical computation of multivariate normal probabilities.
+#'   J Comput Graph Stat. 1992;1:141--149. \doi{10.1080/10618600.1992.10477010}
+#' @aliases ciftest_mdir
+#' @md
 #' @export
 ciftest <- function(
     formula,
@@ -111,6 +166,10 @@ ciftest <- function(
     tau = NULL,
     prob.bound = 1e-7,
     prob.truncation = NULL,
+    directions = NULL,
+    component.test = NULL,
+    alternative = "two.sided",
+    code.exposure.ref = NULL,
     ...
 ) {
   call <- match.call()
@@ -150,33 +209,68 @@ ciftest <- function(
     missing = missing(weights)
   )
 
+  has_directions <- !is.null(directions)
   test_key <- if (is.character(test) && length(test) == 1L && !is.na(test)) {
     gsub("[-_. ]", "", tolower(trimws(test)))
   } else {
     ""
   }
-  if (test_key %in% c("multiple", "multi", "m")) {
+  if (test_key %in% c("multiple", "multi")) {
+    stop("`test = \"multiple\"` and `test = \"multi\"` were removed. Use `test = \"ditzhaus\"` or `test = \"d\"`.",
+         call. = FALSE)
+  }
+  maxcombo <- test_key %in% c("maxcombo", "m")
+  alternative <- match.arg(alternative, c("two.sided", "less", "greater"))
+  if (!maxcombo && alternative != "two.sided") {
+    stop("A one-sided `alternative` requires `test = \"maxcombo\"`.", call. = FALSE)
+  }
+  if (!maxcombo && !is.null(code.exposure.ref)) {
+    stop("`code.exposure.ref` requires `test = \"maxcombo\"`.", call. = FALSE)
+  }
+  if (maxcombo && !is.null(component.test)) {
+    stop("`test = \"maxcombo\"` uses the augmented score test. Omit `component.test`.",
+         call. = FALSE)
+  }
+  if (has_directions || maxcombo || test_key %in% c("ditzhaus", "d")) {
     if (!is.null(rho) || !is.null(gamma)) {
+      if (has_directions) {
+        stop("Use `directions` without separate `rho` or `gamma` arguments.",
+             call. = FALSE)
+      }
       stop(
-        "`test = \"multiple\"` uses the fixed directions (2, 0), (0, 2), ",
-        "and (0, 0); use `ciftest_mdir()` for custom directions.",
+        "Use `directions` instead of `rho` or `gamma` for a combined test.",
         call. = FALSE
       )
     }
     if (!is.null(legacy_augmentation)) {
       stop(
-        "Use `test = \"multiple\"` without the removed `augmentation` argument.",
+        "Use the multiple-direction test without the removed `augmentation` argument.",
         call. = FALSE
       )
     }
-    out <- ciftest_mdir(
+    if (test_key == "m") {
+      warning(
+        '`test = "m"` now selects MaxCombo. ',
+        "In cifmodeling 1.2.4 it selected the multiple-direction quadratic-form test. ",
+        'Use `test = "maxcombo"` to select MaxCombo explicitly.',
+        call. = FALSE
+      )
+    }
+    return(ciftest_mdir(
+      call = call,
       formula = formula,
       data = data,
-      directions = c("early", "late", "unweighted"),
+      directions = if (has_directions) {
+        directions
+      } else if (maxcombo) {
+        list(unweighted = c(0, 0), early = c(2, 0), FH01 = c(0, 1))
+      } else {
+        list(unweighted = c(0, 0), FH01 = c(0, 1), early = c(2, 0))
+      },
       weights = weights.resolved,
       subset.condition = subset.condition,
       outcome.type = outcome.type,
-      test = "auto",
+      test = if (maxcombo) "augmented" else if (is.null(component.test)) "auto" else component.test,
       code.event1 = code.event1,
       code.event2 = code.event2,
       code.censoring = code.censoring,
@@ -188,11 +282,15 @@ ciftest <- function(
       tau = tau,
       prob.bound = prob.bound,
       prob.truncation = prob.truncation,
-      na.action = na.action
-    )
-    out$call <- call
-    out$test.requested <- "multiple"
-    return(out)
+      na.action = na.action,
+      combination = if (maxcombo) "maxcombo" else "ditzhaus",
+      alternative = alternative,
+      code.exposure.ref = code.exposure.ref
+    ))
+  }
+  if (!is.null(component.test)) {
+    stop("`component.test` requires the Ditzhaus test selected by `directions` or `test = \"ditzhaus\"`.",
+         call. = FALSE)
   }
 
   input <- ciftest_prepare(
@@ -999,6 +1097,7 @@ ciftest_fit_prepared <- function(
     contraction.ratio = if (is.null(iteration_parts)) NA_real_ else
       iteration_parts$contraction.ratio,
     n = length(input$t),
+    display = .cif_test_display(input),
     n.events = table(factor(input$epsilon,
                             levels = c(input$code.censoring,
                                        input$code.event1,

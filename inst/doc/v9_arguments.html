@@ -1,0 +1,2541 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Function reference</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Function reference</h1>
+
+
+
+<p>This page summarizes the user-facing arguments of the main
+<code>cifmodeling</code> functions, including their <strong>declared
+defaults</strong>. It complements the detailed help available through
+<code>?function_name</code>. The defaults below describe the development
+version. Defaults in an installed release may differ.</p>
+<p>For introductions and examples, see <a href="v2_polyreg.html">direct
+regression</a>, <a href="v3_gray_extensions.html">tests</a>, <a href="v4_formulas.html">computational formulas</a>, <a href="v5_examples.html">worked examples</a>, <a href="v6_gallery.html">the gallery</a>, <a href="v7_reporting_results.html">reporting</a>, and <a href="v8_information.html">data conventions</a>.</p>
+<p><strong>How to read these tables:</strong> “Required” means that the
+argument has no default. A vector such as <code>c(&quot;normal&quot;, &quot;t&quot;)</code>
+shows the default declared in R; when <code>match.arg()</code> is used,
+the first choice is selected. Depending on the function,
+<code>NULL</code> may mean “select automatically,” “inherit,” or
+“disable.”</p>
+<div id="cifcurve" class="section level2">
+<h2><code>cifcurve()</code></h2>
+<p>Estimate Kaplan–Meier (KM) survival or Aalen–Johansen (AJ) cumulative
+incidence. See <a href="v4_formulas.html">Computational formulas</a> for
+estimators, standard errors, and Student intervals.</p>
+<p>Here, <strong>IF</strong> denotes influence function and
+<strong>FG</strong> denotes Fay–Graubard variance correction (not
+Fine–Gray regression). <strong>FDF</strong> and <strong>EDF</strong>
+denote Fay-type and equal-allocation working degrees of freedom,
+respectively.</p>
+<p>For competing-risk fits, <code>fit$surv</code> stores
+<strong><code>1 - CIF</code></strong>; plotting on the risk scale
+displays the CIF. Supplied weights are treated as fixed, so uncertainty
+from external weight estimation is excluded. The optional one-sided test
+uses a <strong>normal</strong> reference, even when
+<code>conf.dist = &quot;t&quot;</code>.</p>
+<div id="data-and-event-definitions" class="section level3">
+<h3>Data and event definitions</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>formula</code></td>
+<td align="left">Required</td>
+<td align="left">Time-to-event formula with
+<code>Event(time, status)</code> or right-censored <code>Surv()</code>;
+optional group on the right.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>data</code></td>
+<td align="left">Required</td>
+<td align="left">Data frame used for the analysis.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>weights</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Nonnegative case weights. Supplied weights, including
+IPTW, are treated as fixed in the variance calculations.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>n.risk.type</code></td>
+<td align="left"><code>&quot;weighted&quot;</code></td>
+<td align="left">Display risk-set counts as weighted, unweighted, or
+Kish effective sample size (<code>&quot;ess&quot;</code>).</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>subset.condition</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional condition selecting observations for
+analysis.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>na.action</code></td>
+<td align="left"><code>na.omit</code></td>
+<td align="left">Function used to handle missing values.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>outcome.type</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left"><code>&quot;survival&quot;</code> (KM) or
+<code>&quot;competing-risk&quot;</code> (AJ); <code>NULL</code> infers the type
+from observed event codes.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>code.event1</code></td>
+<td align="left"><code>1</code></td>
+<td align="left">Code for the primary event.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>code.event2</code></td>
+<td align="left"><code>2</code></td>
+<td align="left">Code for the competing event.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>code.censoring</code></td>
+<td align="left"><code>0</code></td>
+<td align="left">Code for censoring.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="variance-intervals-and-tests" class="section level3">
+<h3>Variance, intervals, and tests</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>error</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Variance method: KM <code>&quot;greenwood&quot;</code>,
+<code>&quot;tsiatis&quot;</code>, <code>&quot;if&quot;</code>, <code>&quot;fay&quot;</code>; AJ
+<code>&quot;delta&quot;</code>, <code>&quot;aalen&quot;</code>, <code>&quot;if&quot;</code>,
+<code>&quot;fay&quot;</code>. Weighted fits use IF-based methods.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>conf.type</code></td>
+<td align="left"><code>&quot;arcsine-square root&quot;</code></td>
+<td align="left">CI transformation (<code>&quot;arcsine-square root&quot;</code>
+by default); applied to KM survival or to <code>1 - CIF</code> for
+AJ.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>conf.int</code></td>
+<td align="left"><code>0.95</code></td>
+<td align="left">Two-sided confidence level.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>conf.dist</code></td>
+<td align="left"><code>c(&quot;normal&quot;, &quot;t&quot;)</code></td>
+<td align="left"><code>&quot;normal&quot;</code> or <code>&quot;t&quot;</code> reference for
+pointwise CIs. The <code>&quot;t&quot;</code> option requires IF or Fay
+variance.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>df.method</code></td>
+<td align="left"><code>c(&quot;deletion&quot;, &quot;equal&quot;)</code></td>
+<td align="left">Student degrees-of-freedom allocation:
+<code>&quot;deletion&quot;</code> (FDF) or <code>&quot;equal&quot;</code> (EDF; IF
+only).</td>
+</tr>
+<tr class="even">
+<td align="left"><code>time.point</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Evaluation time for the optional one-sided test with
+<code>null.hypothesis</code>.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>null.hypothesis</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Null probability at <code>time.point</code>; the
+one-sided alternative is higher survival or lower primary-event
+CIF.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="engine-and-diagnostics" class="section level3">
+<h3>Engine and diagnostics</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>report.influence.function</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Return uncorrected case-weight influence contributions
+when the C++ engine is used.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>report.survfit.std.err</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Report standard errors on the log-survival scale.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>engine</code></td>
+<td align="left"><code>&quot;calculateAJ_Rcpp&quot;</code></td>
+<td align="left">Estimator engine; C++ is standard.
+<code>&quot;calculateKM&quot;</code> is a restricted legacy option;
+<code>&quot;auto&quot;</code> is accepted.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>prob.bound</code></td>
+<td align="left"><code>1e-7</code></td>
+<td align="left">Lower numerical probability bound.</td>
+</tr>
+</tbody>
+</table>
+<p>The result inherits from <code>survfit</code>. Use
+<code>summary(fit, times = ..., extend = TRUE)</code> to retrieve
+estimates and saved interval diagnostics. IF/FG fits also contain
+<code>df</code>, <code>df.reason</code>, <code>critical.value</code>,
+and <code>conf.status</code>. Student references are working
+approximations, not exact finite-sample distributions.</p>
+</div>
+</div>
+<div id="cifplot" class="section level2">
+<h2><code>cifplot()</code></h2>
+<p>Plot a curve from a formula or display an existing fitted object. For
+illustrated examples, see <a href="v6_gallery.html">Gallery</a>.</p>
+<p>To display IF-t or FG-t intervals, first fit
+<code>cifcurve(conf.dist = &quot;t&quot;, ...)</code> and pass the result as
+<code>formula_or_fit</code>. The formula-based plotting interface does
+<strong>not</strong> forward <code>conf.dist</code> or
+<code>df.method</code>.</p>
+<div id="data-and-inference" class="section level3">
+<h3>Data and inference</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>formula_or_fit</code></td>
+<td align="left">Required</td>
+<td align="left">Formula or fitted survival/CIF object. Passing a fitted
+<code>cifcurve</code> preserves its previously calculated
+intervals.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>data</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Data frame used for the analysis.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>weights</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional nonnegative case weights or a weight-column
+name; see the function help for restrictions.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>subset.condition</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional condition selecting observations for
+analysis.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>na.action</code></td>
+<td align="left"><code>na.omit</code></td>
+<td align="left">Function used to handle missing values.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>outcome.type</code></td>
+<td align="left"><code>&quot;competing-risk&quot;</code></td>
+<td align="left">Outcome type for formula-based plotting; default is
+competing risks. With a fitted <code>cifcurve</code>, its stored type is
+used when omitted.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>code.event1</code></td>
+<td align="left"><code>1</code></td>
+<td align="left">Code for the primary event.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>code.event2</code></td>
+<td align="left"><code>2</code></td>
+<td align="left">Code for the competing event.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>code.censoring</code></td>
+<td align="left"><code>0</code></td>
+<td align="left">Code for censoring.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>code.events</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Event/censoring code vector or panel-wise list;
+e.g. <code>c(event1, event2, censoring)</code> for competing risks.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>error</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Variance estimator, such as <code>&quot;greenwood&quot;</code>,
+<code>&quot;delta&quot;</code>, <code>&quot;if&quot;</code>, or <code>&quot;fay&quot;</code>, subject
+to outcome and weights.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>conf.type</code></td>
+<td align="left"><code>&quot;arcsine-square root&quot;</code></td>
+<td align="left">Pointwise interval transformation; choices include
+<code>&quot;plain&quot;</code>, <code>&quot;log&quot;</code>, <code>&quot;log-log&quot;</code>,
+<code>&quot;logit&quot;</code>, <code>&quot;arcsin&quot;</code>, <code>&quot;none&quot;</code>.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>conf.int</code></td>
+<td align="left"><code>0.95</code></td>
+<td align="left">Two-sided confidence level.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>n.risk.type</code></td>
+<td align="left"><code>c(&quot;weighted&quot;, &quot;unweighted&quot;, &quot;ess&quot;)</code></td>
+<td align="left">Display risk-set counts as weighted, unweighted, or
+Kish effective sample size (<code>&quot;ess&quot;</code>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="axes-strata-and-labels" class="section level3">
+<h3>Axes, strata, and labels</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>type.y</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Plotting scale (not a CI transformation), e.g.,
+<code>&quot;surv&quot;</code>, <code>&quot;risk&quot;</code>, <code>&quot;cumhaz&quot;</code>, or
+<code>&quot;cloglog&quot;</code>.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>label.x</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">X-axis label, optionally specified per panel.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>label.y</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Y-axis label, optionally specified per panel.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>label.legend</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional legend title.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>label.strata</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Display labels for groups or strata; may be specified
+per panel where supported.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>level.strata</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Underlying group levels used to match display
+labels.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>order.strata</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Order in which strata are displayed; may be
+panel-specific.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>limits.x</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">X-axis display limits.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>limits.y</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Y-axis display limits.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>breaks.x</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">X-axis tick locations.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>breaks.y</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Y-axis tick locations.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>use.coord.cartesian</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Zoom with <code>coord_cartesian()</code> rather than
+restricting the scale.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="pointwise-confidence-intervals-event-marks-and-tables" class="section level3">
+<h3>Pointwise confidence intervals, event marks, and tables</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>add.conf</code></td>
+<td align="left"><code>TRUE</code></td>
+<td align="left">Show confidence intervals.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>add.risktable</code></td>
+<td align="left"><code>TRUE</code></td>
+<td align="left">Display numbers at risk beneath the curve.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>add.estimate.table</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Display a table of estimates and confidence
+intervals.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>symbol.risk.table</code></td>
+<td align="left"><code>&quot;square&quot;</code></td>
+<td align="left">Group marker in risk/estimate tables
+(<code>&quot;square&quot;</code>, <code>&quot;circle&quot;</code>, or
+<code>&quot;triangle&quot;</code>).</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>font.size.risk.table</code></td>
+<td align="left"><code>3</code></td>
+<td align="left">Text size in risk/estimate tables.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>add.censor.mark</code></td>
+<td align="left"><code>TRUE</code></td>
+<td align="left">Display censoring marks.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>shape.censor.mark</code></td>
+<td align="left"><code>3</code></td>
+<td align="left">Point shape for censoring marks.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>size.censor.mark</code></td>
+<td align="left"><code>2</code></td>
+<td align="left">Point size for censoring marks.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>add.competing.risk.mark</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Display marks at competing-event times.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>competing.risk.time</code></td>
+<td align="left"><code>list()</code></td>
+<td align="left">Optional named list of competing-event times, grouped
+by strata.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>shape.competing.risk.mark</code></td>
+<td align="left"><code>16</code></td>
+<td align="left">Point shape for competing-event marks.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>size.competing.risk.mark</code></td>
+<td align="left"><code>2</code></td>
+<td align="left">Point size for competing-event marks.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>add.intercurrent.event.mark</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Display marks for user-specified intercurrent
+events.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>intercurrent.event.time</code></td>
+<td align="left"><code>list()</code></td>
+<td align="left">Named list of intercurrent-event times.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>shape.intercurrent.event.mark</code></td>
+<td align="left"><code>1</code></td>
+<td align="left">Point shape for intercurrent-event marks.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>size.intercurrent.event.mark</code></td>
+<td align="left"><code>2</code></td>
+<td align="left">Point size for intercurrent-event marks.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>add.quantile</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Mark a selected quantile on the plot.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>level.quantile</code></td>
+<td align="left"><code>0.5</code></td>
+<td align="left">Quantile probability (e.g., <code>0.5</code> for the
+median).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="automatic-panels" class="section level3">
+<h3>Automatic panels</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>panel.per.event</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Show cause-specific CIF panels for competing
+risks.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>panel.censoring</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Show event/censoring panels for a survival
+outcome.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>panel.per.variable</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Plot each right-hand-side variable in its own
+panel.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>panel.mode</code></td>
+<td align="left"><code>&quot;auto&quot;</code></td>
+<td align="left"><code>&quot;auto&quot;</code> selects an appropriate event,
+censoring, or variable layout unless a panel switch is set.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>rows.columns.panel</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Panel grid dimensions: number of rows and columns.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="appearance-and-export" class="section level3">
+<h3>Appearance and export</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>style</code></td>
+<td align="left"><code>&quot;classic&quot;</code></td>
+<td align="left">Plot style; defaults to <code>&quot;classic&quot;</code>.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>palette</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional colour palette.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>linewidth</code></td>
+<td align="left"><code>0.8</code></td>
+<td align="left">Width of plotted curves.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>linetype</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Distinguish curves by line type.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>font.family</code></td>
+<td align="left"><code>&quot;sans&quot;</code></td>
+<td align="left">Plot font family.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>font.size</code></td>
+<td align="left"><code>12</code></td>
+<td align="left">Base plot font size.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>legend.position</code></td>
+<td align="left"><code>&quot;top&quot;</code></td>
+<td align="left">Legend placement.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>print.panel</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Print the assembled panel immediately.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>filename.ggsave</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Output path for a saved figure; <code>NULL</code> does
+not request saving.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>width.ggsave</code></td>
+<td align="left"><code>6</code></td>
+<td align="left">Saved-figure width.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>height.ggsave</code></td>
+<td align="left"><code>6</code></td>
+<td align="left">Saved-figure height.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>dpi.ggsave</code></td>
+<td align="left"><code>300</code></td>
+<td align="left">Saved-figure resolution (dots per inch).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="advanced-configuration" class="section level3">
+<h3>Advanced configuration</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>survfit.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal configuration list; not usually set
+directly.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>axis.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal axis configuration; not usually set
+directly.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>visual.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal graphics configuration; not usually
+set directly.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>panel.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal panel configuration; not usually set
+directly.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>style.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal theme configuration; not usually set
+directly.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>inset.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal inset configuration; not usually set
+directly.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>print.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal print configuration; not usually set
+directly.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>ggsave.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal save configuration; not usually set
+directly.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>...</code></td>
+<td align="left">Variadic</td>
+<td align="left">Additional plotting options. <code>conf.dist</code> and
+<code>df.method</code> are <strong>not</strong> forwarded to
+<code>cifcurve()</code> here.</td>
+</tr>
+</tbody>
+</table>
+<p>Plotting options change the display, not the inference already stored
+in a fitted curve.</p>
+<p>This example preserves IF-t intervals when plotting an existing
+fit.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">data</span>(diabetes.complications)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">cifcurve</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1, <span class="at">data =</span> diabetes.complications,</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>, <span class="at">error =</span> <span class="st">&quot;if&quot;</span>, <span class="at">conf.dist =</span> <span class="st">&quot;t&quot;</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  <span class="at">df.method =</span> <span class="st">&quot;equal&quot;</span>, <span class="at">conf.type =</span> <span class="st">&quot;log-log&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="fu">cifplot</span>(fit, <span class="at">add.risktable =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+</div>
+</div>
+<div id="cifpanel" class="section level2">
+<h2><code>cifpanel()</code></h2>
+<p>Arrange plots in a grid or display one plot as an inset. Supply
+existing plots through <code>plots</code>, or use formulas to build
+individual panels.</p>
+<p>For Student intervals, first construct the curve and its plot, then
+assemble them with <code>plots</code>. The formula-based panel interface
+does <strong>not</strong> forward <code>conf.dist</code> or
+<code>df.method</code>.</p>
+<div id="panel-input-and-inference" class="section level3">
+<h3>Panel input and inference</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>plots</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Existing plots displayed without refitting models.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>formula</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Time-to-event formula used to create plots.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>formulas</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Separate formulas for individual panels; takes
+precedence over <code>formula</code>.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>data</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Data frame used for the analysis.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>weights</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional nonnegative case weights or a weight-column
+name; see the function help for restrictions.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>subset.condition</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional condition selecting observations for
+analysis.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>na.action</code></td>
+<td align="left"><code>na.omit</code></td>
+<td align="left">Function used to handle missing values.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>outcome.type</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Survival or competing-risk outcome; inferred when
+<code>NULL</code>.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>code.event1</code></td>
+<td align="left"><code>1</code></td>
+<td align="left">Code for the primary event.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>code.event2</code></td>
+<td align="left"><code>2</code></td>
+<td align="left">Code for the competing event.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>code.censoring</code></td>
+<td align="left"><code>0</code></td>
+<td align="left">Code for censoring.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>code.events</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Event/censoring code vector or one vector per
+panel.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>error</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional variance method for the curves constructed in
+this call.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>conf.type</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional CI transformation for curves constructed in
+this call.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>conf.int</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional confidence level for curves constructed in
+this call.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>n.risk.type</code></td>
+<td align="left"><code>c(&quot;weighted&quot;, &quot;unweighted&quot;, &quot;ess&quot;)</code></td>
+<td align="left">Display risk-set counts as weighted, unweighted, or
+Kish effective sample size (<code>&quot;ess&quot;</code>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="axes-strata-and-labels-1" class="section level3">
+<h3>Axes, strata, and labels</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>type.y</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Plotting scale (not a CI transformation), e.g.,
+<code>&quot;surv&quot;</code>, <code>&quot;risk&quot;</code>, <code>&quot;cumhaz&quot;</code>, or
+<code>&quot;cloglog&quot;</code>.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>label.x</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">X-axis label, optionally specified per panel.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>label.y</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Y-axis label, optionally specified per panel.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>label.legend</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional legend title.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>label.strata</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Display labels for groups or strata; may be specified
+per panel where supported.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>level.strata</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Underlying group levels used to match display
+labels.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>order.strata</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Order in which strata are displayed; may be
+panel-specific.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>limits.x</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">X-axis display limits.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>limits.y</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Y-axis display limits.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>breaks.x</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">X-axis tick locations.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>breaks.y</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Y-axis tick locations.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="panels-annotations-and-insets" class="section level3">
+<h3>Panels, annotations, and insets</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>rows.columns.panel</code></td>
+<td align="left"><code>c(1, 1)</code></td>
+<td align="left">Grid layout specified as
+<code>c(rows, columns)</code>.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>inset.panel</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Place a second plot inside the first instead of using a
+grid.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>title.panel</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Title for the assembled figure.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>subtitle.panel</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Subtitle for the assembled figure.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>caption.panel</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Caption for the assembled figure.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>tag.panel</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Automatic panel-tag style passed to patchwork.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>title.plot</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Titles for individual plots, in panel order.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>legend.collect</code></td>
+<td align="left"><code>TRUE</code></td>
+<td align="left">Combine legends across grid panels.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>inset.left</code></td>
+<td align="left"><code>0.60</code></td>
+<td align="left">Left edge of the inset region (0–1).</td>
+</tr>
+<tr class="even">
+<td align="left"><code>inset.bottom</code></td>
+<td align="left"><code>0.05</code></td>
+<td align="left">Bottom edge of the inset region (0–1).</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>inset.right</code></td>
+<td align="left"><code>0.98</code></td>
+<td align="left">Right edge of the inset region (0–1).</td>
+</tr>
+<tr class="even">
+<td align="left"><code>inset.top</code></td>
+<td align="left"><code>0.45</code></td>
+<td align="left">Top edge of the inset region (0–1).</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>inset.align.to</code></td>
+<td align="left"><code>c(&quot;panel&quot;, &quot;plot&quot;, &quot;full&quot;)</code></td>
+<td align="left">Align inset to <code>&quot;panel&quot;</code>,
+<code>&quot;plot&quot;</code>, or <code>&quot;full&quot;</code>.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>inset.legend.position</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Legend position within the inset.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="pointwise-confidence-intervals-event-marks-and-tables-1" class="section level3">
+<h3>Pointwise confidence intervals, event marks, and tables</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>add.conf</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Show confidence intervals.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>add.risktable</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Display numbers at risk beneath the curve.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>add.estimate.table</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Display a table of estimates and confidence
+intervals.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>symbol.risk.table</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Group marker in the risk table (<code>&quot;square&quot;</code>,
+<code>&quot;circle&quot;</code>, or <code>&quot;triangle&quot;</code>).</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>font.size.risk.table</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Text size in risk/estimate tables.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>add.censor.mark</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Display censoring marks.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>shape.censor.mark</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Point shape for censoring marks.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>size.censor.mark</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Point size for censoring marks.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>add.competing.risk.mark</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Display marks at competing-event times.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>competing.risk.time</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional named list of competing-event times, grouped
+by strata.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>shape.competing.risk.mark</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Point shape for competing-event marks.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>size.competing.risk.mark</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Point size for competing-event marks.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>add.intercurrent.event.mark</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Display marks for user-specified intercurrent
+events.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>intercurrent.event.time</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Named list of intercurrent-event times.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>shape.intercurrent.event.mark</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Point shape for intercurrent-event marks.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>size.intercurrent.event.mark</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Point size for intercurrent-event marks.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>add.quantile</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Mark a selected quantile on the plot.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>level.quantile</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Quantile probability (e.g., <code>0.5</code> for the
+median).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="appearance-and-export-1" class="section level3">
+<h3>Appearance and export</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>style</code></td>
+<td align="left"><code>&quot;classic&quot;</code></td>
+<td align="left">Plot style; defaults to <code>&quot;classic&quot;</code>.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>palette</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional colour palette.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>linewidth</code></td>
+<td align="left"><code>0.8</code></td>
+<td align="left">Width of plotted curves.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>linetype</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Distinguish curves by line type.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>font.family</code></td>
+<td align="left"><code>&quot;sans&quot;</code></td>
+<td align="left">Plot font family.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>font.size</code></td>
+<td align="left"><code>8</code></td>
+<td align="left">Base plot font size.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>legend.position</code></td>
+<td align="left"><code>&quot;top&quot;</code></td>
+<td align="left">Legend placement.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>print.panel</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Print the assembled panel immediately.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>filename.ggsave</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Output path for a saved figure; <code>NULL</code> does
+not request saving.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>width.ggsave</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Saved-figure width.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>height.ggsave</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Saved-figure height.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>dpi.ggsave</code></td>
+<td align="left"><code>300</code></td>
+<td align="left">Saved-figure resolution (dots per inch).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="advanced-configuration-1" class="section level3">
+<h3>Advanced configuration</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>survfit.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal configuration list; not usually set
+directly.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>axis.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal axis configuration; not usually set
+directly.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>visual.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal graphics configuration; not usually
+set directly.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>panel.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal panel configuration; not usually set
+directly.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>style.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal theme configuration; not usually set
+directly.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>inset.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal inset configuration; not usually set
+directly.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>print.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal print configuration; not usually set
+directly.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>ggsave.info</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Advanced internal save configuration; not usually set
+directly.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>engine</code></td>
+<td align="left"><code>&quot;cifplot&quot;</code></td>
+<td align="left">Internal plotting engine; currently
+<code>&quot;cifplot&quot;</code>.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>...</code></td>
+<td align="left">Variadic</td>
+<td align="left">Plotting options passed on to the individual panels;
+these do not set <code>conf.dist</code> or <code>df.method</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Most display settings accept either a shared value or panel-specific
+values. A <code>NULL</code> default often inherits the settings of the
+underlying plot.</p>
+</div>
+</div>
+<div id="polyreg" class="section level2">
+<h2><code>polyreg()</code></h2>
+<p>Fit direct polytomous regression models for survival and
+competing-risk outcomes. See <a href="v2_polyreg.html">Direct polytomous
+regression</a> for the model formulation.</p>
+<p>Specify the exposure separately from <code>nuisance.model</code>.
+Fixed-time models use sandwich intervals by default, whereas models with
+time-constant effect parameters use bootstrap intervals by default. The
+default outcome type is <strong><code>&quot;competing-risk&quot;</code></strong>,
+not <code>NULL</code>.</p>
+<div id="model-and-estimand" class="section level3">
+<h3>Model and estimand</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>nuisance.model</code></td>
+<td align="left">Required</td>
+<td align="left">Formula for the outcome and nuisance covariates,
+<strong>excluding</strong> the exposure of interest.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>exposure</code></td>
+<td align="left">Required</td>
+<td align="left">Categorical exposure column, specified separately from
+<code>nuisance.model</code>.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>strata</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional variable defining strata for IPCW estimation
+of the censoring distribution.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>data</code></td>
+<td align="left">Required</td>
+<td align="left">Data frame used for the analysis.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>subset.condition</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional condition selecting observations for
+analysis.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>na.action</code></td>
+<td align="left"><code>na.omit</code></td>
+<td align="left">Function used to handle missing values.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>outcome.type</code></td>
+<td align="left"><code>&quot;competing-risk&quot;</code></td>
+<td align="left"><code>&quot;competing-risk&quot;</code>, <code>&quot;survival&quot;</code>,
+<code>&quot;binomial&quot;</code>, or their <code>&quot;proportional-&quot;</code> variants.
+<code>NULL</code> triggers inference.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>code.event1</code></td>
+<td align="left"><code>1</code></td>
+<td align="left">Code for the primary event.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>code.event2</code></td>
+<td align="left"><code>2</code></td>
+<td align="left">Code for the competing event.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>code.censoring</code></td>
+<td align="left"><code>0</code></td>
+<td align="left">Code for censoring.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>code.exposure.ref</code></td>
+<td align="left"><code>0</code></td>
+<td align="left">Reference exposure code. If it is absent, the first
+observed level is used with a warning.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>effect.measure1</code></td>
+<td align="left"><code>&quot;RR&quot;</code></td>
+<td align="left">Event-1 effect measure: <code>&quot;RR&quot;</code>,
+<code>&quot;OR&quot;</code>, or <code>&quot;SHR&quot;</code>.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>effect.measure2</code></td>
+<td align="left"><code>&quot;RR&quot;</code></td>
+<td align="left">Event-2 effect measure: <code>&quot;RR&quot;</code>,
+<code>&quot;OR&quot;</code>, or <code>&quot;SHR&quot;</code>.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>time.point</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Time for fixed-time survival/competing-risk effects;
+can be omitted for models with time-constant effect parameters.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="intervals-and-output" class="section level3">
+<h3>Intervals and output</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>conf.int</code></td>
+<td align="left"><code>0.95</code></td>
+<td align="left">Two-sided confidence level.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>report.nuisance.parameter</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Include fitted nuisance parameters in the result.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>report.optim.convergence</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Include numerical convergence details.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>report.sandwich.conf</code></td>
+<td align="left"><code>TRUE</code></td>
+<td align="left">Request sandwich confidence intervals (the default for
+fixed-time models).</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>report.boot.conf</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Request bootstrap intervals; <code>NULL</code> selects
+according to outcome type (the default for models with time-constant
+effect parameters).</td>
+</tr>
+<tr class="even">
+<td align="left"><code>boot.bca</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Use BCa rather than normal-approximation bootstrap
+limits when supported.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>boot.multiplier</code></td>
+<td align="left"><code>&quot;rademacher&quot;</code></td>
+<td align="left">Multiplier weights for the IF bootstrap:
+<code>&quot;rademacher&quot;</code>, <code>&quot;mammen&quot;</code>, or
+<code>&quot;gaussian&quot;</code>.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>boot.replications</code></td>
+<td align="left"><code>200</code></td>
+<td align="left">Number of bootstrap replicates.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>boot.seed</code></td>
+<td align="left"><code>46</code></td>
+<td align="left">Seed for reproducible bootstrap calculations.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>label.exposure</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Display label for the exposure.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>label.strata</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Display labels for exposure levels.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="numerical-settings" class="section level3">
+<h3>Numerical settings</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>nleqslv.method</code></td>
+<td align="left"><code>&quot;Newton&quot;</code></td>
+<td align="left">Root-solving algorithm: <code>&quot;Newton&quot;</code> or
+<code>&quot;Broyden&quot;</code>.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>optim.parameter1</code></td>
+<td align="left"><code>1e-6</code></td>
+<td align="left">Outer-loop convergence tolerance.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>optim.parameter2</code></td>
+<td align="left"><code>1e-6</code></td>
+<td align="left">Inner-loop convergence tolerance.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>optim.parameter3</code></td>
+<td align="left"><code>100</code></td>
+<td align="left">Absolute bound on numerical parameters.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>optim.parameter4</code></td>
+<td align="left"><code>50</code></td>
+<td align="left">Maximum outer-loop iterations.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>optim.parameter5</code></td>
+<td align="left"><code>50</code></td>
+<td align="left">Maximum root-solver iterations per outer step.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>optim.parameter6</code></td>
+<td align="left"><code>50</code></td>
+<td align="left">Maximum Levenberg–Marquardt iterations.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>optim.parameter7</code></td>
+<td align="left"><code>1e-10</code></td>
+<td align="left">Levenberg–Marquardt convergence tolerance.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>optim.parameter8</code></td>
+<td align="left"><code>1e-6</code></td>
+<td align="left">Hessian-update tolerance for Levenberg–Marquardt.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>optim.parameter9</code></td>
+<td align="left"><code>1e-3</code></td>
+<td align="left">Initial Levenberg–Marquardt damping value.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>optim.parameter10</code></td>
+<td align="left"><code>40</code></td>
+<td align="left">Upper bound for the damping value.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>optim.parameter11</code></td>
+<td align="left"><code>1e-6</code></td>
+<td align="left">Lower bound for the damping value.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>optim.parameter12</code></td>
+<td align="left"><code>2</code></td>
+<td align="left">Damping multiplier for an unsuccessful step.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>optim.parameter13</code></td>
+<td align="left"><code>0.5</code></td>
+<td align="left">Damping multiplier for a successful step.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>data.initial.values</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional data frame of starting values for model
+fitting.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>normalize.covariate</code></td>
+<td align="left"><code>TRUE</code></td>
+<td align="left">Center and scale nuisance covariates to improve
+numerical stability.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>terminate.time.point</code></td>
+<td align="left"><code>TRUE</code></td>
+<td align="left">Restrict contributing time points to shared observed
+follow-up support.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>prob.bound</code></td>
+<td align="left"><code>1e-7</code></td>
+<td align="left">Lower numerical bound used inside probability
+computations.</td>
+</tr>
+</tbody>
+</table>
+<p>The fitted object supports <code>coef()</code>, <code>vcov()</code>,
+<code>summary()</code>, and event-specific
+<code>gtsummary::tbl_regression()</code>. See <a href="v7_reporting_results.html">Reporting results</a> for examples.</p>
+</div>
+</div>
+<div id="ciftest" class="section level2">
+<h2><code>ciftest()</code></h2>
+<p>Compare curves with log-rank, Gray, score, augmented score, or
+multiple-direction tests. See <a href="v3_gray_extensions.html">Tests of
+cumulative incidence functions</a>.</p>
+<p>For competing risks, <code>test = &quot;auto&quot;</code> selects an augmented
+score test. The single-direction <code>&quot;early&quot;</code> and
+<code>&quot;late&quot;</code> presets use FH <code>(1,0)</code> and
+<code>(0,1)</code>. The Ditzhaus test uses <code>(0,0)</code>,
+<code>(0,1)</code>, and <code>(2,0)</code> by default. MaxCombo uses
+<code>(0,0)</code>, <code>(2,0)</code>, and <code>(0,1)</code> by
+default.</p>
+<div id="outcome-grouping-and-test-choice" class="section level3">
+<h3>Outcome, grouping, and test choice</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>formula</code></td>
+<td align="left">Required</td>
+<td align="left">Time-to-event formula with exactly one grouping
+variable on the right.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>data</code></td>
+<td align="left">Required</td>
+<td align="left">Data frame used for the analysis.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>weights</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional case weights. Classical Gray supports integer
+frequency weights.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>subset.condition</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional condition selecting observations for
+analysis.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>na.action</code></td>
+<td align="left"><code>na.omit</code></td>
+<td align="left">Function used to handle missing values.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>outcome.type</code></td>
+<td align="left"><code>&quot;auto&quot;</code></td>
+<td align="left"><code>&quot;auto&quot;</code> chooses the outcome type; or
+specify <code>&quot;survival&quot;</code> or <code>&quot;competing-risk&quot;</code>.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>test</code></td>
+<td align="left"><code>&quot;auto&quot;</code></td>
+<td align="left"><code>&quot;auto&quot;</code> chooses log-rank (survival) or
+augmented score (competing risks). <code>&quot;ditzhaus&quot;</code> (or
+<code>&quot;d&quot;</code>) selects the quadratic-form test.
+<code>&quot;maxcombo&quot;</code> selects MaxCombo with augmented scores for two
+groups with competing risks. The alias <code>&quot;m&quot;</code> selects MaxCombo
+with a migration warning.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>code.event1</code></td>
+<td align="left"><code>1</code></td>
+<td align="left">Code for the primary event.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>code.event2</code></td>
+<td align="left"><code>2</code></td>
+<td align="left">Code for the competing event.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>code.censoring</code></td>
+<td align="left"><code>0</code></td>
+<td align="left">Code for censoring.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>rho</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Nonnegative FH weight exponent (early emphasis);
+<code>NULL</code> resolves to zero for custom single-direction
+tests.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>gamma</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Nonnegative FH weight exponent (late emphasis);
+<code>NULL</code> resolves to zero for custom single-direction
+tests.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>directions</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">FH presets, a two-column <code>(rho, gamma)</code>
+matrix or data frame, or a named list of pairs. Supplies custom weights
+to MaxCombo or selects the Ditzhaus test for other test choices.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>component.test</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Component for the Ditzhaus test. Choose
+<code>&quot;logrank&quot;</code>, <code>&quot;gray&quot;</code>, <code>&quot;score&quot;</code>,
+<code>&quot;augmented&quot;</code>, or <code>&quot;auto&quot;</code>.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>alternative</code></td>
+<td align="left"><code>&quot;two.sided&quot;</code></td>
+<td align="left">MaxCombo alternative. <code>&quot;less&quot;</code> tests for a
+lower CIF in the comparison group relative to the reference along the
+selected score directions. <code>&quot;greater&quot;</code> tests in the opposite
+direction.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>code.exposure.ref</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Numeric exposure code or character factor level for the
+MaxCombo reference group. The first factor level present in the analysis
+data is used by default.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="strata-and-numerical-controls" class="section level3">
+<h3>Strata and numerical controls</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>iteration</code></td>
+<td align="left"><code>0L</code></td>
+<td align="left">Number of augmented-score fixed-point refinements; zero
+uses the closed-form score.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>tolerance</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional convergence tolerance for fixed-point
+refinement.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>strata</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Analysis strata; risk sets and scores are constructed
+separately and summed.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>strata.censor</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Strata for estimating the censoring Kaplan–Meier
+distribution; may include the comparison group.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>strata.competing.risk</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Columns defining working-AJ strata; the comparison
+group is crossed automatically.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>tau</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional end of the testing interval.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>prob.bound</code></td>
+<td align="left"><code>1e-7</code></td>
+<td align="left">Strict numerical bound on required nuisance
+probabilities.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>prob.truncation</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional lower truncation above <code>prob.bound</code>
+for positive nuisance denominators.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>...</code></td>
+<td align="left">Variadic</td>
+<td align="left">Reserved for future use.</td>
+</tr>
+</tbody>
+</table>
+<p>Multiple-direction fits store the joint score vector in
+<code>$score</code> and its covariance matrix in
+<code>$vcov.score</code>. The Ditzhaus statistic uses an asymptotic
+chi-square reference with degrees of freedom equal to the covariance
+rank. MaxCombo uses the joint normal distribution of the standardized
+scores.</p>
+</div>
+</div>
+<div id="cifreport" class="section level2">
+<h2><code>cifreport()</code></h2>
+<p>Generate baseline, event, curve, and risk-ratio tables, together with
+plots and a report. See <a href="v7_reporting_results.html">Reporting
+results</a>.</p>
+<p>The function returns results in R by default. Supply
+<code>filename.cifreport</code> to save a report.</p>
+<div id="population-and-outcomes" class="section level3">
+<h3>Population and outcomes</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>data</code></td>
+<td align="left">Required</td>
+<td align="left">Data frame used for the analysis.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>outcomes</code></td>
+<td align="left">Required</td>
+<td align="left">Named list of outcome definitions: <code>time</code>,
+<code>event</code>, and optional codes, estimator, outcome type, and
+times.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>exposure</code></td>
+<td align="left">Required</td>
+<td align="left">Grouping column names or named exposure
+specifications.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>characteristics</code></td>
+<td align="left"><code>character()</code></td>
+<td align="left">Baseline variables included in Table 1.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>time.point</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Shared evaluation times; individual outcomes can
+override them.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>subset.condition</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Condition defining the overall analysis
+population.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>outcome.type</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Shared survival or competing-risk outcome; an outcome
+definition may override it.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>subgroup</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">One categorical variable for population-specific
+sections.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>code.exposure.ref</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Reference group code for unadjusted risk ratios.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="tables-and-plots" class="section level3">
+<h3>Tables and plots</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>overall</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Add an overall column to Table 1 when there are
+multiple groups.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>conf.int</code></td>
+<td align="left"><code>0.95</code></td>
+<td align="left">Two-sided confidence level.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>table1.args</code></td>
+<td align="left"><code>list()</code></td>
+<td align="left">Named arguments for
+<code>gtsummary::tbl_summary()</code>; <code>data</code>,
+<code>by</code>, and <code>include</code> are controlled
+internally.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>label.strata</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Display labels for exposure groups in tables and
+plots.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>order.strata</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Exposure group display order.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>level.strata</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Explicit exposure levels, used to align unnamed
+labels.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>cifplot.args</code></td>
+<td align="left"><code>list()</code></td>
+<td align="left">Named <code>cifplot()</code> display options for the
+generated figures.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="output-files-and-labels" class="section level3">
+<h3>Output files and labels</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>filename.cifreport</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Output paths ending in <code>.docx</code>,
+<code>.pdf</code>, <code>.html</code>, or <code>.htm</code>. The default
+returns results without saving a file.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>title</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Report title; if omitted, includes data name and
+current date.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>data.name</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Dataset name used in the default title.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>output.file</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Legacy name for <code>filename.cifreport</code>; do not
+pass both.</td>
+</tr>
+</tbody>
+</table>
+<p>The report supports unweighted, right-censored data with one row per
+subject. File export requires optional reporting packages and Pandoc;
+PDF export also requires Chrome, Chromium, or Edge.</p>
+</div>
+</div>
+<div id="cifflowchart" class="section level2">
+<h2><code>cifflowchart()</code></h2>
+<p>Draw a participant and event flowchart from a grouping or
+event-history formula.</p>
+<p>Unlike most other functions, <code>cifflowchart()</code> defaults to
+<code>na.action = na.pass</code>, allowing missing categories to appear
+rather than being silently excluded.</p>
+<div id="input-and-exclusions" class="section level3">
+<h3>Input and exclusions</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>formula</code></td>
+<td align="left">Required</td>
+<td align="left"><code>response ~ group</code>,
+<code>response ~ 1</code>, or
+<code>Event(time, status) ~ group</code>.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>data</code></td>
+<td align="left">Required</td>
+<td align="left">Data frame with the variables needed to count subjects
+and events.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>time.point</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional event-history cutoff for an
+<code>Event()</code> formula.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>withdraw.consent</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Exclusion indicator or reason for withdrawn
+consent.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>ineligible</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Exclusion indicator or reason for ineligibility.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>pre.exclude</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Other exclusion indicator or reason before analysis
+allocation.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>post.exclude</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Exclusion indicator or reason after allocation.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>subset.condition</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Condition applied to the input data before
+counting.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>na.action</code></td>
+<td align="left"><code>na.pass</code></td>
+<td align="left">Missingness handling; <code>na.pass</code> retains
+missing outcomes and groups in the flowchart.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>outcome.type</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional survival or competing-risk outcome type.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>code.event1</code></td>
+<td align="left"><code>1</code></td>
+<td align="left">Primary event code when <code>Event()</code> is
+supplied.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>code.event2</code></td>
+<td align="left"><code>2</code></td>
+<td align="left">Competing-event code when <code>Event()</code> is
+supplied.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>code.censoring</code></td>
+<td align="left"><code>0</code></td>
+<td align="left">Censoring code when <code>Event()</code> is
+supplied.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="display" class="section level3">
+<h3>Display</h3>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Default</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>label.strata</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional group labels.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>order.strata</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional group order.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>label.events</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional labels for event categories.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>title</code></td>
+<td align="left"><code>NULL</code></td>
+<td align="left">Optional title displayed above the flowchart.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>percent</code></td>
+<td align="left"><code>TRUE</code></td>
+<td align="left">Include percentages in the flowchart nodes.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>digits</code></td>
+<td align="left"><code>1</code></td>
+<td align="left">Number of decimal places for percentages.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>...</code></td>
+<td align="left">Variadic</td>
+<td align="left">Reserved for future use.</td>
+</tr>
+</tbody>
+</table>
+<p>The function returns a <code>DiagrammeR::grViz()</code> HTML widget;
+the <code>DiagrammeR</code> package is required to display it.</p>
+</div>
+</div>
+<div id="related-output-helpers" class="section level2">
+<h2>Related output helpers</h2>
+<p><code>as_modelsummary(fit, event = &quot;event1&quot;)</code> prepares a
+<code>polyreg</code> fit for <code>modelsummary</code>.
+<code>generics::tidy()</code> returns tidy results for
+<code>polyreg</code> and <code>ciftest</code>, while
+<code>gtsummary::tbl_regression()</code> and <code>tbl_survfit()</code>
+create publication-style tables. See <a href="v7_reporting_results.html">Reporting results</a> for examples.</p>
+<p>For details specific to your installed version, consult
+<code>?cifcurve</code>, <code>?cifplot</code>, <code>?cifpanel</code>,
+<code>?polyreg</code>, <code>?ciftest</code>, <code>?cifreport</code>,
+or <code>?cifflowchart</code>.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

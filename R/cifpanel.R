@@ -200,51 +200,33 @@
 #'
 #' @examples
 #' data(diabetes.complications)
+#' cohort <- head(diabetes.complications, 120)
 #' output1 <- cifpanel(
 #'   title.panel = "A comparison of cumulative incidence of competing events",
 #'   rows.columns.panel = c(1,2),
 #'   formula = Event(t, epsilon) ~ fruitq,
-#'   data = diabetes.complications,
+#'   data = cohort,
 #'   outcome.type = "competing-risk",
 #'   code.events = list(c(1,2,0), c(2,1,0)),
 #'   label.y = c("Diabetic retinopathy", "Macrovascular complications"),
 #'   label.x = "Years from registration",
 #'   subtitle.panel = "Stratified by fruit intake",
-#'   caption.panel  = "Data: diabetes.complications",
+#'   caption.panel  = "Data: first 120 observations from diabetes.complications",
 #'   title.plot = c("Diabetic retinopathy", "Macrovascular complications"),
 #'   legend.position = "bottom",
 #'   legend.collect=TRUE
 #' )
 #' print(output1)
 #'
-#' output2 <- cifplot(Event(t,epsilon) ~ fruitq,
-#'                    data = diabetes.complications,
-#'                    outcome.type="competing-risk",
-#'                    code.event1=2,
-#'                    code.event2=1,
-#'                    add.conf = FALSE,
-#'                    add.risktable = FALSE,
-#'                    label.y="CIF of macrovascular complications",
-#'                    label.x="Years from registration")
-#' output3 <- cifplot(Event(t,epsilon) ~ fruitq,
-#'                    data = diabetes.complications,
-#'                    outcome.type="competing-risk",
-#'                    code.event1=2,
-#'                    code.event2=1,
-#'                    add.conf = FALSE,
-#'                    add.risktable = FALSE,
-#'                    label.y="",
-#'                    label.x="",
-#'                    limits.y=c(0,0.15))
-#' output4 <- list(a = output2$plot, b = output3$plot)
-#' output5 <- cifpanel(plots = output4,
+#' # Reuse the two event-specific plots in an inset layout.
+#' inset <- cifpanel(plots = output1$list.plot,
 #'          inset.panel = TRUE,
 #'          inset.left = 0.40, inset.bottom = 0.45,
 #'          inset.right = 1.00, inset.top = 0.95,
 #'          inset.align.to = "plot",
 #'          inset.legend.position = "none",
 #'          legend.position = "bottom")
-#' print(output5)
+#' print(inset)
 #'
 #' @importFrom ggplot2 ggplot theme_void ggsave theme element_text labs
 #' @importFrom patchwork wrap_plots plot_layout inset_element plot_annotation
@@ -334,8 +316,13 @@ cifpanel <- function(
     print.info                    = NULL,
     ggsave.info                   = NULL,
     engine                        = "cifplot",
-    ...
+    ...,
+    label.legend                  = NULL
 ){
+  .cifcurve_check_plot_interval(formula)
+  if (is.list(formulas)) {
+    for (f in formulas) .cifcurve_check_plot_interval(f)
+  }
   weights.expr <- substitute(weights)
   weights.missing <- missing(weights)
   legend.position  <- "none"
@@ -492,6 +479,8 @@ cifpanel <- function(
   nrow <- as.integer(rows.columns.panel[1]); ncol <- as.integer(rows.columns.panel[2])
   n_slots <- nrow * ncol
 
+  display_labels <- (axis.info$display %||% list(labels = axis.info$label.strata))$labels
+  display_legend <- label.legend %||% axis.info$display$legend
   level_input <- axis.info$level.strata
   order_input <- axis.info$order.strata
 
@@ -541,12 +530,29 @@ cifpanel <- function(
       stop("All elements of `plots` must inherit from 'ggplot'.")
     }
 
-    plots <- apply_strata_to_plots(
-      plots,
-      order_data   = axis.info$order.strata,
-      label_map    = axis.info$label.strata,
-      touch_colour = TRUE
-    )
+    plots <- lapply(plots, function(p) {
+      order <- axis.info$order.strata
+      stored <- attr(p, "cifmodeling_display_labels")
+      scale <- p$scales$get_scales("colour")
+      keys <- if (is.character(scale$limits)) scale$limits else
+        unique(c(names(stored), axis.info$level.strata, names(display_labels)))
+      keys <- order %||% keys
+      if (!length(keys) || (is.null(order) && is.null(display_labels))) return(p)
+      short <- sub("^[^=]*=", "", keys)
+      overrides <- .cif_strata_overrides(keys, short, display_labels, axis.info$level.strata)
+      labels <- .cif_display_levels(keys, stored, overrides)
+      if (!is.null(order)) return(apply_strata_to_plots(list(p), order, labels)[[1L]])
+      # The scale labels change independently of existing breaks and limits.
+      label_breaks <- .cif_scale_labeller(labels)
+      p$scales <- p$scales$clone()
+      for (aesthetic in c("colour", "fill", "linetype", "shape")) {
+        current <- p$scales$get_scales(aesthetic)
+        if (inherits(current, "ScaleDiscrete")) current$labels <- label_breaks
+      }
+      p
+    })
+    if (!is.null(display_legend))
+      plots <- lapply(plots, function(p) p + ggplot2::labs(colour = display_legend))
 
     plots_out <- plots
     if (isTRUE(inset.panel)) {
@@ -743,6 +749,7 @@ cifpanel <- function(
     rep(list(x), K)
   }
   labelstrata.list  <- make_panel_list_preserve_vector(label.strata,  K)
+  displaystrata.list <- make_panel_list_preserve_vector(display_labels, K)
   orderstrata.list  <- make_panel_list_preserve_vector(order.strata,  K)
 
   limsx.list <- NULL
@@ -844,6 +851,7 @@ cifpanel <- function(
       }
     }
     pa$axis.info    <- panel_modify_list(axis.info,    pa$axis.info %||% list())
+    pa$axis.info$display <- list(labels = displaystrata.list[[i]], legend = display_legend)
     pa$visual.info  <- panel_modify_list(visual.info,  pa$visual.info %||% list())
     pa$style.info   <- panel_modify_list(style.info,   pa$style.info %||% list())
     pa$survfit.info <- panel_modify_list(survfit.info, pa$survfit.info %||% list())
@@ -896,6 +904,7 @@ cifpanel <- function(
         label.x           = pa$label.x,
         label.y           = pa$label.y,
         label.strata      = pa$label.strata,
+        display           = pa$axis.info$display,
         level.strata      = pa$level.strata,
         order.strata      = pa$order.strata,
         limits.x          = pa$limits.x,
@@ -964,12 +973,10 @@ cifpanel <- function(
 
   has_ggsurvfit <- any(vapply(engine.list, identical, logical(1), y = "ggsurvfit"))
 
-  plots <- apply_strata_to_plots(
-    plots,
-    order_data   = axis.info$order.strata,
-    label_map    = axis.info$label.strata,
-    touch_colour = !has_ggsurvfit
-  )
+  plots <- lapply(plots, function(p) apply_strata_to_plots(list(p),
+    order_data = axis.info$order.strata,
+    label_map = attr(p, "cifmodeling_display_labels") %||% axis.info$label.strata,
+    touch_colour = !has_ggsurvfit)[[1L]])
 
   if (!is.null(title.plot)) {
     for (i in seq_along(plots)) {

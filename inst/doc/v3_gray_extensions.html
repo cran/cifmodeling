@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Tests of cumulative incidence functions</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Tests of cumulative incidence
+functions</h1>
+
+
+
+<p><code>ciftest()</code> compares survival or cumulative incidence
+curves between groups using a formula interface. For competing-risk
+outcomes, it provides the classical Gray test, score and augmented score
+tests, and tests combining multiple Fleming–Harrington (FH)
+temporal-weight directions. Use the Ditzhaus test for a quadratic
+statistic or MaxCombo for a maximum standardized score.</p>
+<p>This vignette focuses on <strong>test selection, function calls, and
+interpreting <code>ciftest()</code> output</strong>. For a complete
+analysis with CIF estimation and risk ratios, see <a href="v5_examples.html">Worked examples</a>.</p>
+<div id="run-a-single-cif-comparison-with-ciftest" class="section level2">
+<h2>Run a single CIF comparison with <code>ciftest()</code></h2>
+<p>In <code>diabetes.complications</code>, <code>epsilon</code> denotes
+diabetic retinopathy (1), a competing macrovascular event (2), or
+censoring (0). The formula’s right-hand side identifies the groups. The
+variable <code>fruitq1</code> compares the lowest fruit-intake quartile
+with the other quartiles. The event of interest defaults to
+<code>code.event1 = 1</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(cifmodeling)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">data</span>(diabetes.complications)</span></code></pre></div>
+<p>Request the classical Gray test with <code>test = &quot;gray&quot;</code>:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>fit_gray <span class="ot">&lt;-</span> <span class="fu">ciftest</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1,</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>  <span class="at">data =</span> diabetes.complications,</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">&quot;gray&quot;</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>)</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>fit_gray</span></code></pre></div>
+<pre><code>## 
+## Gray&#39;s test
+## 
+## Outcome: competing-risk
+## Test: gray
+## FH weights: rho = 0, gamma = 0
+## Analysis strata: pooled
+## Censoring strata: not used by this test
+## Working AJ strata: not used by this test
+## Variance: gray
+## 
+## Chi-squared = 8.8786, df = 1, p-value = 0.002885</code></pre>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>generics<span class="sc">::</span><span class="fu">tidy</span>(fit_gray)</span></code></pre></div>
+<pre><code>##   statistic     p.value parameter      method   outcome.type test     weight
+## 1  8.878578 0.002885361         1 Gray&#39;s test competing-risk gray unweighted
+##   iteration fixed.point.residual   n
+## 1         0                   NA 978</code></pre>
+<p>To fit the augmented score test, change <code>test</code> to
+<code>&quot;augmented&quot;</code>. This procedure uses working models for event
+and censoring distributions when constructing the score and its
+variance:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>fit_aug <span class="ot">&lt;-</span> <span class="fu">ciftest</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">data =</span> diabetes.complications,</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">&quot;augmented&quot;</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>)</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>fit_aug</span></code></pre></div>
+<pre><code>## 
+## Closed-form augmented Fine-Gray score test
+## 
+## Outcome: competing-risk
+## Test: augmented
+## FH weights: rho = 0, gamma = 0
+## Analysis strata: pooled
+## Censoring strata: pooled
+## Working AJ strata: fruitq1 only (2 fitted cells)
+## Iteration: 0 (closed-form augmentation)
+## Variance: score-iid
+## 
+## Chi-squared = 7.931, df = 1, p-value = 0.004859</code></pre>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>generics<span class="sc">::</span><span class="fu">tidy</span>(fit_aug)</span></code></pre></div>
+<pre><code>##   statistic     p.value parameter                                     method
+## 1   7.93102 0.004859441         1 Closed-form augmented Fine-Gray score test
+##     outcome.type      test     weight iteration fixed.point.residual   n
+## 1 competing-risk augmented unweighted         0                   NA 978</code></pre>
+<p>Both fitted objects contain <code>statistic</code>,
+<code>parameter</code> (degrees of freedom), <code>p.value</code>, and
+<code>method</code>. Use <code>generics::tidy()</code> to collect these
+fields in a data frame. The p-value concerns differences between CIFs
+over follow-up, <strong>not</strong> a risk ratio at a fixed time.
+Because Gray and augmented tests use different scores and covariance
+estimators, their p-values may differ; neither test is uniformly more
+powerful.</p>
+<p>By default, <code>test = &quot;auto&quot;</code> selects the augmented score
+test for competing risks and the log-rank test for survival outcomes.
+Use <code>test = &quot;gray&quot;</code> when you specifically want the classical
+Gray test. These tests compare groups but do not, by themselves,
+establish causal effects.</p>
+</div>
+<div id="select-early-or-late-weighting" class="section level2">
+<h2>Select early or late weighting</h2>
+<p>To emphasize differences early or late in follow-up,
+<code>ciftest()</code> accepts FH temporal weights of the form</p>
+<p><span class="math display">\[
+w(t)=\{1-F_1(t-)\}^{\rho}F_1(t-)^{\gamma},
+\]</span></p>
+<p>Here, <span class="math inline">\(F_1(t-)\)</span> is the left-limit
+CIF used to construct the weight. Larger <span class="math inline">\(\rho\)</span> emphasizes earlier differences,
+while larger <span class="math inline">\(\gamma\)</span> emphasizes
+later differences. The <strong>estimated weight process depends on the
+component test</strong>: Gray and augmented score tests need not use the
+same estimated CIF. Inspect the process used in a fit through
+<code>fit$diagnostics$fh.weight.process</code>.</p>
+<p>For competing-risk outcomes, <code>test = &quot;early&quot;</code> and
+<code>test = &quot;late&quot;</code> select augmented score tests with FH(1,0) and
+FH(0,1), respectively:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>fit_early <span class="ot">&lt;-</span> <span class="fu">ciftest</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1,</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  <span class="at">data =</span> diabetes.complications,</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">&quot;early&quot;</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>)</span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>fit_late <span class="ot">&lt;-</span> <span class="fu">ciftest</span>(</span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1,</span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>  <span class="at">data =</span> diabetes.complications,</span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">&quot;late&quot;</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a>)</span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a>fit_early</span></code></pre></div>
+<pre><code>## 
+## Closed-form augmented Fine-Gray score test
+## 
+## Outcome: competing-risk
+## Test: augmented
+## FH weights: rho = 1, gamma = 0
+## Analysis strata: pooled
+## Censoring strata: pooled
+## Working AJ strata: fruitq1 only (2 fitted cells)
+## Iteration: 0 (closed-form augmentation)
+## Variance: score-iid
+## 
+## Chi-squared = 8.0774, df = 1, p-value = 0.004482</code></pre>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>fit_late</span></code></pre></div>
+<pre><code>## 
+## Closed-form augmented Fine-Gray score test
+## 
+## Outcome: competing-risk
+## Test: augmented
+## FH weights: rho = 0, gamma = 1
+## Analysis strata: pooled
+## Censoring strata: pooled
+## Working AJ strata: fruitq1 only (2 fitted cells)
+## Iteration: 0 (closed-form augmentation)
+## Variance: score-iid
+## 
+## Chi-squared = 4.9028, df = 1, p-value = 0.02681</code></pre>
+<p>To use a different direction, specify <code>rho</code> and
+<code>gamma</code> alongside the test, for example,
+<code>test = &quot;augmented&quot;, rho = 2, gamma = 0</code>. FH(0,0) is called
+<code>&quot;unweighted&quot;</code> because no additional temporal weight is
+applied; this does <strong>not</strong> mean that censoring adjustment
+is omitted. The terms <code>&quot;early&quot;</code> and <code>&quot;late&quot;</code>
+describe <em>when</em> differences are emphasized, not <em>which
+group</em> has the higher CIF.</p>
+</div>
+<div id="combine-directions-with-the-ditzhaus-test" class="section level2">
+<h2>Combine directions with the Ditzhaus test</h2>
+<p><code>test = &quot;ditzhaus&quot;</code> (or <code>&quot;d&quot;</code>) runs a
+quadratic-form test. For competing-risk outcomes, the default combines
+augmented scores with FH(0,0), FH(0,1), and FH(2,0) weights to give one
+omnibus p-value.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>fit_ditzhaus <span class="ot">&lt;-</span> <span class="fu">ciftest</span>(</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1,</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="at">data =</span> diabetes.complications,</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">&quot;ditzhaus&quot;</span></span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>)</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>fit_ditzhaus</span></code></pre></div>
+<pre><code>## 
+## Multiple-direction Closed-form augmented Fine-Gray score test (asymptotic chi-square)
+## 
+## Outcome: competing-risk
+## Component test: augmented
+## Directions: unweighted (0, 0), FH01 (0, 1), early (2, 0)
+## 
+## Chi-squared = 8.5265, df = 3, p-value = 0.0363</code></pre>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>generics<span class="sc">::</span><span class="fu">tidy</span>(fit_ditzhaus)</span></code></pre></div>
+<pre><code>##   statistic   p.value parameter
+## 1  8.526544 0.0362953         3
+##                                                                                  method
+## 1 Multiple-direction Closed-form augmented Fine-Gray score test (asymptotic chi-square)
+##     outcome.type      test directions   n
+## 1 competing-risk augmented          3 978</code></pre>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>fit_ditzhaus<span class="sc">$</span>directions</span></code></pre></div>
+<pre><code>##    direction rho gamma
+## 1 unweighted   0     0
+## 2       FH01   0     1
+## 3      early   2     0</code></pre>
+<p><code>ciftest()</code> combines the scores into a quadratic-form
+statistic:</p>
+<p><span class="math display">\[
+Q=U^\top V^+U.
+\]</span></p>
+<p>The fitted object stores the score vector <span class="math inline">\(U\)</span> in <code>fit_ditzhaus$score</code> and
+its covariance matrix <span class="math inline">\(V\)</span> in
+<code>fit_ditzhaus$vcov.score</code>. The test uses the generalized
+inverse <span class="math inline">\(V^+\)</span> and a chi-squared
+reference distribution with degrees of freedom equal to the
+<strong>numerical rank</strong> of <span class="math inline">\(V\)</span>. Consequently, three directions need
+not yield three degrees of freedom. <code>fit_ditzhaus$directions</code>
+records the FH weights, and <code>fit_ditzhaus$components</code>
+contains the individual fits. This omnibus statistic does not estimate a
+risk difference or ratio.</p>
+<p>The <code>&quot;early&quot;</code> and <code>&quot;late&quot;</code> presets within
+<code>directions</code> use <strong>FH(2,0)</strong> and
+<strong>FH(0,2)</strong>. These differ from the single-direction
+shortcuts <code>test = &quot;early&quot;</code> and <code>test = &quot;late&quot;</code>.
+For custom weights, use <code>directions</code> and, if necessary,
+<code>component.test</code>:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>fit_custom <span class="ot">&lt;-</span> <span class="fu">ciftest</span>(</span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1,</span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a>  <span class="at">data =</span> diabetes.complications,</span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a>  <span class="at">component.test =</span> <span class="st">&quot;augmented&quot;</span>,</span>
+<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a>  <span class="at">directions =</span> <span class="fu">rbind</span>(</span>
+<span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a>    <span class="at">early =</span> <span class="fu">c</span>(<span class="at">rho =</span> <span class="dv">1</span>, <span class="at">gamma =</span> <span class="dv">0</span>),</span>
+<span id="cb20-8"><a href="#cb20-8" tabindex="-1"></a>    <span class="at">late  =</span> <span class="fu">c</span>(<span class="at">rho =</span> <span class="dv">0</span>, <span class="at">gamma =</span> <span class="dv">1</span>)</span>
+<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a>  )</span>
+<span id="cb20-10"><a href="#cb20-10" tabindex="-1"></a>)</span>
+<span id="cb20-11"><a href="#cb20-11" tabindex="-1"></a>fit_custom</span></code></pre></div>
+<pre><code>## 
+## Multiple-direction Closed-form augmented Fine-Gray score test (asymptotic chi-square)
+## 
+## Outcome: competing-risk
+## Component test: augmented
+## Directions: early (1, 0), late (0, 1)
+## 
+## Chi-squared = 8.0954, df = 2, p-value = 0.01746</code></pre>
+<p>Supplying <code>directions</code> alone selects the Ditzhaus test.
+For competing risks, the default component test is
+<code>&quot;augmented&quot;</code>; set <code>component.test = &quot;gray&quot;</code> or
+<code>&quot;score&quot;</code> to change the score and covariance calculation. For
+survival outcomes, you can use
+<code>component.test = &quot;logrank&quot;</code>.</p>
+</div>
+<div id="run-maxcombo-with-test-maxcombo" class="section level2">
+<h2>Run MaxCombo with <code>test = &quot;maxcombo&quot;</code></h2>
+<p>For two groups with competing risks, <code>test = &quot;maxcombo&quot;</code>
+combines augmented scores using FH(0,0), FH(2,0), and FH(0,1) by
+default. Supply <code>directions</code> to change the weights. The
+default two-sided test uses the largest absolute standardized score and
+a joint normal reference. The alias <code>&quot;m&quot;</code> selects MaxCombo
+and warns about its changed meaning since version 1.2.4.</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>fit_maxcombo <span class="ot">&lt;-</span> <span class="fu">ciftest</span>(</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1,</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>  <span class="at">data =</span> diabetes.complications,</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">&quot;maxcombo&quot;</span>,</span>
+<span id="cb22-6"><a href="#cb22-6" tabindex="-1"></a>  <span class="at">code.exposure.ref =</span> <span class="dv">0</span></span>
+<span id="cb22-7"><a href="#cb22-7" tabindex="-1"></a>)</span>
+<span id="cb22-8"><a href="#cb22-8" tabindex="-1"></a>fit_maxcombo</span></code></pre></div>
+<pre><code>## 
+## MaxCombo augmented score test (joint normal reference)
+## 
+## Outcome: competing-risk
+## Component test: augmented
+## Directions: unweighted (0, 0), early (2, 0), FH01 (0, 1)
+## 
+## Comparison: 1 vs 0, alternative = two.sided
+## Standardized scores: unweighted = 2.8162, early = 2.8371, FH01 = 2.2142
+## Max Z = 2.8371, p-value = 0.008381</code></pre>
+<p>For a prespecified lower CIF in the comparison group, set
+<code>alternative = &quot;less&quot;</code>. Use <code>&quot;greater&quot;</code> for a
+higher CIF. <code>code.exposure.ref</code> selects the reference group
+by its code or factor level. The default is the first factor level
+present in the analysis data. The returned comparison identifies the two
+groups.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="fu">ciftest</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruitq1,</span>
+<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a>  <span class="at">data =</span> diabetes.complications,</span>
+<span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">&quot;maxcombo&quot;</span>,</span>
+<span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">&quot;less&quot;</span>,</span>
+<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a>  <span class="at">code.exposure.ref =</span> <span class="dv">0</span></span>
+<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## 
+## MaxCombo augmented score test (joint normal reference)
+## 
+## Outcome: competing-risk
+## Component test: augmented
+## Directions: unweighted (0, 0), early (2, 0), FH01 (0, 1)
+## 
+## Comparison: 1 vs 0, alternative = less
+## Standardized scores: unweighted = 2.8162, early = 2.8371, FH01 = 2.2142
+## Max Z = -2.2142, p-value = 0.9955</code></pre>
+</div>
+<div id="choosing-a-test" class="section level2">
+<h2>Choosing a test</h2>
+<p>Use this table to select a <code>ciftest()</code> option:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Goal</th>
+<th align="left">Call or result</th>
+<th align="left">What you obtain</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Standard survival-curve comparison</td>
+<td align="left"><code>ciftest(..., outcome.type = &quot;survival&quot;, test = &quot;auto&quot;)</code></td>
+<td align="left">Log-rank test</td>
+</tr>
+<tr class="even">
+<td align="left">Classical CIF comparison</td>
+<td align="left"><code>ciftest(..., test = &quot;gray&quot;)</code></td>
+<td align="left">Gray test statistic and p-value</td>
+</tr>
+<tr class="odd">
+<td align="left">Augmented CIF comparison (default)</td>
+<td align="left"><code>ciftest(..., test = &quot;augmented&quot;)</code></td>
+<td align="left">Augmented score test and p-value</td>
+</tr>
+<tr class="even">
+<td align="left">Unaugmented score test</td>
+<td align="left"><code>ciftest(..., test = &quot;score&quot;)</code></td>
+<td align="left">Score test using the null-score IID variance</td>
+</tr>
+<tr class="odd">
+<td align="left">Focus on an earlier or later difference</td>
+<td align="left"><code>ciftest(..., test = &quot;early&quot;)</code> or
+<code>&quot;late&quot;</code></td>
+<td align="left">Single-direction FH-weighted test</td>
+</tr>
+<tr class="even">
+<td align="left">Combine directions in a quadratic form</td>
+<td align="left"><code>ciftest(..., test = &quot;ditzhaus&quot;)</code> or
+<code>directions = ...</code></td>
+<td align="left">Omnibus quadratic statistic, rank-based df,
+p-value</td>
+</tr>
+<tr class="odd">
+<td align="left">Use the largest signed or absolute standardized
+score</td>
+<td align="left"><code>ciftest(..., test = &quot;maxcombo&quot;, alternative = ...)</code></td>
+<td align="left">MaxCombo statistic and global p-value</td>
+</tr>
+</tbody>
+</table>
+<p>These options test related but distinct alternatives. For
+confirmatory analyses, prespecify the test and weight directions;
+choosing the smallest p-value after inspecting the data does not
+preserve the nominal significance level. The built-in Ditzhaus test uses
+an asymptotic chi-squared reference. Ditzhaus and Friedrich (2020)
+studied permutation calibration for weighted log-rank combinations. See
+<a href="v5_examples.html">Worked examples</a> for a simpler comparison
+using this dataset and <a href="v9_arguments.html">Function
+reference</a> for the full argument list.</p>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<ul>
+<li>Gray RJ (1988). A class of K-sample tests for comparing the
+cumulative incidence of a competing risk. <em>The Annals of
+Statistics</em>, <strong>16</strong>, 1141–1154.</li>
+<li>Ditzhaus M, Friedrich S (2020). More powerful logrank permutation
+tests for two-sample survival data. <em>Journal of Statistical
+Computation and Simulation</em>, <strong>90</strong>, 2209–2227. <a href="https://doi.org/10.1080/00949655.2020.1773463">doi:10.1080/00949655.2020.1773463</a>.</li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

@@ -208,6 +208,22 @@
 #' @importFrom patchwork wrap_plots
 #'
 #' @name cifplot
+#' @section Interval-censored fits:
+#' Pass a fit made with `cifcurve(Interval(l, r, epsilon) ~ strata, data = d)`
+#' to `cifplot()`. The plot uses the same estimates as `summary(fit)`, with
+#' linear segments within finite support intervals and jumps at exact event
+#' times. The supported scales are `type.y = "risk"` and `"surv"`.
+#' The risk table shows confirmed counts at the x-axis breaks. The optional
+#' estimate table shows point estimates on the selected scale and flags
+#' interpolated values with an asterisk. Censoring marks show observed
+#' right-censoring times. The returned `plot` contains
+#' the curve and `patchwork` contains the combined display when tables are
+#' requested. Printing and `filename.ggsave` use the combined display.
+#' Set `breaks.x` and `limits.x` in `cifplot()` to update the axis and tables
+#' together. Later modifications to `plot` do not rebuild `patchwork`.
+#' Confidence bands, competing and intercurrent event marks, and quantiles
+#' are unavailable for these plots.
+#'
 #' @section Lifecycle:
 #' \lifecycle{stable}
 #' @seealso [polyreg()] for log-odds product modeling of CIFs; [cifcurve()] for KM/AJ estimators; [cifpanel()] for display of multiple CIFs; [ggsurvfit][ggsurvfit], [patchwork][patchwork] and [modelsummary][modelsummary] for display helpers.
@@ -228,7 +244,7 @@ cifplot <- function(
     conf.int                      = 0.95,
     n.risk.type                   = c("weighted", "unweighted", "ess"),
     type.y                        = NULL,
-    label.x                       = "Time",
+    label.x                       = NULL,
     label.y                       = NULL,
     label.strata                  = NULL,
     level.strata                  = NULL,
@@ -281,10 +297,15 @@ cifplot <- function(
     inset.info                    = NULL,
     print.info                    = NULL,
     ggsave.info                   = NULL,
-    ...
+    ...,
+    label.legend                  = NULL
 ) {
   weights.expr <- substitute(weights)
   weights.missing <- missing(weights)
+  interval.fit <- inherits(formula_or_fit, "cifcurve_interval")
+  if (!interval.fit) .cifcurve_check_plot_interval(formula_or_fit)
+  if (missing(outcome.type) && inherits(formula_or_fit, "cifcurve"))
+    outcome.type <- formula_or_fit$reporting$outcome.type %||% outcome.type
   dots <- list(...)
   dots$print.panel <- dots$print.panel %||% print.panel
   weights <- util_resolve_weights(
@@ -362,7 +383,25 @@ cifplot <- function(
 
   survfit.info <- infos$survfit.info
   axis.info    <- infos$axis.info
+  interval.visual <- names(visual.info)
   visual.info  <- infos$visual.info
+  if (interval.fit) {
+    unsupported <- c("add.conf", "add.competing.risk.mark",
+                     "add.intercurrent.event.mark", "add.quantile")
+    requested <- c(!missing(add.conf), !missing(add.competing.risk.mark),
+                   !missing(add.intercurrent.event.mark), !missing(add.quantile)) |
+      unsupported %in% interval.visual
+    requested <- unsupported[requested & vapply(visual.info[unsupported], isTRUE, logical(1))]
+    if (length(requested)) {
+      warning("Options unavailable for Interval() plots: ", paste(requested, collapse = ", "),
+              call. = FALSE)
+    }
+    visual.info[unsupported] <- rep(list(FALSE), length(unsupported))
+    if (!is.null(axis.info$limits.x) || !is.null(axis.info$limits.y)) {
+      axis.info$use.coord.cartesian <- TRUE
+    }
+    add.competing.risk.mark <- FALSE
+  }
   panel.info   <- infos$panel.info
   style.info   <- infos$style.info
   ggsave.info  <- infos$ggsave.info
@@ -373,6 +412,7 @@ cifplot <- function(
   style.info$font.family <- style.info$font.family %||% "sans"
   style.info$font.size   <- style.info$font.size   %||% 12
 
+  explicit_labels <- axis.info$label.strata
   level_input <- axis.info$level.strata
   order_input <- axis.info$order.strata
 
@@ -463,10 +503,10 @@ cifplot <- function(
   is_panel <- isTRUE(panel.info$panel.per.variable) ||
     isTRUE(panel.info$panel.per.event) ||
     isTRUE(panel.info$panel.censoring)
+  axis.info$display <- list(labels = explicit_labels, legend = label.legend %||% axis.info$display$legend)
   if (is_panel) {
     style.info$font.size <- style.info$font.size / 2
     style.info$legend.position <- "none"
-    if (!is.null(axis.info$label.strata)) .warn("panel_disables_labelstrata")
     if (isTRUE(visual.info$add.risktable) || isTRUE(visual.info$add.estimate.table)) .warn("panel_disables_tables")
     axis.info$label.strata      <- NULL
     visual.info$add.risktable   <- FALSE
@@ -566,6 +606,8 @@ cifplot <- function(
   }
 
   dots_clean <- plot_make_dots_clean(dots)
+  single.ggsave <- ggsave.info
+  if (interval.fit) single.ggsave$filename.ggsave <- NULL
   args_single <- c(
     list(
       formula_or_fit   = formula_or_fit,
@@ -584,7 +626,7 @@ cifplot <- function(
       visual.info      = visual.info,
       panel.info       = panel.info,
       style.info       = style.info,
-      ggsave.info      = ggsave.info
+      ggsave.info      = single.ggsave
     ),
     dots_clean
   )
@@ -596,8 +638,17 @@ cifplot <- function(
   out_plot <- apply_strata_to_plots(
     list(out_plot),
     order_data = axis.info$order.strata,
-    label_map  = axis.info$label.strata
+    label_map  = attr(out_plot, "cifmodeling_display_labels") %||% axis.info$label.strata
   )[[1]]
+  combined <- NULL
+  if (interval.fit) {
+    combined <- .cifplot_interval_table(out_plot, formula_or_fit, visual.info, style.info)
+    if (!is.null(ggsave.info$filename.ggsave)) {
+      ggplot2::ggsave(ggsave.info$filename.ggsave, plot = combined %||% out_plot,
+                    width = ggsave.info$width.ggsave, height = ggsave.info$height.ggsave,
+                    dpi = ggsave.info$dpi.ggsave, units = ggsave.info$units %||% "in")
+    }
+  }
 
   survfit.info$formula_or_fit <- survfit.info$formula_or_fit %||% formula_or_fit
   survfit.info$outcome.type   <- survfit.info$outcome.type   %||% outcome.type
@@ -623,7 +674,7 @@ cifplot <- function(
 
   ret <- list(
     plot         = out_plot,
-    patchwork    = NULL,
+    patchwork    = combined,
     survfit.info = survfit.info,
     axis.info    = axis.info,
     visual.info  = visual.info,
@@ -638,7 +689,7 @@ cifplot <- function(
   class(ret) <- c("cifplot", class(ret))
 
   if (interactive() && isTRUE(ret$print.info$print.panel)) {
-    print(ret$plot)
+    print(ret)
     invisible(ret)
   } else {
     ret
@@ -991,7 +1042,7 @@ cifplot_single <- function(
 
   axis.info <- panel_modify_list(list(
     type.y            = NULL,
-    label.x           = "Time",
+    label.x           = NULL,
     label.y           = NULL,
     label.strata      = NULL,
     level.strata      = NULL,
@@ -1104,6 +1155,7 @@ cifplot_single <- function(
   dpi.ggsave      <- ggsave.info$dpi.ggsave
   ggsave.units    <- ggsave.info$units %||% "in"
 
+  explicit_labels <- if (is.null(axis.info$display)) axis.info$label.strata else axis.info$display$labels
   level_input     <- axis.info$level.strata
   order_input     <- axis.info$order.strata
 
@@ -1152,6 +1204,7 @@ cifplot_single <- function(
   }
   survfit.info$n.risk.type <- survfit.info$n.risk.type %||% n.risk.type
 
+  fitted <- formula_or_fit
   if (!inherits(formula_or_fit, "survfit")) {
     if (is.null(data)) stop("When `formula` is a formula, `data` must be provided.")
     norm_inputs <- plot_normalize_formula_data(
@@ -1166,9 +1219,11 @@ cifplot_single <- function(
     formula_or_fit <- cifcurve(formula_or_fit, data = data_working, weights = identity(weights), subset.condition = subset.condition, na.action = na.action,
                                outcome.type = outcome.type, code.event1 = code.event1, code.event2 = code.event2, code.censoring = code.censoring,
                                error = error, conf.type = conf.type, conf.int = conf.int, n.risk.type = n.risk.type)
+    fitted <- formula_or_fit
     formula_or_fit <- plot_survfit_short_strata_names(formula_or_fit)
   }
 
+  axis.info$display <- list(labels = explicit_labels, legend = axis.info$display$legend)
   eps <- if (!is.null(axis.info$type.y) && axis.info$type.y %in% c("cumhaz", "cloglog")) 1e-12 else 0
   formula_or_fit$surv  <- plot_clamp01(formula_or_fit$surv,  eps = eps)
   formula_or_fit$lower <- plot_clamp01(formula_or_fit$lower, eps = eps)
@@ -1191,7 +1246,7 @@ cifplot_single <- function(
     use.coord.cartesian = use.coord.cartesian
   )
   if (!is.null(filename.ggsave)) ggplot2::ggsave(filename.ggsave, plot = p, width = width.ggsave, height = height.ggsave, dpi = dpi.ggsave, units = ggsave.units)
-  attr(p, "cifmodeling_survfit") <- formula_or_fit
+  attr(p, "cifmodeling_survfit") <- fitted
   return(p)
 }
 
@@ -1255,9 +1310,11 @@ call_ggsurvfit <- function(
   ggsave.info         <- ggsave.info  %||% list()
 
   type.y              <- axis.info$type.y
-  label.x.user        <- axis.info$label.x
+  display <- survfit_object$reporting$display
+  label.x.user        <- axis.info$label.x %||% display$time
   label.y.user        <- axis.info$label.y
-  label.strata        <- axis.info$label.strata
+  explicit_labels <- if (is.null(axis.info$display)) axis.info$label.strata else axis.info$display$labels
+  label.strata        <- .cif_plot_labels(survfit_object, explicit_labels, axis.info$level.strata)
   level.strata        <- axis.info$level.strata
   order.strata        <- axis.info$order.strata
   limits.x            <- axis.info$limits.x
@@ -1293,7 +1350,7 @@ call_ggsurvfit <- function(
   font.size          <- style.info$font.size
   legend.position    <- style.info$legend.position
 
-  if (!identical(legend.position, "none")) {
+  if (!identical(legend.position, "none") || !is.null(label.strata)) {
     label.strata.map <- plot_make_label.strata.map(
       survfit_object = survfit_object,
       label.strata   = label.strata,
@@ -1303,11 +1360,12 @@ call_ggsurvfit <- function(
       survfit_object   = survfit_object,
       label.strata.map = label.strata.map,
       level.strata     = level.strata,
-      order.strata     = order.strata
+      order.strata     = if (!identical(legend.position, "none")) order.strata
     )
     limits_arg          <- res$limits_arg
     strata_levels_final <- res$strata_levels_final
-    strata_labels_final <- res$strata_labels_final
+    strata_labels_final <- if (is.null(label.strata)) res$strata_labels_final else
+      unname(label.strata[limits_arg])
     n_strata_effective  <- length(limits_arg)
   } else {
     limits_arg          <- NULL
@@ -1333,8 +1391,11 @@ call_ggsurvfit <- function(
       x = label.x.user %||% "Time",
       y = label.y.user %||% out_cg$label.y
     )
+  legend <- .cif_variable_label(NULL, display$variable, axis.info$display$legend)
+  if (!is.null(legend) && length(survfit_object$strata))
+    p <- p + ggplot2::labs(colour = legend)
 
-  if (!isTRUE(is_cloglog)) {
+  if (!isTRUE(is_cloglog) && !inherits(survfit_object, "cifcurve_interval")) {
     if (isTRUE(add.conf)) {
       p <- p + add_confidence_interval()
     }
@@ -1426,6 +1487,13 @@ call_ggsurvfit <- function(
     strata_labels_final = strata_labels_final,
     limits_arg          = limits_arg
   )
+  if (!is.null(label.strata)) {
+    # The outer plotter retains its existing limits/order handling.
+    short <- sub("^[^=]*=", "", names(label.strata))
+    attr(p, "cifmodeling_display_labels") <- c(label.strata,
+      stats::setNames(unname(label.strata[!short %in% names(label.strata)]),
+                      short[!short %in% names(label.strata)]))
+  }
 
   p <- apply_axis_limits_breaks(
     p,
@@ -1702,6 +1770,11 @@ check_ggsurvfit <- function(
   palette   <- style.info$palette
   linewidth <- style.info$linewidth
   linetype  <- style.info$linetype
+
+  if (inherits(survfit_object, "cifcurve_interval")) {
+    type.y <- util_check_type_y(type.y, survfit_object$reporting$outcome.type)
+    return(.cifplot_interval_curve(survfit_object, type.y, linewidth, linetype, visual.info))
+  }
 
   if (isTRUE(add.censor.mark) && isTRUE(add.intercurrent.event.mark) &&
       identical(shape.censor.mark, shape.intercurrent.event.mark)) {

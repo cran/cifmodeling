@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Worked examples</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Worked examples</h1>
+
+
+
+<p>We use one dataset to answer four related questions with
+<code>cifmodeling</code>:</p>
+<ol style="list-style-type: decimal">
+<li>What is the probability of each complication by eight years?</li>
+<li>Is there evidence that the retinopathy CIFs differ between
+fruit-intake groups?</li>
+<li>How large is the eight-year risk ratio for each complication?</li>
+<li>What changes if the outcome is the <strong>first occurrence of
+either complication</strong>?</li>
+</ol>
+<p>We show the main function calls and their results. Interpretation
+paragraphs are generated from fitted objects when the vignette is built;
+verification checks also run, but their code is hidden so the examples
+stay easy to follow. For plot styling and complete argument lists, see
+<a href="v6_gallery.html">Gallery</a> and <a href="v9_arguments.html">Function reference</a>.</p>
+<div id="data-and-endpoints" class="section level2">
+<h2>Data and endpoints</h2>
+<p>The <code>diabetes.complications</code> dataset contains anonymized
+observations from the Japan Diabetes Complications Study. Tanaka et
+al. (2013) examined the association between fruit intake and incident
+retinopathy in this cohort. We use the following variables:</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Variable</th>
+<th align="left">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>t</code></td>
+<td align="left">Follow-up time, in years</td>
+</tr>
+<tr class="even">
+<td align="left"><code>epsilon = 0</code></td>
+<td align="left">Censored observation</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>epsilon = 1</code></td>
+<td align="left">Diabetic retinopathy (event of interest)</td>
+</tr>
+<tr class="even">
+<td align="left"><code>epsilon = 2</code></td>
+<td align="left">Macrovascular complication (competing event)</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>fruitq</code></td>
+<td align="left">Quartile of fruit intake</td>
+</tr>
+</tbody>
+</table>
+<p>We compare the lowest fruit-intake quartile (Q1) with the other three
+quartiles (Q2–Q4). The <a href="v1_overview.html">Overview</a> uses the
+supplied <code>fruitq1</code> indicator for the same comparison. Here we
+reconstruct it from <code>fruitq</code>: a factor for plots and tests,
+and a binary variable for regression. <strong>Other intake (0)</strong>
+is the reference group.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>analysis_data <span class="ot">&lt;-</span> diabetes.complications</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>analysis_data<span class="sc">$</span>low_fruit <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(analysis_data<span class="sc">$</span>fruitq <span class="sc">==</span> <span class="st">&quot;Q1&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>analysis_data<span class="sc">$</span>fruit_group <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  analysis_data<span class="sc">$</span>low_fruit,</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Other intake&quot;</span>, <span class="st">&quot;Low intake&quot;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>)</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co"># Check the size of each group and the observed first-event codes.</span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="fu">table</span>(</span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>  <span class="at">Fruit_intake =</span> analysis_data<span class="sc">$</span>fruit_group,</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>  <span class="at">First_event =</span> <span class="fu">factor</span>(</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>    analysis_data<span class="sc">$</span>epsilon, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Censored&quot;</span>, <span class="st">&quot;Retinopathy&quot;</span>, <span class="st">&quot;Macrovascular&quot;</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a>  )</span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>)</span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a><span class="co">#&gt;               First_event</span></span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="co">#&gt; Fruit_intake   Censored Retinopathy Macrovascular</span></span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a><span class="co">#&gt;   Other intake      472         189            59</span></span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a><span class="co">#&gt;   Low intake        144          92            22</span></span></code></pre></div>
+<p>The table reports <strong>observed first-event counts</strong>, not
+event probabilities. Estimating cumulative incidence requires accounting
+for censoring and differences in follow-up. The comparisons below
+describe associations in observational data; they do not, by themselves,
+establish causal effects of fruit intake.</p>
+</div>
+<div id="estimate-cumulative-incidence" class="section level2">
+<h2>1. Estimate cumulative incidence</h2>
+<p>We begin with the <strong>cumulative incidence function
+(CIF)</strong> of diabetic retinopathy in each group. Macrovascular
+complications may occur first and prevent retinopathy from being the
+first recorded event. <code>cifcurve()</code> therefore uses the
+Aalen–Johansen estimator rather than treating competing events as
+ordinary censoring.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>fit_cif <span class="ot">&lt;-</span> <span class="fu">cifcurve</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruit_group,</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>  <span class="at">data =</span> analysis_data,</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>  <span class="at">code.event1 =</span> <span class="dv">1</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>  <span class="at">code.event2 =</span> <span class="dv">2</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>)</span></code></pre></div>
+<p>The eight-year estimates are obtained from
+<code>summary(fit_cif, times = 8)</code>. The table reports the event-1
+CIF, rather than the complementary probability stored in the
+<code>surv</code> column.</p>
+<pre><code>#&gt;          group risk_percent CI_low_percent CI_high_percent
+#&gt; 1 Other intake         26.2           23.0            29.5
+#&gt; 2   Low intake         35.3           29.6            41.2</code></pre>
+<p>For competing-risk fits, <code>cifcurve()</code> stores <strong>one
+minus the event-1 CIF</strong> in <code>surv</code>, with confidence
+limits on the same complementary scale. To report a CIF interval, use
+<code>1 - upper</code> for the lower limit and <code>1 - lower</code>
+for the upper limit. These are <strong>pointwise</strong> intervals for
+each group—not simultaneous bands or intervals for the <em>between-group
+difference</em>. The probability of remaining free of
+<strong>both</strong> events is a different quantity (see Section 4 and
+<a href="v4_formulas.html">Computational formulas</a>).</p>
+<p>For these unweighted CIFs, the default 95% pointwise intervals use a
+<strong>delta-method standard error</strong>, an
+<strong>arcsine-square-root transformation</strong>, and a
+<strong>normal reference distribution</strong>. <a href="v4_formulas.html">Computational formulas</a> describes other
+options, including influence-function and Student-reference
+intervals.</p>
+<p><strong>Reading the estimate.</strong> At eight years, retinopathy
+occurred first with estimated probabilities of <strong>35.3%</strong> in
+the low-intake group and <strong>26.2%</strong> in the other-intake
+group. The difference between these two <em>point estimates</em> was
+<strong>+9.1 percentage points</strong>. This is a descriptive contrast,
+not a confidence interval or a test of the group difference.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">cifplot</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  fit_cif,</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>  <span class="at">type.y =</span> <span class="st">&quot;risk&quot;</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  <span class="at">add.risktable =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  <span class="at">add.censor.mark =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>  <span class="at">label.x =</span> <span class="st">&quot;Years from registration&quot;</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>  <span class="at">label.y =</span> <span class="st">&quot;Cumulative incidence of retinopathy&quot;</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>  <span class="at">limits.x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">8</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure" style="text-align: center">
+<img role="img" aria-label="Cumulative incidence of diabetic retinopathy by fruit-intake group" src="data:image/png;base64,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" alt="Cumulative incidence of diabetic retinopathy by fruit-intake group" width="75%" />
+<p class="caption">
+Cumulative incidence of diabetic retinopathy by fruit-intake group
+</p>
+</div>
+<p>The plot displays the event-1 CIF over follow-up. To view
+<strong>both</strong> competing events side by side, use
+<code>cifpanel()</code> and swap the event codes in the second
+panel:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>fit_panels <span class="ot">&lt;-</span> <span class="fu">cifpanel</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="at">formula =</span> <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruit_group,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="at">data =</span> analysis_data,</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  <span class="at">code.events =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">0</span>), <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">0</span>)),</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>  <span class="at">rows.columns.panel =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>  <span class="at">title.plot =</span> <span class="fu">c</span>(<span class="st">&quot;Diabetic retinopathy&quot;</span>, <span class="st">&quot;Macrovascular complication&quot;</span>),</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>  <span class="at">legend.collect =</span> <span class="cn">TRUE</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>)</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="fu">print</span>(fit_panels)</span></code></pre></div>
+<div class="figure" style="text-align: center">
+<img role="img" aria-label="Cumulative incidence of both competing events" src="data:image/png;base64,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" alt="Cumulative incidence of both competing events" width="75%" />
+<p class="caption">
+Cumulative incidence of both competing events
+</p>
+</div>
+<p>Each <code>code.events</code> vector lists the event of interest,
+competing event, and censoring code, in that order. For panel layout,
+labels, risk tables, and event marks, see <a href="v6_gallery.html">Gallery</a>.</p>
+</div>
+<div id="compare-cumulative-incidence-between-groups" class="section level2">
+<h2>2. Compare cumulative incidence between groups</h2>
+<p>The plots show how the groups differ descriptively, but do not test
+equality of the CIFs. Use <code>ciftest(test = &quot;gray&quot;)</code> for the
+classical <strong>Gray test</strong>:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>fit_gray <span class="ot">&lt;-</span> <span class="fu">ciftest</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruit_group,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">data =</span> analysis_data,</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">&quot;gray&quot;</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>)</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>fit_gray</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; Gray&#39;s test</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; Outcome: competing-risk</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; Test: gray</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; FH weights: rho = 0, gamma = 0</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; Analysis strata: pooled</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; Censoring strata: not used by this test</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; Working AJ strata: not used by this test</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; Variance: gray</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt; Chi-squared = 8.8786, df = 1, p-value = 0.002885</span></span></code></pre></div>
+<p><code>ciftest()</code> also provides an <strong>augmented score
+test</strong> based on working event and censoring distributions. For
+competing-risk outcomes, <code>test = &quot;auto&quot;</code> selects this
+method:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>fit_augmented <span class="ot">&lt;-</span> <span class="fu">ciftest</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruit_group,</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="at">data =</span> analysis_data,</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">&quot;auto&quot;</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>)</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>fit_augmented</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; Closed-form augmented Fine-Gray score test</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; Outcome: competing-risk</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; Test: augmented</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt; FH weights: rho = 0, gamma = 0</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt; Analysis strata: pooled</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt; Censoring strata: pooled</span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt; Working AJ strata: fruit_group only (2 fitted cells)</span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt; Iteration: 0 (closed-form augmentation)</span></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt; Variance: score-iid</span></span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt; Chi-squared = 7.931, df = 1, p-value = 0.004859</span></span></code></pre></div>
+<p>The two tests use different scores and variance estimators, but both
+assess equality of the <strong>retinopathy CIF over follow-up</strong>.
+Neither directly estimates the eight-year RR, and a p-value does not
+measure the size of the group difference.</p>
+<p><strong>Reading the tests.</strong> The Gray test gives <strong>p =
+0.00289</strong> and the augmented score test gives <strong>p =
+0.00486</strong>. At an illustrative 5% threshold, the Gray result
+provides evidence against equal CIFs. A non-significant result is not
+proof of equal CIFs. The two procedures test the same equality of CIFs
+but use different scores and variance estimates; their p-values should
+not be compared to select whichever test happens to be significant.</p>
+<p>For early- or late-weighted scores, multiple-direction quadratic
+tests, and one- or two-sided max tests, see <a href="v3_gray_extensions.html">Tests of cumulative incidence
+functions</a>.</p>
+</div>
+<div id="estimate-eight-year-risk-ratios" class="section level2">
+<h2>3. Estimate eight-year risk ratios</h2>
+<p>To quantify the group comparison at eight years,
+<code>polyreg()</code> jointly models both competing events and
+estimates their <strong>risk ratios (RRs)</strong>. This first fit gives
+<strong>unadjusted (crude) RRs</strong>. The exposure is specified
+separately from <code>nuisance.model</code>; <code>~ 1</code> indicates
+that no additional covariates are included.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>fit_rr <span class="ot">&lt;-</span> <span class="fu">polyreg</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="at">nuisance.model =</span> <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> <span class="dv">1</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">exposure =</span> <span class="st">&quot;low_fruit&quot;</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="at">data =</span> analysis_data,</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>  <span class="at">code.exposure.ref =</span> <span class="dv">0</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>  <span class="at">time.point =</span> <span class="dv">8</span>,</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>  <span class="at">effect.measure1 =</span> <span class="st">&quot;RR&quot;</span>,</span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>  <span class="at">effect.measure2 =</span> <span class="st">&quot;RR&quot;</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>)</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="fu">summary</span>(fit_rr)</span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt;                       event1        event2      </span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt; ---------------------------------------------- </span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt; low_fruit, 1 vs 0    </span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="co">#&gt;                       1.350         1.079       </span></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co">#&gt;                       [1.099, 1.659]  [0.674, 1.728]</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt;                       (p=0.004)     (p=0.752)   </span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt; ---------------------------------------------- </span></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="co">#&gt; effect.measure        RR at 8       RR at 8     </span></span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a><span class="co">#&gt; n.events              279 in N = 978  79 in N = 978</span></span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a><span class="co">#&gt; median.follow.up      8             -           </span></span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a><span class="co">#&gt; range.follow.up       [0.05, 11.00]  -           </span></span>
+<span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a><span class="co">#&gt; n.parameters          4             -           </span></span>
+<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a><span class="co">#&gt; converged.by          Converged in objective function  -           </span></span>
+<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a><span class="co">#&gt; nleqslv.message       Function criterion near zero  -</span></span></code></pre></div>
+<p>The <code>summary()</code> output reports fitted exposure effects. To
+make the two cause-specific RRs easier to compare, the table below
+extracts their 95% CIs. The extraction and validity checks run during
+the build but are not shown.</p>
+<pre><code>#&gt;                        event   RR CI_low CI_high
+#&gt; 1                Retinopathy 1.35   1.10    1.66
+#&gt; 2 Macrovascular complication 1.08   0.67    1.73</code></pre>
+<p>Each RR compares <strong>low intake</strong> with <strong>other
+intake</strong> for one event at eight years. A value of 1 indicates
+equal modeled risks; values above or below 1 indicate higher or lower
+risk, respectively, in the low-intake group. The joint model ensures
+that the event probabilities remain coherent: their sum cannot exceed
+one.</p>
+<p>For <strong>Retinopathy</strong>, the estimated eight-year RR was
+<strong>1.35</strong> (95% CI <strong>1.10–1.66</strong>). The 95% CI
+does not include 1, under this model and variance estimator.</p>
+<p>For <strong>Macrovascular complication</strong>, the estimated
+eight-year RR was <strong>1.08</strong> (95% CI
+<strong>0.67–1.73</strong>). The 95% CI includes 1; both directions of
+association remain compatible with the data.</p>
+<p>A ratio formed from separately estimated AJ CIFs and an unadjusted
+<code>polyreg()</code> RR both describe the eight-year risk comparison,
+but they need not agree numerically. The estimation procedures differ in
+their estimating equations, handling of censoring, and use of a joint
+probability model. An RR confidence interval should not be interpreted
+as an interval for the absolute risk difference.</p>
+<p>For a more detailed model, include baseline covariates in
+<code>nuisance.model</code> and use <code>strata</code> to specify how
+the censoring distribution is estimated. The next code block retains the
+original vignette’s fuller covariate specification. It is <strong>not
+executed during the build</strong> because fitting this model can be
+computationally intensive.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>fit_adjusted <span class="ot">&lt;-</span> <span class="fu">polyreg</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="at">nuisance.model =</span> <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>    age <span class="sc">+</span> sex <span class="sc">+</span> bmi <span class="sc">+</span> hba1c <span class="sc">+</span> diabetes_duration <span class="sc">+</span></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>    drug_oha <span class="sc">+</span> drug_insulin <span class="sc">+</span> sbp <span class="sc">+</span> ldl <span class="sc">+</span> hdl <span class="sc">+</span> tg <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>    current_smoker <span class="sc">+</span> alcohol_drinker <span class="sc">+</span> ltpa,</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>  <span class="at">exposure =</span> <span class="st">&quot;low_fruit&quot;</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>  <span class="at">strata =</span> <span class="st">&quot;strata&quot;</span>,</span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>  <span class="at">data =</span> analysis_data,</span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>  <span class="at">code.exposure.ref =</span> <span class="dv">0</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a>  <span class="at">time.point =</span> <span class="dv">8</span>,</span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a>  <span class="at">effect.measure1 =</span> <span class="st">&quot;RR&quot;</span>,</span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a>  <span class="at">effect.measure2 =</span> <span class="st">&quot;RR&quot;</span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a>)</span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="fu">summary</span>(fit_adjusted)</span></code></pre></div>
+<p>Here <code>strata</code> determines the censoring-weight strata, not
+the exposure groups. Differences from the unadjusted fit may reflect
+both covariate adjustment and the censoring model. Causal interpretation
+additionally requires appropriate confounding and censoring assumptions.
+See <a href="v2_polyreg.html">Direct polytomous regression</a> for model
+details and other effect measures, and <a href="v7_reporting_results.html">Reporting results</a> for formatted
+tables.</p>
+</div>
+<div id="consider-a-combined-survival-endpoint" class="section level2">
+<h2>4. Consider a combined survival endpoint</h2>
+<p>We now consider <strong>time to the first complication of either
+type</strong>. For this composite endpoint, both retinopathy and
+macrovascular complications count as events.
+<code>cifcurve(outcome.type = &quot;survival&quot;)</code> estimates the
+probability of remaining free of either complication using KM, rather
+than estimating a cause-specific CIF.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>analysis_data<span class="sc">$</span>any_complication <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(analysis_data<span class="sc">$</span>epsilon <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>fit_survival <span class="ot">&lt;-</span> <span class="fu">cifcurve</span>(</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  <span class="fu">Event</span>(t, any_complication) <span class="sc">~</span> fruit_group,</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>  <span class="at">data =</span> analysis_data,</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;survival&quot;</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>)</span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a>fit_logrank <span class="ot">&lt;-</span> <span class="fu">ciftest</span>(</span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a>  <span class="fu">Event</span>(t, any_complication) <span class="sc">~</span> fruit_group,</span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a>  <span class="at">data =</span> analysis_data,</span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;survival&quot;</span>,</span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">&quot;logrank&quot;</span></span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a>)</span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a>fit_logrank</span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a><span class="co">#&gt; Log-rank test</span></span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-19"><a href="#cb11-19" tabindex="-1"></a><span class="co">#&gt; Outcome: survival</span></span>
+<span id="cb11-20"><a href="#cb11-20" tabindex="-1"></a><span class="co">#&gt; Test: logrank</span></span>
+<span id="cb11-21"><a href="#cb11-21" tabindex="-1"></a><span class="co">#&gt; FH weights: rho = 0, gamma = 0</span></span>
+<span id="cb11-22"><a href="#cb11-22" tabindex="-1"></a><span class="co">#&gt; Analysis strata: pooled</span></span>
+<span id="cb11-23"><a href="#cb11-23" tabindex="-1"></a><span class="co">#&gt; Censoring strata: not used by this test</span></span>
+<span id="cb11-24"><a href="#cb11-24" tabindex="-1"></a><span class="co">#&gt; Working AJ strata: not used by this test</span></span>
+<span id="cb11-25"><a href="#cb11-25" tabindex="-1"></a><span class="co">#&gt; Variance: hypergeometric</span></span>
+<span id="cb11-26"><a href="#cb11-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-27"><a href="#cb11-27" tabindex="-1"></a><span class="co">#&gt; Chi-squared = 8.6943, df = 1, p-value = 0.003192</span></span></code></pre></div>
+<p><code>summary(fit_survival, times = 8)</code> gives the eight-year KM
+survival probability. The following table shows its complement: the risk
+of either first complication.</p>
+<pre><code>#&gt;          group event_free_percent any_complication_percent CI_low_percent
+#&gt; 1 Other intake               65.8                     34.2           30.7
+#&gt; 2   Low intake               56.1                     43.9           37.9
+#&gt;   CI_high_percent
+#&gt; 1            37.7
+#&gt; 2            50.0</code></pre>
+<p>The KM estimate at eight years is the probability of having
+experienced <strong>neither complication</strong>; its complement is the
+probability that <strong>at least one</strong> has occurred. The
+log-rank test compares event-free survival across follow-up, not the
+risk at eight years alone.</p>
+<p><strong>Reading the composite endpoint.</strong> The estimated
+eight-year probability of either first complication was
+<strong>43.9%</strong> in the low-intake group and
+<strong>34.2%</strong> in the other-intake group. This combines two
+event types and should not be interpreted as the risk of retinopathy
+alone.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">cifplot</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  fit_survival,</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  <span class="at">add.risktable =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>  <span class="at">add.censor.mark =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  <span class="at">label.x =</span> <span class="st">&quot;Years from registration&quot;</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>  <span class="at">label.y =</span> <span class="st">&quot;Probability of no complication&quot;</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="at">limits.x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">8</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure" style="text-align: center">
+<img role="img" aria-label="Probability of remaining free of either complication" src="data:image/png;base64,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" alt="Probability of remaining free of either complication" width="75%" />
+<p class="caption">
+Probability of remaining free of either complication
+</p>
+</div>
+<p>The composite risk is related to the two cause-specific CIFs by</p>
+<p><span class="math display">\[
+P(T \leq t, \text{either event}) = F_{\mathrm{retinopathy}}(t) +
+F_{\mathrm{macrovascular}}(t) = 1 - S_{\mathrm{any\ event}}(t).
+\]</span></p>
+<p>A second AJ fit lets us check this identity numerically. It also
+shows why the retinopathy CIF alone is <strong>not</strong> the
+complement of event-free survival.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>fit_macro <span class="ot">&lt;-</span> <span class="fu">cifcurve</span>(</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="fu">Event</span>(t, epsilon) <span class="sc">~</span> fruit_group,</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="at">data =</span> analysis_data,</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;competing-risk&quot;</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>  <span class="at">code.event1 =</span> <span class="dv">2</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>  <span class="at">code.event2 =</span> <span class="dv">1</span></span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>)</span></code></pre></div>
+<p>The table compares the sum of the two AJ CIFs with the complement of
+the KM event-free survival estimate, using the same groups and time
+point.</p>
+<pre><code>#&gt;          group sum_of_CIFs_percent composite_risk_percent
+#&gt; 1   Low intake                43.9                   43.9
+#&gt; 2 Other intake                34.2                   34.2</code></pre>
+<p>The two calculations should agree up to rounding when they use the
+same first-event definitions, population, and follow-up. This identity
+does <strong>not</strong> mean that the composite RR is an average or
+sum of the event-specific RRs.</p>
+<p>Finally, <code>polyreg()</code> can estimate the eight-year RR for
+the <strong>composite risk</strong>. This is a different estimand from
+either cause-specific RR.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>fit_composite_rr <span class="ot">&lt;-</span> <span class="fu">polyreg</span>(</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  <span class="at">nuisance.model =</span> <span class="fu">Event</span>(t, any_complication) <span class="sc">~</span> <span class="dv">1</span>,</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>  <span class="at">exposure =</span> <span class="st">&quot;low_fruit&quot;</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>  <span class="at">data =</span> analysis_data,</span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>  <span class="at">code.exposure.ref =</span> <span class="dv">0</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>  <span class="at">outcome.type =</span> <span class="st">&quot;survival&quot;</span>,</span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>  <span class="at">time.point =</span> <span class="dv">8</span>,</span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a>  <span class="at">effect.measure1 =</span> <span class="st">&quot;RR&quot;</span></span>
+<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a>)</span>
+<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a><span class="fu">summary</span>(fit_composite_rr)</span>
+<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb16-12"><a href="#cb16-12" tabindex="-1"></a><span class="co">#&gt;                       event 1 (no competing risk)</span></span>
+<span id="cb16-13"><a href="#cb16-13" tabindex="-1"></a><span class="co">#&gt; ---------------------------------- </span></span>
+<span id="cb16-14"><a href="#cb16-14" tabindex="-1"></a><span class="co">#&gt; low_fruit, 1 vs 0    </span></span>
+<span id="cb16-15"><a href="#cb16-15" tabindex="-1"></a><span class="co">#&gt;                       1.287       </span></span>
+<span id="cb16-16"><a href="#cb16-16" tabindex="-1"></a><span class="co">#&gt;                       [1.084, 1.528]</span></span>
+<span id="cb16-17"><a href="#cb16-17" tabindex="-1"></a><span class="co">#&gt;                       (p=0.004)   </span></span>
+<span id="cb16-18"><a href="#cb16-18" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb16-19"><a href="#cb16-19" tabindex="-1"></a><span class="co">#&gt; ---------------------------------- </span></span>
+<span id="cb16-20"><a href="#cb16-20" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb16-21"><a href="#cb16-21" tabindex="-1"></a><span class="co">#&gt; effect.measure        RR at 8     </span></span>
+<span id="cb16-22"><a href="#cb16-22" tabindex="-1"></a><span class="co">#&gt; n.events              358 in N = 978</span></span>
+<span id="cb16-23"><a href="#cb16-23" tabindex="-1"></a><span class="co">#&gt; median.follow.up      8           </span></span>
+<span id="cb16-24"><a href="#cb16-24" tabindex="-1"></a><span class="co">#&gt; range.follow.up       [0.05, 11.00]</span></span>
+<span id="cb16-25"><a href="#cb16-25" tabindex="-1"></a><span class="co">#&gt; n.parameters          2           </span></span>
+<span id="cb16-26"><a href="#cb16-26" tabindex="-1"></a><span class="co">#&gt; converged.by          Converged in objective function</span></span>
+<span id="cb16-27"><a href="#cb16-27" tabindex="-1"></a><span class="co">#&gt; nleqslv.message       Function criterion near zero</span></span></code></pre></div>
+<pre><code>#&gt;     RR CI_low CI_high
+#&gt; 1 1.29   1.08    1.53</code></pre>
+<p><strong>Reading the final RR.</strong> Low versus other fruit intake
+had an estimated eight-year RR of <strong>1.29</strong> (95% CI
+<strong>1.08–1.53</strong>) for <em>either first complication</em>.
+Unlike the retinopathy RR, this effect includes macrovascular first
+events.</p>
+</div>
+<div id="take-home-messages" class="section level2">
+<h2>Take-home messages</h2>
+<p>The <strong>AJ CIF</strong> estimates the probability that a
+specified event occurs first by a given time. <strong>Gray and augmented
+score tests</strong> compare CIFs across follow-up without estimating a
+fixed-time effect size. The <strong><code>polyreg()</code> RR</strong>
+quantifies a fixed-time risk comparison in a coherent model of competing
+events. For the composite endpoint, the <strong>KM survival
+curve</strong> instead estimates the probability of remaining free of
+<em>both</em> complications. These quantities are related, but not
+interchangeable.</p>
+</div>
+<div id="where-to-go-next" class="section level2">
+<h2>Where to go next</h2>
+<ul>
+<li><a href="v2_polyreg.html">Direct polytomous regression</a> explains
+the joint model and RR, OR, and SHR options.</li>
+<li><a href="v3_gray_extensions.html">Tests of cumulative incidence
+functions</a> covers temporal weights and multiple-direction tests.</li>
+<li><a href="v4_formulas.html">Computational formulas</a> documents
+variance and confidence-interval methods.</li>
+<li><a href="v6_gallery.html">Gallery</a> shows plot customization; <a href="v7_reporting_results.html">Reporting results</a> shows
+publication-ready tables.</li>
+</ul>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<ul>
+<li>Tanaka S, Yoshimura Y, Kawasaki R, Kamada C, Tanaka S, Horikawa C,
+Ohashi Y, Araki A, Ito H, Akanuma Y, Yamada N, Yamashita H, Sone H, for
+the Japan Diabetes Complications Study Group. Fruit intake and incident
+diabetic retinopathy with type 2 diabetes. <em>Epidemiology</em>.
+2013;24(2):204–211. <a href="https://doi.org/10.1097/EDE.0b013e318281725e">doi:10.1097/EDE.0b013e318281725e</a>.</li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
